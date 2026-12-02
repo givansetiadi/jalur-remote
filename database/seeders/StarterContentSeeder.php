@@ -38,6 +38,20 @@ class StarterContentSeeder extends Seeder
                 'price' => 29000, 'compare_price' => null, 'badge' => 'Edisi Lengkap', 'is_featured' => false, 'sort_order' => 1,
                 'description' => "Versi lengkap dari ebook gratis Kenali Dirimu, untuk kamu yang ingin arah karier remote yang benar-benar dipikirkan, bukan tebakan.\n\n## Isinya\n- **Peta medan**: 4 bentuk kerja remote, mitos vs fakta, apa yang dicari perusahaan, dan tantangan nyatanya\n- **Audit diri 6 lensa**: pengalaman, skill, minat (kuis RIASEC), kecocokan dengan kerja remote, bahasa Inggris (standar CEFR), serta modal teknis, waktu, dan keuangan\n- **Sintesis**: 8 profil profesi remote, matriks kecocokan, 2 studi kasus, Kartu Arah Karier, dan rencana 30 hari\n\n## Disusun dari data\nMengacu pada EF English Proficiency Index 2025, standar CEFR dari Council of Europe, model minat karier Holland (RIASEC), riset tentang skill kerja remote, dan contoh syarat dari lowongan nyata. Semua sumber dicantumkan di halaman referensi.\n\n> Format PDF A5, nyaman dibaca di HP dan bisa dicetak. File langsung dikirim ke email setelah pembayaran di lynk.id.",
             ],
+            'tabel-profesi-remote' => [
+                'name' => 'Tabel 8 Profesi Remote (Gratis)',
+                'tagline' => 'Bandingkan 8 profesi remote dalam satu tabel, lengkap dengan kata kunci lowongannya.',
+                'features' => ['Perbandingan 8 profesi dalam 1 tabel', 'Level bahasa Inggris & lama belajar', 'Cocok untukmu jika…', 'Kata kunci untuk mencari lowongan'],
+                'price' => 0, 'compare_price' => null, 'badge' => 'Gratis', 'is_featured' => false, 'sort_order' => 2,
+                'description' => "Gambaran cepat 8 profesi remote untuk Step 02: customer support, virtual assistant, content writer, social media specialist, graphic designer, digital marketer, data analyst, dan web developer.\n\n> Gratis. Ambil di lynk.id, file langsung dikirim ke email kamu.",
+            ],
+            'peta-profesi-remote' => [
+                'name' => 'Ebook Peta Profesi Remote',
+                'tagline' => '8 profesi remote dibedah lengkap supaya kamu memilih dengan data, bukan ikut-ikutan.',
+                'features' => ['39 halaman, 3 halaman per profesi', 'Contoh hari kerja, skill & tools dari lowongan', 'Jenjang karier & data gaji pasar', 'Matriks keputusan + riset 10 lowongan'],
+                'price' => 29000, 'compare_price' => null, 'badge' => 'Edisi Lengkap', 'is_featured' => false, 'sort_order' => 3,
+                'description' => "Ebook Step 02 dari seri Jalur Remote. Setiap profesi dibahas dalam tiga halaman dengan susunan yang sama, supaya mudah dibandingkan.\n\n## Setiap profil berisi\n- Contoh satu hari kerja dan tugas utama\n- Skill dan tools yang paling sering diminta lowongan\n- Kata kunci untuk mencari lowongan\n- Jenjang karier, plus-minus, dan cocok untuk siapa\n- Data gaji pasar Indonesia dari JobStreet (bila tersedia)\n- Langkah pertama yang bisa dilakukan minggu ini\n\n## Untuk memutuskan\nMatriks keputusan berbobot, lembar riset 10 lowongan, cara riset gaji sendiri, dan Kartu Keputusan Profesi.\n\n## Disusun dari data\nO*NET, Stack Overflow Developer Survey 2025, LinkedIn Skills on the Rise 2026, analisis lowongan data analyst, dan halaman gaji JobStreet Indonesia. Semua sumber dicantumkan.\n\n> Format PDF A5. File langsung dikirim ke email setelah pembayaran di lynk.id.",
+            ],
             'checklist-cv-remote' => [
                 'name' => 'Checklist CV Remote (Gratis)',
                 'tagline' => 'Cek CV kamu dalam 10 menit sebelum kirim lamaran ke perusahaan remote.',

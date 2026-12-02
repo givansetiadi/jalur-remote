@@ -66,6 +66,11 @@ class SiteTest extends TestCase
         $this->assertStringContainsString('Ebook Kenali Dirimu: Edisi Lengkap', $step1);
         $this->assertStringContainsString('Beli Rp29.000', $step1);
         $this->assertStringContainsString('Ambil gratis', $step1);
+
+        // Step 2: tabel gratis dan ebook Peta Profesi Remote.
+        $step2 = substr($html, strpos($html, 'id="step-2"'), strpos($html, 'id="step-3"') - strpos($html, 'id="step-2"'));
+        $this->assertStringContainsString('Tabel 8 Profesi Remote (Gratis)', $step2);
+        $this->assertStringContainsString('Ebook Peta Profesi Remote', $step2);
     }
 
     public function test_admin_can_edit_roadmap_step(): void
