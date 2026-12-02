@@ -221,7 +221,7 @@ class SiteTest extends TestCase
         $vacancy = Vacancy::where('company', 'PT Uji')->first();
         $this->assertSame('customer-support-malam', $vacancy->slug);
         $this->assertTrue($vacancy->is_verified);
-        $this->get(route('vacancies.index'))->assertSee('Customer Support Malam');
+        $this->get(route('vacancies.show', $vacancy))->assertOk()->assertSee('Customer Support Malam');
 
         $this->post(route('admin.vacancies.store'), [
             'title' => 'X', 'company' => 'Y', 'category' => 'customer-support', 'job_type' => 'full-time', 'scope' => 'indonesia',
