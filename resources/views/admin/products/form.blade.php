@@ -66,6 +66,16 @@
                     <input type="text" id="badge" name="badge" value="{{ old('badge', $product->badge) }}" maxlength="30" placeholder="Terlaris / Baru / Gratis">
                 </div>
                 <div class="field">
+                    <label for="roadmap_step">Tampil di roadmap</label>
+                    <select id="roadmap_step" name="roadmap_step">
+                        <option value="">— Tidak ditempel —</option>
+                        @foreach (\App\Models\RoadmapStep::orderBy('number')->get() as $s)
+                            <option value="{{ $s->number }}" @selected((string) old('roadmap_step', $product->roadmap_step) === (string) $s->number)>Step {{ $s->code }} · {{ $s->label }}</option>
+                        @endforeach
+                    </select>
+                    <div class="hint">Produk muncul sebagai "lapak" di step ini pada halaman utama.</div>
+                </div>
+                <div class="field">
                     <label for="sort_order">Urutan tampil</label>
                     <input type="number" id="sort_order" name="sort_order" min="0" value="{{ old('sort_order', $product->sort_order ?? 0) }}">
                     <div class="hint">Angka kecil tampil lebih dulu.</div>

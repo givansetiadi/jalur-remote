@@ -81,6 +81,9 @@ class VacancyController extends Controller
         }
         $data['published_at'] = $data['published_at'] ?? ($vacancy?->published_at ?? now());
 
+        // Tanggal pada cap "Dicek": diisi saat pertama kali ditandai sudah dicek.
+        $data['verified_at'] = $data['is_verified'] ? ($vacancy?->verified_at ?? now()) : null;
+
         return $data;
     }
 }

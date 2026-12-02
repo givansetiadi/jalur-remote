@@ -1,24 +1,17 @@
-<a href="{{ route('vacancies.show', $vacancy) }}" class="card job">
-    <div class="job-top">
-        <div class="monogram" aria-hidden="true">{{ mb_strtoupper(mb_substr($vacancy->company, 0, 1)) }}</div>
-        <div>
-            <p class="job-title">{{ $vacancy->title }}</p>
-            <div class="job-company">{{ $vacancy->company }}</div>
-        </div>
+<a href="{{ route('vacancies.show', $vacancy) }}" class="job">
+    <div>
+        <span class="job-co">{{ $vacancy->company }}</span>
+        <span class="job-title">{{ $vacancy->title }}</span>
+        <span class="job-meta">
+            <span>{{ $vacancy->category_label }}</span><span>{{ $vacancy->job_type_label }}</span><span>{{ $vacancy->scope === 'global' ? 'Luar negeri' : 'Indonesia' }}</span>@unless ($vacancy->english_required)<span>Tanpa wajib Inggris</span>@endunless @if ($vacancy->level === 'pemula')<span class="beginner">Ramah pemula</span>@endif
+        </span>
     </div>
-    <div class="tags">
-        <span class="tag tag--emerald">{{ $vacancy->category_label }}</span>
-        <span class="tag">{{ $vacancy->job_type_label }}</span>
-        @if ($vacancy->level === 'pemula')<span class="tag tag--gold">Ramah pemula</span>@endif
-        <span class="tag tag--line">@icon($vacancy->scope === 'global' ? 'globe' : 'map-pin') {{ $vacancy->scope === 'global' ? 'Luar negeri' : 'Indonesia' }}</span>
-        @unless ($vacancy->english_required)<span class="tag tag--line">Tanpa wajib Inggris</span>@endunless
-    </div>
-    <div class="job-foot">
-        <span class="job-salary">{{ $vacancy->salary_text ?: 'Gaji tidak disebutkan' }}</span>
+    <div @class(['job-pay', 'none' => ! $vacancy->salary_text])>{{ $vacancy->salary_text ?: 'Gaji tidak disebut' }}</div>
+    <div class="job-side">
         @if ($vacancy->is_verified)
-            <span class="verified">@icon('shield') Terverifikasi</span>
+            <span class="stamp" title="Sudah dicek ke sumber resmi"><b>Dicek</b>{{ ($vacancy->verified_at ?? $vacancy->updated_at)->format('d.m.y') }}</span>
         @else
-            <span>{{ $vacancy->published_at?->diffForHumans() }}</span>
+            <span class="job-date">{{ $vacancy->published_at?->translatedFormat('j M') }}</span>
         @endif
     </div>
 </a>

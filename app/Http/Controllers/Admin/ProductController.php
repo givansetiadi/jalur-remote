@@ -61,6 +61,7 @@ class ProductController extends Controller
             'badge' => ['nullable', 'string', 'max:30'],
             'lynk_url' => ['nullable', 'url:http,https', 'max:255'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
+            'roadmap_step' => ['nullable', 'integer', 'between:1,20'],
             'photo' => ['nullable', 'image', 'max:2048'],
             'remove_photo' => ['nullable', 'boolean'],
         ]);

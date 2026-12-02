@@ -6,15 +6,16 @@
     @php
         $pageTitle = trim($__env->yieldContent('title'));
         $nav = [
-            ['vacancies.*', 'vacancies.index', 'Loker Remote'],
-            ['paths.*', 'paths.index', 'Jalur Belajar'],
+            ['home', 'home', 'Roadmap'],
+            ['paths.*', 'paths.index', 'Profesi'],
+            ['vacancies.*', 'vacancies.index', 'Loker'],
             ['posts.*', 'posts.index', 'Panduan'],
-            ['scam-check', 'scam-check', 'Cek Loker Palsu'],
+            ['scam-check', 'scam-check', 'Cek loker palsu'],
         ];
     @endphp
-    <title>{{ $pageTitle ? $pageTitle.' · '.$site['site_name'] : $site['site_name'].' — '.$site['tagline'] }}</title>
+    <title>{{ $pageTitle ? $pageTitle.' · '.$site['site_name'] : $site['site_name'].' · '.$site['tagline'] }}</title>
     <meta name="description" content="@yield('description', $site['hero_subtitle'])">
-    <meta name="theme-color" content="#0b1713">
+    <meta name="theme-color" content="#f6f5f1">
     <meta property="og:site_name" content="{{ $site['site_name'] }}">
     <meta property="og:title" content="{{ $pageTitle ?: $site['site_name'] }}">
     <meta property="og:description" content="@yield('description', $site['hero_subtitle'])">
@@ -22,25 +23,22 @@
     <meta property="og:url" content="{{ url()->current() }}">
     @hasSection('og_image')<meta property="og:image" content="@yield('og_image')">@endif
     <link rel="canonical" href="{{ url()->current() }}">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='11' fill='%2310251e'/><path d='M11 28.5c7 0 5.5-17 18-17' stroke='%23dcc28b' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-dasharray='.5 4.5'/><circle cx='11' cy='28.5' r='3' fill='%23efe9dc'/><circle cx='29' cy='11.5' r='3.6' fill='%23dcc28b'/></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23151515'/><circle cx='16' cy='16' r='6' fill='%232a3aa3'/></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/site.css') }}?v={{ filemtime(public_path('css/site.css')) }}">
     @stack('head')
 </head>
 <body>
     <header class="header">
         <div class="wrap">
-            <a href="{{ route('home') }}" class="logo" aria-label="{{ $site['site_name'] }} — beranda">
-                @include('partials.logo-mark')
-                <span class="logo-text">{{ $site['site_name'] }}</span>
-            </a>
+            <a href="{{ route('home') }}" class="logo"><span class="logo-dot" aria-hidden="true"></span>{{ $site['site_name'] }}</a>
             <nav class="nav" aria-label="Menu utama">
                 @foreach ($nav as [$pattern, $route, $label])
                     <a href="{{ route($route) }}" @class(['is-active' => request()->routeIs($pattern)])>{{ $label }}</a>
                 @endforeach
-                <a href="{{ route('products.index') }}" class="btn btn--gold">Starter Kit</a>
+                <a href="{{ route('products.index') }}" class="btn btn--sm">Starter kit</a>
             </nav>
             <details class="menu">
                 <summary>Menu</summary>
@@ -48,7 +46,7 @@
                     @foreach ($nav as [$pattern, $route, $label])
                         <a href="{{ route($route) }}">{{ $label }}</a>
                     @endforeach
-                    <a href="{{ route('products.index') }}" class="btn btn--gold">Starter Kit</a>
+                    <a href="{{ route('products.index') }}" class="btn">Starter kit</a>
                 </div>
             </details>
         </div>
@@ -60,29 +58,26 @@
 
     <footer class="footer">
         <div class="wrap">
-            <div class="footer-top">
+            <div class="footer-grid">
                 <div>
-                    <a href="{{ route('home') }}" class="logo">@include('partials.logo-mark')<span class="logo-text">{{ $site['site_name'] }}</span></a>
-                    <p>{{ $site['tagline'] }}. Loker yang sudah dicek, jalur belajar yang jelas, dan bahan lamaran yang siap pakai.</p>
-                    <div class="footer-promise">
-                        @icon('shield')
-                        <div><b>Janji kami:</b> kami tidak pernah memungut biaya dari pelamar kerja, dan tidak membagikan loker yang memungut biaya.</div>
-                    </div>
+                    <a href="{{ route('home') }}" class="logo" style="margin-bottom:10px"><span class="logo-dot" aria-hidden="true"></span>{{ $site['site_name'] }}</a>
+                    <p>{{ $site['tagline'] }}. Kami tidak memungut biaya apa pun dari pelamar, dan tidak menayangkan loker yang memungut biaya.</p>
                 </div>
                 <div>
-                    <h4>Jelajahi</h4>
-                    <a href="{{ route('vacancies.index') }}">Loker Remote</a>
-                    <a href="{{ route('paths.index') }}">Jalur Belajar</a>
+                    <h4>Situs</h4>
+                    <a href="{{ route('vacancies.index') }}">Loker remote</a>
+                    <a href="{{ route('home') }}">Roadmap 7 step</a>
+                    <a href="{{ route('paths.index') }}">Profesi remote</a>
                     <a href="{{ route('posts.index') }}">Panduan</a>
-                    <a href="{{ route('scam-check') }}">Cek Loker Palsu</a>
+                    <a href="{{ route('scam-check') }}">Cek loker palsu</a>
                 </div>
                 <div>
-                    <h4>Starter Kit</h4>
+                    <h4>Starter kit</h4>
                     <a href="{{ route('products.index') }}">Semua produk</a>
-                    @if ($site['lynk_url'])<a href="{{ $site['lynk_url'] }}" target="_blank" rel="noopener">Toko di lynk.id ↗</a>@endif
+                    @if ($site['lynk_url'])<a href="{{ $site['lynk_url'] }}" target="_blank" rel="noopener">Toko lynk.id ↗</a>@endif
                 </div>
                 <div>
-                    <h4>Terhubung</h4>
+                    <h4>Kontak</h4>
                     @if ($site['threads_url'])<a href="{{ $site['threads_url'] }}" target="_blank" rel="noopener">Threads ↗</a>@endif
                     @if ($site['instagram_url'])<a href="{{ $site['instagram_url'] }}" target="_blank" rel="noopener">Instagram ↗</a>@endif
                     @if ($site['whatsapp_url'])<a href="{{ $site['whatsapp_url'] }}" target="_blank" rel="noopener">Saluran WhatsApp ↗</a>@endif
@@ -90,8 +85,8 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <span>© {{ date('Y') }} {{ $site['site_name'] }}. Hak cipta dilindungi.</span>
-                <span>Pembayaran produk diproses oleh lynk.id</span>
+                <span>© {{ date('Y') }} {{ $site['site_name'] }}</span>
+                <span>Pembayaran produk lewat lynk.id</span>
             </div>
         </div>
     </footer>

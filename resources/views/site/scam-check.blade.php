@@ -1,7 +1,7 @@
 @extends('layouts.site')
 
 @section('title', 'Cek Loker Palsu')
-@section('description', 'Jawab 10 pertanyaan singkat untuk mengecek apakah loker kerja dari rumah (WFH) yang kamu temukan berisiko penipuan.')
+@section('description', 'Sepuluh pertanyaan singkat untuk mengecek apakah loker kerja dari rumah (WFH) yang kamu temukan berisiko penipuan.')
 
 @php
 $signs = [
@@ -11,7 +11,7 @@ $signs = [
     [2, 'Gaji tidak masuk akal', 'Contoh: Rp500 ribu per hari untuk kerja satu jam tanpa keahlian.'],
     [2, 'Dihubungi duluan oleh nomor asing', 'Lewat WhatsApp atau Telegram, padahal kamu tidak pernah melamar.'],
     [2, 'Tidak ada interview sama sekali', 'Langsung "diterima" tanpa ditanya soal kemampuan atau pengalaman.'],
-    [1, 'Perusahaan tidak bisa dilacak', 'Tidak ada situs resmi, LinkedIn, atau alamat yang jelas.'],
+    [1, 'Perusahaannya tidak bisa dilacak', 'Tidak ada situs resmi, LinkedIn, atau alamat yang jelas.'],
     [1, 'Rekruter memakai email gratisan', 'Perusahaan resmi biasanya memakai domain sendiri (nama@perusahaan.com).'],
     [1, 'Kamu didesak cepat memutuskan', '"Slot tinggal dua orang, putuskan dalam satu jam!"'],
     [1, 'Deskripsi pekerjaannya kabur', 'Hanya "kerja santai dari HP", tanpa penjelasan tugas yang jelas.'],
@@ -19,33 +19,32 @@ $signs = [
 @endphp
 
 @section('content')
-    <section class="page-hero">
-        <div class="wrap" style="max-width:860px">
-            <span class="eyebrow">Alat gratis</span>
-            <h1>Loker ini asli, <em>atau jebakan?</em></h1>
-            <p class="lead">Centang semua yang sesuai dengan loker yang kamu temukan. Hasilnya muncul langsung, dan tidak ada data yang dikirim ke mana pun.</p>
+    <section class="page-head">
+        <div class="wrap">
+            <p class="crumbs"><a href="{{ route('home') }}">Roadmap</a> / Step 06</p>
+            <h1>Cek loker palsu</h1>
+            <p class="lead">Centang yang sesuai dengan loker yang kamu temukan. Hasilnya langsung muncul di bawah. Tidak ada data yang dikirim ke mana pun.</p>
         </div>
     </section>
 
-    <section class="wrap" style="max-width:860px;padding-top:clamp(40px,6vw,64px);padding-bottom:clamp(72px,9vw,112px)">
+    <section class="wrap" style="max-width:820px;padding-top:28px;padding-bottom:clamp(56px,8vw,88px)">
         <div class="checker" id="checker">
             @foreach ($signs as [$weight, $title, $desc])
                 <label>
                     <input type="checkbox" data-weight="{{ $weight }}">
-                    <div><b>{{ $title }}</b><span>{{ $desc }}</span></div>
-                    <em @class(['w3' => $weight === 3])>{{ [1 => 'Waspada', 2 => 'Bahaya', 3 => 'Fatal'][$weight] }}</em>
+                    <span><b>{{ $title }}</b><span>{{ $desc }}</span></span>
+                    <em @class(['w3' => $weight === 3])>{{ [1 => 'waspada', 2 => 'bahaya', 3 => 'fatal'][$weight] }}</em>
                 </label>
             @endforeach
         </div>
 
         <div class="verdict" id="verdict" data-level="ok" aria-live="polite">
-            <div class="verdict-meter" id="meter" style="--p:0"><span id="score">0</span></div>
+            <span class="verdict-score" id="score">0%</span>
             <div><b id="v-title">Belum ada tanda bahaya yang dicentang.</b><p id="v-text">Tetap cocokkan link lamaran dengan situs resmi perusahaan sebelum mengirim data.</p></div>
         </div>
 
-        <div class="card prose" style="margin-top:40px;padding:clamp(24px,4vw,40px)">
-            <span class="kicker">Langkah darurat</span>
-            <h2 style="margin-top:8px">Kalau sudah <em>terlanjur?</em></h2>
+        <div class="prose" style="margin-top:40px">
+            <h2>Kalau sudah terlanjur</h2>
             <ol>
                 <li><strong>Hentikan komunikasi</strong> dan jangan transfer uang lagi, sekecil apa pun.</li>
                 <li><strong>Simpan bukti</strong>: tangkapan layar chat, nomor rekening, dan bukti transfer.</li>
@@ -56,17 +55,11 @@ $signs = [
         </div>
 
         @if ($posts->isNotEmpty())
-            <div class="head" style="margin-top:64px"><div><span class="eyebrow">Bacaan keamanan</span><h2>Kenali <em>polanya.</em></h2></div></div>
-            <div class="grid grid-2">@each('partials.post-card', $posts, 'post')</div>
+            <h2 style="margin-top:40px">Bacaan terkait</h2>
+            <div class="posts">@each('partials.post-card', $posts, 'post')</div>
         @endif
 
-        <div class="seal" style="margin-top:48px;justify-content:space-between;flex-wrap:wrap">
-            <div style="display:flex;gap:18px;align-items:center">
-                <div class="seal-badge">@icon('shield')</div>
-                <div><b>Ingin lebih tenang?</b><span>Pilih dari loker yang sudah kami verifikasi ke sumber resmi.</span></div>
-            </div>
-            <a href="{{ route('vacancies.index') }}" class="btn btn--dark">Lihat loker terverifikasi @icon('arrow-right')</a>
-        </div>
+        <p style="margin-top:32px">Lebih aman memilih dari <a href="{{ route('vacancies.index') }}">loker yang sudah kami cek</a>.</p>
     </section>
 @endsection
 
@@ -81,7 +74,7 @@ $signs = [
         ok: ['Belum ada tanda bahaya yang dicentang.', 'Tetap cocokkan link lamaran dengan situs resmi perusahaan sebelum mengirim data.'],
         low: ['Ada sedikit tanda yang perlu dicek.', 'Belum tentu penipuan. Cari nama perusahaannya di Google dan LinkedIn, dan pastikan emailnya dari domain resmi.'],
         warn: ['Hati-hati, risikonya cukup tinggi.', 'Jangan kirim data pribadi atau uang. Minta kontrak tertulis dan cek perusahaannya lebih dulu.'],
-        bad: ['Sangat mungkin penipuan. Hentikan sekarang.', 'Perusahaan asli tidak meminta uang, top-up, atau OTP. Jangan lanjutkan dan ikuti langkah darurat di bawah.']
+        bad: ['Sangat mungkin penipuan. Hentikan sekarang.', 'Perusahaan asli tidak meminta uang, top-up, atau OTP. Ikuti langkah di bawah.']
     };
     function update() {
         var score = 0, critical = false;
@@ -91,7 +84,6 @@ $signs = [
         var level = critical || score >= 5 ? 'bad' : score >= 3 ? 'warn' : score > 0 ? 'low' : 'ok';
         var pct = Math.min(100, Math.round(score / max * 100 * (critical ? 2.2 : 1.6)));
         verdict.dataset.level = level === 'low' ? 'ok' : level;
-        document.getElementById('meter').style.setProperty('--p', pct);
         document.getElementById('score').textContent = pct + '%';
         document.getElementById('v-title').textContent = levels[level][0];
         document.getElementById('v-text').textContent = levels[level][1];

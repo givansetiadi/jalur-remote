@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\LearningPath;
 use App\Models\Post;
 use App\Models\Product;
+use App\Models\RoadmapStep;
 use App\Models\Subscriber;
 use App\Models\Testimonial;
 use App\Models\Vacancy;
@@ -15,15 +16,14 @@ class SiteController extends Controller
 {
     public function home()
     {
+        $paths = LearningPath::published()->get();
+
         return view('site.home', [
-            'vacancies' => Vacancy::open()->latest('published_at')->latest('id')->take(6)->get(),
+            'steps' => RoadmapStep::published()->with(['activities.path', 'products'])->get(),
+            'paths' => $paths,
+            'vacancies' => Vacancy::open()->orderByDesc('is_verified')->latest('published_at')->take(4)->get(),
             'openCount' => Vacancy::open()->count(),
-            'paths' => LearningPath::published()->take(6)->get(),
-            'posts' => Post::published()->latest('published_at')->take(3)->get(),
-            'products' => Product::published()->take(3)->get(),
-            'featured' => Product::published()->where('is_featured', true)->first(),
             'testimonials' => Testimonial::published()->take(6)->get(),
-            'verifiedCount' => Vacancy::open()->where('is_verified', true)->count(),
         ]);
     }
 

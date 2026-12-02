@@ -1,193 +1,211 @@
 @extends('layouts.site')
 
+@php
+    $totalGeneral = $steps->sum(fn ($s) => $s->activities->whereNull('learning_path_id')->count());
+    $interests = [
+        'customer-support-remote' => 'Membantu orang dan menjawab pertanyaan',
+        'virtual-assistant' => 'Mengatur jadwal, data, dan administrasi',
+        'content-writer' => 'Menulis',
+        'social-media-specialist' => 'Membuat konten media sosial',
+        'graphic-designer' => 'Mendesain visual',
+        'digital-marketer' => 'Iklan, promosi, dan angka penjualan',
+        'data-analyst' => 'Mengolah data dan angka',
+        'web-developer' => 'Coding dan membuat aplikasi',
+    ];
+    $interests = array_intersect_key($interests, $paths->pluck('title', 'slug')->all());
+@endphp
+
 @section('content')
-    {{-- ============ HERO ============ --}}
+    {{-- ============ PEMBUKA ============ --}}
     <section class="hero">
-        <div class="wrap">
+        <div class="wrap hero-grid">
             <div>
-                <span class="eyebrow reveal">{{ $site['tagline'] }}</span>
-                <h1 class="reveal reveal-2">{!! preg_replace('/(dari mana saja)/iu', '<em>$1</em>', e($site['hero_title'])) !!}</h1>
-                <p class="lead reveal reveal-2">{{ $site['hero_subtitle'] }}</p>
-                <div class="hero-actions reveal reveal-3">
-                    <a href="{{ route('paths.index') }}" class="btn btn--gold">Mulai perjalananmu @icon('arrow-right')</a>
-                    <a href="{{ route('vacancies.index') }}" class="btn btn--line">Lihat loker remote</a>
-                </div>
-                <div class="hero-stats reveal reveal-3">
-                    <div><b>{{ $openCount }}</b>loker remote terbuka</div>
-                    <div><b>{{ $verifiedCount }}</b>sudah diverifikasi</div>
-                    <div><b>{{ $paths->count() }}</b>jalur profesi</div>
-                </div>
+                <p class="label">{{ $site['tagline'] }} · 7 step</p>
+                <h1>{{ $site['hero_title'] }}</h1>
+                <p class="lead">{{ $site['hero_subtitle'] }}</p>
             </div>
 
-            <div class="pass reveal reveal-3" aria-label="Rute menuju kerja remote">
-                <div class="pass-top"><span>Boarding pass</span><span>Kelas · Remote</span></div>
-                <div class="pass-route">
-                    <div class="pass-code">Kantor<small>Berangkat</small></div>
-                    <div class="pass-line">@icon('plane')</div>
-                    <div class="pass-code pass-code--end">Bebas<small>Tujuan</small></div>
+            <div class="panel" id="panel">
+                <label class="panel-field">
+                    <span class="label">Profesi yang kamu tuju</span>
+                    <select id="profession">
+                        <option value="">Belum tahu, bantu saya pilih</option>
+                        @foreach ($paths as $p)<option value="{{ $p->slug }}">{{ $p->title }}</option>@endforeach
+                    </select>
+                </label>
+                <div class="panel-progress">
+                    <div class="bar"><span id="bar-total"></span></div>
+                    <p class="mono"><b id="done-total">0</b> dari <b id="all-total">{{ $totalGeneral }}</b> aktivitas · <b id="pct-total">0%</b></p>
                 </div>
-                <div class="pass-meta">
-                    <div><span>Penumpang</span><b>Kamu</b></div>
-                    <div><span>Rute</span><b>4 pemberhentian</b></div>
-                    <div><span>Biaya mulai</span><b>Rp0</b></div>
-                </div>
-                <div class="pass-tear"></div>
-                <ol class="pass-stops">
-                    <li><i>1</i><div><b>Pilih profesi remote</b><small>Sesuaikan dengan minat dan kemampuanmu</small></div></li>
-                    <li><i>2</i><div><b>Kuasai skill intinya</b><small>Jalur belajar terarah, sumbernya gratis</small></div></li>
-                    <li><i>3</i><div><b>Siapkan lamaran yang dilirik</b><small>CV ramah ATS, cover letter, portofolio</small></div></li>
-                    <li><i>★</i><div><b>Lamar loker yang terverifikasi</b><small>Bebas modus penipuan</small></div></li>
+                <ol class="index">
+                    @foreach ($steps as $step)
+                        <li><a href="#step-{{ $step->number }}" data-index="{{ $step->number }}"><span class="mono">{{ $step->code }}</span>{{ $step->label }}<i class="mono" data-index-count="{{ $step->number }}"></i></a></li>
+                    @endforeach
                 </ol>
-                <div class="pass-barcode" aria-hidden="true"></div>
+                <p class="panel-note">Progres tersimpan di browser ini. <button type="button" class="linkish" id="reset">Mulai ulang</button></p>
             </div>
         </div>
     </section>
 
-    {{-- ============ JAMINAN ============ --}}
-    <div class="assure">
+    {{-- ============ ROADMAP ============ --}}
+    <section class="roadmap">
         <div class="wrap">
-            <div>@icon('shield')<span>Diverifikasi manual<small>Dicek ke sumber resmi</small></span></div>
-            <div>@icon('clock')<span>Selalu terkini<small>Loker tutup otomatis hilang</small></span></div>
-            <div>@icon('lock')<span>Tanpa biaya pelamar<small>Loker berbayar kami tolak</small></span></div>
-            <div>@icon('card')<span>Pembayaran aman<small>Diproses oleh lynk.id</small></span></div>
-        </div>
-    </div>
+            <ol class="road">
+                @foreach ($steps as $step)
+                    <li class="rstep" id="step-{{ $step->number }}" data-step="{{ $step->number }}">
+                        <div class="rstep-node mono" aria-hidden="true">{{ $step->code }}</div>
+                        <div class="rstep-body">
+                            <p class="label">Step {{ $step->code }} · {{ $step->label }}</p>
+                            <h2>{{ $step->title }}</h2>
+                            <p class="rstep-goal"><b>Tujuan.</b> {{ $step->goal }}</p>
+                            @if ($step->description)<p class="rstep-desc">{{ $step->description }}</p>@endif
 
-    {{-- ============ MASALAH → SOLUSI ============ --}}
-    <section class="section">
-        <div class="wrap">
-            <div class="head">
-                <div>
-                    <span class="eyebrow">Kenapa banyak yang menyerah</span>
-                    <h2>Masalahnya bukan kemampuanmu. <em>Masalahnya arah.</em></h2>
-                    <p>Hampir semua pencari kerja remote tersandung di tiga titik yang sama. Kami merancang semuanya untuk menyelesaikan tiga titik itu.</p>
-                </div>
-            </div>
-            <div class="problems">
-                <div class="problem">
-                    <div class="problem-num">01</div>
-                    <h3>Loker palsu di mana-mana</h3>
-                    <p>Iklan "kerja dari rumah" penuh modus: biaya pendaftaran, tugas like berbayar, hingga permintaan OTP.</p>
-                    <div class="problem-fix">@icon('check') Setiap loker kami cocokkan dengan sumber resmi sebelum tayang.</div>
-                </div>
-                <div class="problem">
-                    <div class="problem-num">02</div>
-                    <h3>CV tidak pernah dibalas</h3>
-                    <p>Perusahaan remote memakai sistem penyaring otomatis (ATS). CV yang tidak terbaca tersingkir sebelum dilihat manusia.</p>
-                    <div class="problem-fix">@icon('check') Panduan dan template CV yang disusun agar terbaca ATS.</div>
-                </div>
-                <div class="problem">
-                    <div class="problem-num">03</div>
-                    <h3>Tidak tahu harus mulai dari mana</h3>
-                    <p>Terlalu banyak kursus, terlalu banyak saran. Akhirnya belajar sedikit-sedikit tanpa pernah siap melamar.</p>
-                    <div class="problem-fix">@icon('check') Jalur belajar per profesi, langkah demi langkah sampai siap melamar.</div>
-                </div>
-            </div>
+                            <div class="acts-head">
+                                <h3>Aktivitas</h3>
+                                <span class="mono" data-step-count="{{ $step->number }}"></span>
+                            </div>
+                            <ul class="acts">
+                                @foreach ($step->activities as $act)
+                                    <li class="act" data-key="{{ $act->key_code }}" data-path="{{ $act->path?->slug }}" @if ($act->learning_path_id) hidden @endif>
+                                        <label>
+                                            <input type="checkbox" class="act-done">
+                                            <span>{{ $act->text }}@if ($act->path)<em class="mono">{{ $act->path->title }}</em>@endif</span>
+                                        </label>
+                                        <button type="button" class="act-skip" title="Tandai sudah dikuasai">Sudah bisa</button>
+                                    </li>
+                                @endforeach
+                            </ul>
+                            <button type="button" class="linkish skip-step" data-skip-step="{{ $step->number }}">Saya sudah menguasai step ini, lewati semua</button>
+
+                            {{-- Alat khusus per step --}}
+                            @if ($step->number === 1 && $interests)
+                                <div class="tool" id="assessment">
+                                    <h3>Remote Readiness Assessment</h3>
+                                    <p class="muted">Enam pertanyaan, kurang dari dua menit. Hasilnya: saran profesi dan step mana yang sebaiknya kamu mulai.</p>
+                                    <form id="assess-form">
+                                        <fieldset><legend>1. Pengalaman kerja (termasuk freelance & organisasi)</legend>
+                                            <label><input type="radio" name="exp" value="0" required> Belum ada</label>
+                                            <label><input type="radio" name="exp" value="1"> Kurang dari 1 tahun</label>
+                                            <label><input type="radio" name="exp" value="2"> 1–3 tahun</label>
+                                            <label><input type="radio" name="exp" value="3"> Lebih dari 3 tahun</label>
+                                        </fieldset>
+                                        <fieldset><legend>2. Bahasa Inggris</legend>
+                                            <label><input type="radio" name="eng" value="0" required> Hanya paham sedikit</label>
+                                            <label><input type="radio" name="eng" value="1"> Bisa membaca dan menulis sederhana</label>
+                                            <label><input type="radio" name="eng" value="2"> Bisa bercakap dengan cukup lancar</label>
+                                            <label><input type="radio" name="eng" value="3"> Lancar</label>
+                                        </fieldset>
+                                        <fieldset><legend>3. Laptop dan internet stabil</legend>
+                                            <label><input type="radio" name="dev" value="1" required> Sudah punya</label>
+                                            <label><input type="radio" name="dev" value="0"> Belum</label>
+                                        </fieldset>
+                                        <fieldset><legend>4. Waktu belajar per hari</legend>
+                                            <label><input type="radio" name="time" value="0" required> Kurang dari 1 jam</label>
+                                            <label><input type="radio" name="time" value="1"> 1–2 jam</label>
+                                            <label><input type="radio" name="time" value="2"> Lebih dari 2 jam</label>
+                                        </fieldset>
+                                        <fieldset><legend>5. Kegiatan yang paling kamu nikmati</legend>
+                                            @foreach ($interests as $slug => $label)
+                                                <label><input type="radio" name="interest" value="{{ $slug }}" required> {{ $label }}</label>
+                                            @endforeach
+                                        </fieldset>
+                                        <fieldset><legend>6. Skill di bidang itu sekarang</legend>
+                                            <label><input type="radio" name="skill" value="0" required> Belum pernah mencoba</label>
+                                            <label><input type="radio" name="skill" value="1"> Pernah belajar sendiri</label>
+                                            <label><input type="radio" name="skill" value="2"> Pernah mengerjakan untuk orang lain</label>
+                                        </fieldset>
+                                        <button class="btn">Lihat hasil</button>
+                                    </form>
+                                    <div class="result" id="assess-result" hidden></div>
+                                </div>
+                            @endif
+
+                            @if ($step->number === 2 && $paths->isNotEmpty())
+                                <div class="tool">
+                                    <h3>Bandingkan profesi</h3>
+                                    <table class="table compare">
+                                        <thead><tr><th>Profesi</th><th>Level</th><th>Lama belajar</th><th>Perkiraan penghasilan</th><th></th></tr></thead>
+                                        <tbody>
+                                            @foreach ($paths as $p)
+                                                <tr>
+                                                    <td><a href="{{ route('paths.show', $p) }}">{{ $p->title }}</a><span class="sub">{{ $p->summary }}</span></td>
+                                                    <td class="num" data-label="Level">{{ $p->difficulty_label }}</td>
+                                                    <td class="num" data-label="Lama belajar">{{ $p->duration_text ?: '–' }}</td>
+                                                    <td class="num" data-label="Penghasilan">{{ \Illuminate\Support\Str::after($p->salary_text ?? '–', 'Perkiraan ') }}</td>
+                                                    <td><button type="button" class="btn btn--line btn--sm pick" data-pick="{{ $p->slug }}">Pilih</button></td>
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
+                            @endif
+
+                            @if ($step->number === 5)
+                                <div class="tool" id="ready">
+                                    <h3>Cek kesiapan melamar</h3>
+                                    <p class="muted">Jawab jujur. Kalau semuanya "ya", kamu siap masuk step 6.</p>
+                                    @foreach ([
+                                        'CV-ku satu sampai dua halaman, berbahasa Inggris, tanpa tabel dan foto',
+                                        'Aku punya link portofolio yang bisa dibuka siapa saja',
+                                        'Profil LinkedIn-ku sudah lengkap dan sesuai CV',
+                                        'Aku bisa memperkenalkan diri satu menit dalam bahasa Inggris',
+                                        'Aku tahu kisaran gaji atau tarif yang akan kuminta',
+                                        'Aku punya daftar minimal 10 loker atau klien incaran',
+                                    ] as $q)
+                                        <label class="yes"><input type="checkbox" class="ready-q"> {{ $q }}</label>
+                                    @endforeach
+                                    <p class="result" id="ready-result"></p>
+                                </div>
+                            @endif
+
+                            @if ($step->number === 6 && $vacancies->isNotEmpty())
+                                <div class="tool">
+                                    <h3>Loker remote terbaru <span class="mono muted">· {{ $openCount }} terbuka</span></h3>
+                                    <div class="jobs">@each('partials.vacancy-card', $vacancies, 'vacancy')</div>
+                                    <p style="margin-top:14px"><a href="{{ route('vacancies.index') }}">Lihat semua loker</a> · <a href="{{ route('scam-check') }}">Cek loker palsu</a></p>
+                                </div>
+                            @endif
+
+                            @if ($step->materials)
+                                <details class="materials">
+                                    <summary>Materi & resource</summary>
+                                    <div class="prose">{!! $step->materials_html !!}</div>
+                                </details>
+                            @endif
+
+                            <div class="output"><span class="label">Hasil step ini</span><b>{{ $step->output }}</b></div>
+
+                            @if ($step->products->isNotEmpty())
+                                <div class="lapak">
+                                    <p class="label">Lapak · bahan siap pakai untuk step ini</p>
+                                    @foreach ($step->products as $product)
+                                        <div class="lapak-item">
+                                            <div>
+                                                <a href="{{ route('products.show', $product) }}" class="lapak-name">{{ $product->name }}</a>
+                                                @if ($product->tagline)<span>{{ $product->tagline }}</span>@endif
+                                            </div>
+                                            <div class="lapak-buy">
+                                                @include('partials.price')
+                                                <a href="{{ route('products.buy', $product) }}" class="btn btn--sm" target="_blank" rel="noopener">{{ $product->price > 0 ? 'Beli' : 'Ambil' }} ↗</a>
+                                            </div>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            @endif
+                        </div>
+                    </li>
+                @endforeach
+            </ol>
         </div>
     </section>
 
-    {{-- ============ METODE VERIFIKASI ============ --}}
-    <section class="section section--ivory">
-        <div class="wrap method">
-            <div>
-                <span class="eyebrow">Standar verifikasi</span>
-                <h2>Empat lapis pengecekan <em>sebelum sebuah loker tayang.</em></h2>
-                <p class="lead">Kepercayaanmu adalah hal yang paling kami jaga. Itu sebabnya kami lebih memilih menayangkan sedikit loker yang pasti, daripada banyak loker yang meragukan.</p>
-                <div class="seal">
-                    <div class="seal-badge">@icon('shield')</div>
-                    <div><b>Label "Terverifikasi"</b><span>hanya diberikan setelah keempat langkah ini lolos.</span></div>
-                </div>
-            </div>
-            <div class="method-steps">
-                <div class="method-step"><div><h3>Cek identitas perusahaan</h3><p>Situs resmi, domain email, dan jejak perusahaan di LinkedIn harus jelas dan saling cocok.</p></div></div>
-                <div class="method-step"><div><h3>Cocokkan dengan sumber asli</h3><p>Lowongan harus ada di halaman karier resmi atau platform rekrutmen tepercaya. Link lamar selalu mengarah ke sana.</p></div></div>
-                <div class="method-step"><div><h3>Saring pola penipuan</h3><p>Biaya pendaftaran, tugas berbayar, permintaan OTP, atau gaji tak masuk akal berarti langsung kami tolak.</p></div></div>
-                <div class="method-step"><div><h3>Turunkan saat ditutup</h3><p>Loker yang melewati batas lamar otomatis hilang dari daftar, supaya waktumu tidak terbuang.</p></div></div>
-            </div>
-        </div>
-    </section>
-
-    {{-- ============ LOKER TERBARU ============ --}}
-    <section class="section">
-        <div class="wrap">
-            <div class="head">
-                <div>
-                    <span class="eyebrow">Loker pilihan</span>
-                    <h2>Peluang remote <em>terbaru.</em></h2>
-                    <p>Dikurasi setiap hari, dari perusahaan Indonesia dan luar negeri.</p>
-                </div>
-                <a href="{{ route('vacancies.index') }}" class="link-arrow">Semua loker @icon('arrow-right')</a>
-            </div>
-            @if ($vacancies->isEmpty())
-                <div class="empty">@icon('search')Loker baru sedang dikurasi. Kembali lagi besok.</div>
-            @else
-                <div class="grid grid-3">@each('partials.vacancy-card', $vacancies, 'vacancy')</div>
-            @endif
-        </div>
-    </section>
-
-    {{-- ============ RENCANA 30 HARI ============ --}}
-    <section class="section on-dark" style="background:radial-gradient(700px 400px at 100% 0%, rgba(220,194,139,.12), transparent 60%), var(--forest)">
-        <div class="wrap">
-            <div class="head">
-                <div>
-                    <span class="eyebrow">Rencana 30 hari</span>
-                    <h2>Dari bingung sampai <em>siap melamar</em> dalam satu bulan.</h2>
-                    <p>Bukan janji instan. Ini rencana kerja yang realistis jika kamu konsisten satu sampai dua jam per hari.</p>
-                </div>
-            </div>
-            <div class="plan">
-                <div class="plan-week">
-                    <div class="plan-dot">@icon('compass')</div>
-                    <div><span class="kicker">Minggu 1</span><h3>Tentukan arah</h3><p>Pilih satu profesi remote dan pahami pekerjaan sehari-harinya.</p><a href="{{ route('paths.index') }}">Pilih jalur @icon('arrow-right')</a></div>
-                </div>
-                <div class="plan-week">
-                    <div class="plan-dot">@icon('book')</div>
-                    <div><span class="kicker">Minggu 2</span><h3>Bangun skill inti</h3><p>Ikuti langkah di jalur belajarmu dan kerjakan satu proyek latihan.</p><a href="{{ route('posts.index') }}">Baca panduan @icon('arrow-right')</a></div>
-                </div>
-                <div class="plan-week">
-                    <div class="plan-dot">@icon('file')</div>
-                    <div><span class="kicker">Minggu 3</span><h3>Siapkan lamaran</h3><p>Susun CV ramah ATS, cover letter, dan portofolio kecil yang meyakinkan.</p><a href="{{ route('products.index') }}">Lihat starter kit @icon('arrow-right')</a></div>
-                </div>
-                <div class="plan-week">
-                    <div class="plan-dot">@icon('send')</div>
-                    <div><span class="kicker">Minggu 4</span><h3>Melamar dengan strategi</h3><p>Kirim lima lamaran berkualitas per minggu ke loker yang terverifikasi.</p><a href="{{ route('vacancies.index', ['level' => 'pemula']) }}">Loker ramah pemula @icon('arrow-right')</a></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    {{-- ============ JALUR BELAJAR ============ --}}
-    @if ($paths->isNotEmpty())
-        <section class="section section--ivory">
-            <div class="wrap">
-                <div class="head">
-                    <div>
-                        <span class="eyebrow">Jalur belajar</span>
-                        <h2>Pilih profesimu. <em>Kami tunjukkan rutenya.</em></h2>
-                        <p>Setiap jalur berisi langkah konkret, perkiraan durasi, kisaran penghasilan, dan sumber belajar gratis.</p>
-                    </div>
-                    <a href="{{ route('paths.index') }}" class="link-arrow">Semua jalur @icon('arrow-right')</a>
-                </div>
-                <div class="grid grid-3">@each('partials.path-card', $paths, 'path')</div>
-            </div>
-        </section>
-    @endif
-
-    {{-- ============ TESTIMONI (hanya bila ada yang asli) ============ --}}
     @if ($testimonials->isNotEmpty())
         <section class="section">
             <div class="wrap">
-                <div class="head head--center">
-                    <div>
-                        <span class="eyebrow">Cerita mereka</span>
-                        <h2>Mereka sudah <em>sampai di tujuan.</em></h2>
-                    </div>
-                </div>
+                <div class="head"><h2>Dari yang sudah sampai</h2></div>
                 <div class="quotes">
                     @foreach ($testimonials as $t)
                         <figure class="quote">
-                            @icon('quote')
                             <blockquote>{{ $t->quote }}</blockquote>
                             <figcaption>
                                 @if ($t->photo_url)<img src="{{ $t->photo_url }}" alt="" class="avatar">@else<span class="avatar">{{ $t->initials }}</span>@endif
@@ -200,125 +218,153 @@
         </section>
     @endif
 
-    {{-- ============ PRODUK UNGGULAN ============ --}}
-    @if ($featured)
-        <section class="section">
-            <div class="wrap">
-                <div class="showcase">
-                    <div>
-                        <span class="eyebrow">{{ $featured->badge ?: 'Paling direkomendasikan' }}</span>
-                        <h2>{{ $featured->name }}</h2>
-                        @if ($featured->tagline)<p class="lead">{{ $featured->tagline }}</p>@endif
-                        @if ($featured->features)
-                            <ul class="checks" style="margin:26px 0 30px">
-                                @foreach (array_slice($featured->features, 0, 5) as $feature)<li>{{ $feature }}</li>@endforeach
-                            </ul>
-                        @endif
-                        <div style="margin-bottom:24px">@include('partials.price', ['product' => $featured])</div>
-                        <div style="display:flex;gap:12px;flex-wrap:wrap">
-                            <a href="{{ route('products.buy', $featured) }}" class="btn btn--gold" target="_blank" rel="noopener">Dapatkan sekarang @icon('arrow-up-right')</a>
-                            <a href="{{ route('products.show', $featured) }}" class="btn btn--line-light">Lihat isi lengkap</a>
-                        </div>
-                        <div class="showcase-note">
-                            <span>@icon('download') Akses instan via email</span>
-                            <span>@icon('card') QRIS, e-wallet, transfer</span>
-                            <span>@icon('clock') Sekali bayar, pakai selamanya</span>
-                        </div>
-                    </div>
-                    <div class="showcase-art">@include('partials.product-art', ['product' => $featured])</div>
-                </div>
-            </div>
-        </section>
-    @endif
-
-    {{-- ============ LAPAK ============ --}}
-    @if ($products->isNotEmpty())
-        <section class="section {{ $featured ? 'section--tight' : '' }}" style="{{ $featured ? 'padding-top:0' : '' }}">
-            <div class="wrap">
-                <div class="head">
-                    <div>
-                        <span class="eyebrow">Starter kit</span>
-                        <h2>Bahan lamaran <em>siap pakai.</em></h2>
-                        <p>Tidak perlu menyusun dari nol. Tinggal sesuaikan dengan dirimu, lalu kirim.</p>
-                    </div>
-                    <a href="{{ route('products.index') }}" class="link-arrow">Semua produk @icon('arrow-right')</a>
-                </div>
-                <div class="grid grid-3">@each('partials.product-card', $products, 'product')</div>
-            </div>
-        </section>
-    @endif
-
-    {{-- ============ SURAT PENDIRI (bila diisi) ============ --}}
     @if ($site['founder_note'])
-        <section class="section section--ivory">
-            <div class="wrap">
-                <div class="letter">
-                    <span class="eyebrow">Dari pendiri</span>
-                    <div class="icon-quote">@icon('quote')</div>
-                    <div class="letter-body">
-                        @foreach (preg_split('/\R{2,}/', trim($site['founder_note'])) as $para)<p>{{ $para }}</p>@endforeach
-                    </div>
-                    @if ($site['founder_name'])
-                        <div class="letter-sign"><b>{{ $site['founder_name'] }}</b>@if ($site['founder_role'])<span>{{ $site['founder_role'] }}</span>@endif</div>
-                    @endif
-                </div>
+        <section class="section section--white">
+            <div class="wrap letter">
+                <p class="label">Kenapa situs ini dibuat</p>
+                @foreach (preg_split('/\R{2,}/', trim($site['founder_note'])) as $para)<p>{{ $para }}</p>@endforeach
+                @if ($site['founder_name'])<p class="letter-sign"><b>{{ $site['founder_name'] }}</b>{{ $site['founder_role'] }}</p>@endif
             </div>
         </section>
     @endif
 
-    {{-- ============ PANDUAN ============ --}}
-    @if ($posts->isNotEmpty())
-        <section class="section">
-            <div class="wrap">
-                <div class="head">
-                    <div>
-                        <span class="eyebrow">Panduan</span>
-                        <h2>Bacaan untuk <em>langkah berikutnya.</em></h2>
-                    </div>
-                    <a href="{{ route('posts.index') }}" class="link-arrow">Semua panduan @icon('arrow-right')</a>
-                </div>
-                <div class="grid grid-3">@each('partials.post-card', $posts, 'post')</div>
-            </div>
-        </section>
-    @endif
-
-    {{-- ============ CEK LOKER PALSU ============ --}}
-    <section class="section section--tight section--ivory">
-        <div class="wrap">
-            <div style="display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center" class="scam-cta">
-                <div class="seal-badge" style="box-shadow:0 0 0 4px var(--ivory),0 0 0 5px var(--gold)">@icon('alert')</div>
-                <div>
-                    <h3 style="font-family:var(--serif);font-weight:400;font-size:1.8rem;margin:0 0 4px">Ragu dengan loker yang kamu temukan?</h3>
-                    <p class="muted" style="margin:0">Jawab 10 pertanyaan dan lihat seberapa besar risikonya penipuan. Gratis, tanpa daftar.</p>
-                </div>
-                <a href="{{ route('scam-check') }}" class="btn btn--dark">Cek sekarang @icon('arrow-right')</a>
-            </div>
-        </div>
-    </section>
-
-    {{-- ============ FAQ + GABUNG ============ --}}
     <section class="section">
-        <div class="wrap" style="display:grid;gap:clamp(64px,9vw,112px)">
-            <div class="faq-wrap">
-                <div>
-                    <span class="eyebrow">Pertanyaan umum</span>
-                    <h2>Sebelum kamu <em>memulai.</em></h2>
-                    <p class="lead">Masih ada yang mengganjal? Hubungi kami lewat Threads, kami senang membantu.</p>
-                </div>
-                <div class="faq">
-                    <details><summary>Apakah saya harus fasih bahasa Inggris?</summary><p>Tidak selalu. Banyak perusahaan Indonesia membuka posisi remote tanpa syarat bahasa Inggris. Gunakan filter "Tanpa wajib Inggris" di halaman loker. Untuk perusahaan luar negeri, kemampuan membaca dan menulis dasar biasanya cukup untuk posisi pemula.</p></details>
-                    <details><summary>Saya belum punya pengalaman. Apakah realistis?</summary><p>Realistis. Mulailah dari posisi ramah pemula seperti customer support, virtual assistant, atau admin media sosial. Ikuti jalur belajarnya, bangun portofolio kecil, lalu lamar loker berlabel "Ramah pemula".</p></details>
-                    <details><summary>Bagaimana kalian memastikan sebuah loker asli?</summary><p>Setiap loker melewati empat lapis pengecekan: identitas perusahaan, kecocokan dengan sumber resmi, penyaringan pola penipuan, dan penurunan otomatis saat ditutup. Hanya loker yang lolos semuanya yang mendapat label "Terverifikasi".</p></details>
-                    <details><summary>Apakah ada jaminan pasti diterima kerja?</summary><p>Tidak ada pihak jujur yang bisa menjamin itu, dan kami tidak akan berpura-pura. Yang kami berikan adalah arah yang jelas, loker yang aman, dan bahan lamaran yang membuat peluangmu jauh lebih besar.</p></details>
-                    <details><summary>Bagaimana cara membeli starter kit?</summary><p>Klik tombol "Dapatkan sekarang". Kamu akan diarahkan ke halaman produk di lynk.id. Setelah membayar lewat QRIS, e-wallet, atau transfer bank, file langsung dikirim ke email kamu.</p></details>
-                    <details><summary>Apakah semua konten di sini berbayar?</summary><p>Tidak. Loker, jalur belajar, panduan, dan alat cek loker palsu semuanya gratis. Starter kit adalah pilihan untuk kamu yang ingin bergerak lebih cepat.</p></details>
-                </div>
-            </div>
-            @include('partials.join')
-        </div>
+        <div class="wrap">@include('partials.join')</div>
     </section>
 @endsection
 
-@push('head')
-<style>@media (max-width: 760px) { .scam-cta { grid-template-columns: 1fr !important; justify-items: start; } }</style>
+@push('scripts')
+<script>
+(function () {
+    var KEY = 'jalur-remote-roadmap-v1';
+    var PATHS = @json($paths->pluck('title', 'slug'));
+    var state = { profession: '', done: {}, skip: {} };
+    try { state = Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+    var select = document.getElementById('profession');
+    var acts = Array.prototype.slice.call(document.querySelectorAll('.act'));
+
+    function visible(li) { return !li.dataset.path || li.dataset.path === state.profession; }
+
+    function render() {
+        select.value = PATHS[state.profession] ? state.profession : '';
+        var total = 0, totalDone = 0, perStep = {};
+        acts.forEach(function (li) {
+            var show = visible(li);
+            li.hidden = !show;
+            var k = li.dataset.key, done = !!state.done[k], skip = !!state.skip[k];
+            li.querySelector('.act-done').checked = done;
+            li.classList.toggle('is-done', done);
+            li.classList.toggle('is-skip', skip && !done);
+            li.querySelector('.act-skip').textContent = skip && !done ? 'Batal lewati' : 'Sudah bisa';
+            if (!show) return;
+            var s = li.closest('.rstep').dataset.step;
+            perStep[s] = perStep[s] || [0, 0];
+            perStep[s][1]++; total++;
+            if (done || skip) { perStep[s][0]++; totalDone++; }
+        });
+        document.querySelectorAll('.rstep').forEach(function (el) {
+            var c = perStep[el.dataset.step] || [0, 0];
+            var complete = c[1] > 0 && c[0] === c[1];
+            el.classList.toggle('is-complete', complete);
+            el.querySelector('[data-step-count]').textContent = c[0] + '/' + c[1] + ' selesai';
+            var idx = document.querySelector('[data-index-count="' + el.dataset.step + '"]');
+            if (idx) idx.textContent = complete ? 'selesai' : c[0] + '/' + c[1];
+            var link = document.querySelector('[data-index="' + el.dataset.step + '"]');
+            if (link) link.classList.toggle('is-complete', complete);
+        });
+        var pct = total ? Math.round(totalDone / total * 100) : 0;
+        document.getElementById('done-total').textContent = totalDone;
+        document.getElementById('all-total').textContent = total;
+        document.getElementById('pct-total').textContent = pct + '%';
+        document.getElementById('bar-total').style.width = pct + '%';
+    }
+
+    acts.forEach(function (li) {
+        var k = li.dataset.key;
+        li.querySelector('.act-done').addEventListener('change', function (e) {
+            if (e.target.checked) { state.done[k] = 1; } else { delete state.done[k]; }
+            save(); render();
+        });
+        li.querySelector('.act-skip').addEventListener('click', function () {
+            if (state.skip[k]) { delete state.skip[k]; } else { state.skip[k] = 1; delete state.done[k]; }
+            save(); render();
+        });
+    });
+
+    document.querySelectorAll('[data-skip-step]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            document.querySelectorAll('#step-' + btn.dataset.skipStep + ' .act').forEach(function (li) {
+                if (visible(li) && !state.done[li.dataset.key]) state.skip[li.dataset.key] = 1;
+            });
+            save(); render();
+        });
+    });
+
+    function setProfession(slug) { state.profession = slug; save(); render(); }
+    select.addEventListener('change', function () { setProfession(select.value); });
+    document.querySelectorAll('[data-pick]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            setProfession(btn.dataset.pick);
+            var step2 = document.querySelectorAll('#step-2 .act');
+            if (step2.length) { state.done[step2[step2.length - 1].dataset.key] = 1; save(); render(); }
+            btn.textContent = 'Dipilih';
+        });
+    });
+
+    document.getElementById('reset').addEventListener('click', function () {
+        if (!confirm('Hapus semua progres di browser ini?')) return;
+        state = { profession: '', done: {}, skip: {} }; save(); render();
+    });
+
+    // Remote Readiness Assessment (step 1)
+    var form = document.getElementById('assess-form');
+    if (form) form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var v = function (n) { var el = form.querySelector('[name="' + n + '"]:checked'); return el ? el.value : null; };
+        var exp = +v('exp'), eng = +v('eng'), dev = +v('dev'), time = +v('time'), skill = +v('skill'), interest = v('interest');
+        var score = Math.round((exp / 3 * 20) + (eng / 3 * 25) + (dev * 15) + (time / 2 * 15) + (skill / 2 * 25));
+        var start = 2, why = 'Mulai dengan memastikan profesi pilihanmu di step 2.';
+        if (skill === 2 && eng >= 2) { start = 5; why = 'Kamu sudah punya skill dan bahasa Inggris yang cukup. Fokus menyiapkan lamaran.'; }
+        else if (skill >= 1) { start = 3; why = 'Kamu sudah punya dasar. Perkuat skill intinya lalu bangun portofolio.'; }
+        var notes = [];
+        if (!dev) notes.push('Siapkan laptop dan koneksi internet yang stabil. Ini syarat hampir semua pekerjaan remote.');
+        if (eng <= 1) notes.push('Sisihkan waktu khusus untuk bahasa Inggris tertulis. Banyak posisi pemula di perusahaan Indonesia tidak mewajibkannya, jadi kamu tetap bisa mulai.');
+        if (time === 0) notes.push('Dengan waktu kurang dari satu jam per hari, targetkan 2–3 bulan untuk sampai siap melamar.');
+        var name = PATHS[interest] || '';
+        var out = document.getElementById('assess-result');
+        out.hidden = false;
+        out.innerHTML = '';
+        var h = document.createElement('p'); h.innerHTML = '<span class="mono">Kesiapan ' + score + '/100</span>'; out.appendChild(h);
+        if (name) { var p = document.createElement('p'); p.textContent = 'Profesi yang paling cocok untuk dicoba: ' + name + '.'; p.style.fontWeight = '700'; out.appendChild(p); }
+        var s = document.createElement('p'); s.textContent = 'Saran: mulai dari Step 0' + start + '. ' + why; out.appendChild(s);
+        notes.forEach(function (n) { var q = document.createElement('p'); q.className = 'muted'; q.textContent = n; out.appendChild(q); });
+        var row = document.createElement('p');
+        if (name) {
+            var b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn--sm'; b.textContent = 'Pakai ' + name;
+            b.addEventListener('click', function () { setProfession(interest); b.textContent = 'Profesi disimpan'; });
+            row.appendChild(b); row.appendChild(document.createTextNode(' '));
+        }
+        var go = document.createElement('a'); go.href = '#step-' + start; go.textContent = 'Lompat ke Step 0' + start; row.appendChild(go);
+        out.appendChild(row);
+        var first = document.querySelector('#step-1 .act');
+        if (first) { state.done[first.dataset.key] = 1; save(); render(); }
+    });
+
+    // Cek kesiapan melamar (step 5)
+    var readyQs = document.querySelectorAll('.ready-q');
+    function readyRender() {
+        var yes = 0; readyQs.forEach(function (q) { if (q.checked) yes++; });
+        var r = document.getElementById('ready-result');
+        if (!r) return;
+        r.textContent = yes === readyQs.length ? 'Siap. Lanjut ke step 6 dan mulai kirim lamaran.'
+            : yes + ' dari ' + readyQs.length + ' terpenuhi. Lengkapi yang belum dicentang sebelum mulai melamar.';
+    }
+    readyQs.forEach(function (q) { q.addEventListener('change', readyRender); });
+    readyRender();
+
+    render();
+})();
+</script>
 @endpush

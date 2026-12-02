@@ -1,30 +1,23 @@
 @extends('layouts.site')
 
-@section('title', 'Jalur Belajar Kerja Remote')
-@section('description', 'Pilih profesi remote dan ikuti langkah belajarnya dari nol: customer support, virtual assistant, penulis, social media, developer.')
+@section('title', 'Profesi Remote')
+@section('description', 'Bandingkan profesi remote: customer support, virtual assistant, penulis, desainer, marketer, data analyst, developer.')
 
 @section('content')
-    <section class="page-hero">
+    <section class="page-head">
         <div class="wrap">
-            <span class="eyebrow">Jalur belajar</span>
-            <h1>Satu profesi. Satu rute. <em>Sampai siap melamar.</em></h1>
-            <p class="lead">Jangan mempelajari semuanya sekaligus. Pilih satu profesi, ikuti langkahnya sampai selesai, lalu mulai melamar. Semua sumber belajarnya gratis.</p>
+            <p class="crumbs"><a href="{{ route('home') }}">Roadmap</a> / Step 02</p>
+            <h1>Profesi remote</h1>
+            <p class="lead">Bandingkan level, lama belajar, dan kisaran penghasilan. Buka salah satu untuk melihat langkah belajarnya.</p>
         </div>
     </section>
 
-    <section class="wrap" style="padding-top:clamp(48px,7vw,80px);padding-bottom:clamp(72px,9vw,112px)">
+    <section class="wrap" style="padding-top:28px;padding-bottom:clamp(56px,8vw,88px)">
         @if ($paths->isEmpty())
-            <div class="empty">@icon('compass')Jalur belajar sedang disusun.</div>
+            <p class="empty">Daftar profesi sedang disusun.</p>
         @else
-            <div class="grid grid-3">@each('partials.path-card', $paths, 'path')</div>
+            @include('partials.path-table')
         @endif
-
-        <div class="seal" style="margin-top:48px;justify-content:space-between;flex-wrap:wrap">
-            <div style="display:flex;gap:18px;align-items:center">
-                <div class="seal-badge">@icon('target')</div>
-                <div><b>Belum yakin memilih yang mana?</b><span>Untuk pemula, jalur tercepat menuju kerja remote biasanya Customer Support atau Virtual Assistant.</span></div>
-            </div>
-            <a href="{{ route('vacancies.index', ['level' => 'pemula']) }}" class="btn btn--dark">Loker ramah pemula @icon('arrow-right')</a>
-        </div>
+        <p class="muted" style="margin-top:18px;font-size:.9rem">Angka penghasilan adalah perkiraan kasar dan sangat bergantung pada pengalaman, perusahaan, dan negara klien.</p>
     </section>
 @endsection

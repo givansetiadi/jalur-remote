@@ -15,7 +15,7 @@ class Vacancy extends Model
     protected $fillable = [
         'title', 'slug', 'company', 'company_url', 'category', 'job_type', 'scope', 'level',
         'salary_text', 'english_required', 'description', 'requirements', 'apply_url', 'source',
-        'is_verified', 'verified_note', 'deadline', 'is_published', 'published_at',
+        'is_verified', 'verified_note', 'verified_at', 'deadline', 'is_published', 'published_at',
     ];
 
     protected function casts(): array
@@ -23,6 +23,7 @@ class Vacancy extends Model
         return [
             'english_required' => 'boolean',
             'is_verified' => 'boolean',
+            'verified_at' => 'datetime',
             'is_published' => 'boolean',
             'deadline' => 'date',
             'published_at' => 'datetime',

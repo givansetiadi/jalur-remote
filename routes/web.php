@@ -42,6 +42,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('products', Admin\ProductController::class)->except('show');
         Route::resource('paths', Admin\PathController::class)->except('show');
         Route::resource('testimonials', Admin\TestimonialController::class)->except('show');
+        Route::get('roadmap', [Admin\RoadmapController::class, 'index'])->name('roadmap.index');
+        Route::get('roadmap/{step}', [Admin\RoadmapController::class, 'edit'])->name('roadmap.edit');
+        Route::put('roadmap/{step}', [Admin\RoadmapController::class, 'update'])->name('roadmap.update');
 
         Route::get('settings', [Admin\SettingController::class, 'edit'])->name('settings.edit');
         Route::put('settings', [Admin\SettingController::class, 'update'])->name('settings.update');

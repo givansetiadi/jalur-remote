@@ -199,6 +199,60 @@ Contoh: toko online sederhana, dashboard data, dan proyek untuk UMKM sungguhan. 
 Cari loker di [We Work Remotely](https://weworkremotely.com) dan [Wellfound](https://wellfound.com). Aktif di komunitas developer untuk mendapat referensi.
 MD,
             ],
+            'graphic-designer' => [
+                'title' => 'Graphic Designer', 'icon' => 'palette', 'difficulty' => 'pemula', 'sort_order' => 6,
+                'summary' => 'Membuat materi visual untuk brand: konten media sosial, presentasi, kemasan, sampai identitas visual.',
+                'duration_text' => '2–4 bulan', 'salary_text' => 'Perkiraan Rp4–9 jt (lokal) · $10–25/jam (freelance)', 'product_id' => $kit,
+                'steps' => <<<'MD'
+## Dasar desain
+Pelajari tipografi, warna, komposisi, dan hierarki visual. Mulai dari [Canva Design School](https://www.canva.com/designschool/).
+
+## Kuasai satu tools utama
+Canva untuk mulai cepat, lalu Figma untuk pekerjaan yang lebih serius. [Figma](https://www.figma.com) gratis untuk pemakaian pribadi.
+
+## Kerjakan brief latihan
+Buat desain dari brief fiktif: feed Instagram, poster acara, dan presentasi perusahaan.
+
+## Susun portofolio
+Unggah 6–8 karya terbaik ke [Behance](https://www.behance.net) atau [Dribbble](https://dribbble.com), lengkap dengan penjelasan masalah dan solusinya.
+MD,
+            ],
+            'digital-marketer' => [
+                'title' => 'Digital Marketer', 'icon' => 'chart', 'difficulty' => 'pemula', 'sort_order' => 7,
+                'summary' => 'Mendatangkan pelanggan lewat iklan online, SEO, email, dan konten. Hasil kerjanya terukur dengan angka.',
+                'duration_text' => '2–4 bulan', 'salary_text' => 'Perkiraan Rp5–10 jt (lokal) · $800–1.500 (luar)', 'product_id' => $kit,
+                'steps' => <<<'MD'
+## Dasar pemasaran digital
+Pahami funnel, target pasar, dan metrik dasar. Kursus gratis di [HubSpot Academy](https://academy.hubspot.com).
+
+## Pilih satu kanal untuk didalami
+Iklan berbayar (Meta Ads/Google Ads), SEO, atau email marketing. Jangan pelajari semuanya sekaligus.
+
+## Belajar membaca data
+Kuasai [Google Analytics](https://analytics.google.com) dan laporan iklan. Marketer yang bisa menjelaskan angka lebih mudah dipercaya klien.
+
+## Jalankan kampanye kecil
+Promosikan produk teman atau UMKM dengan anggaran kecil, lalu tulis studi kasusnya.
+MD,
+            ],
+            'data-analyst' => [
+                'title' => 'Data Analyst', 'icon' => 'chart', 'difficulty' => 'menengah', 'sort_order' => 8,
+                'summary' => 'Mengolah data menjadi jawaban untuk keputusan bisnis. Cocok untuk yang suka angka dan teliti.',
+                'duration_text' => '4–8 bulan', 'salary_text' => 'Perkiraan Rp7–15 jt (lokal) · $1.200+ (luar)', 'product_id' => $interview,
+                'steps' => <<<'MD'
+## Spreadsheet tingkat lanjut
+Kuasai rumus, pivot table, dan grafik di Excel atau Google Sheets.
+
+## SQL
+Bahasa wajib untuk mengambil data. Latihan gratis di [SQLBolt](https://sqlbolt.com) dan [Mode SQL Tutorial](https://mode.com/sql-tutorial).
+
+## Visualisasi data
+Pelajari [Looker Studio](https://lookerstudio.google.com) atau Tableau Public untuk membuat dashboard.
+
+## Proyek analisis
+Ambil dataset publik dari [Kaggle](https://www.kaggle.com/datasets), analisis, lalu tulis temuannya dalam bahasa yang mudah dipahami.
+MD,
+            ],
         ];
 
         foreach ($items as $slug => $data) {

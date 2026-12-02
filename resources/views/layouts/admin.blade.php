@@ -16,6 +16,7 @@
             <a href="{{ route('admin.dashboard') }}" class="brand">@include('partials.logo-mark') {{ $site['site_name'] }}</a>
             <nav>
                 <a href="{{ route('admin.dashboard') }}" @class(['is-active' => request()->routeIs('admin.dashboard')])>📊 Ringkasan</a>
+                <a href="{{ route('admin.roadmap.index') }}" @class(['is-active' => request()->routeIs('admin.roadmap.*')])>🗺️ Roadmap</a>
                 <a href="{{ route('admin.vacancies.index') }}" @class(['is-active' => request()->routeIs('admin.vacancies.*')])>💼 Loker</a>
                 <a href="{{ route('admin.posts.index') }}" @class(['is-active' => request()->routeIs('admin.posts.*')])>📝 Artikel</a>
                 <a href="{{ route('admin.paths.index') }}" @class(['is-active' => request()->routeIs('admin.paths.*')])>🧭 Jalur Belajar</a>

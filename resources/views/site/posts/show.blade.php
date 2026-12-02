@@ -7,52 +7,37 @@
 @endif
 
 @section('content')
-    <section class="page-hero">
-        <div class="wrap" style="max-width:900px">
-            <nav class="crumbs"><a href="{{ route('posts.index') }}">Panduan</a><span>/</span><a href="{{ route('posts.index', ['kategori' => $post->category]) }}">{{ $post->category_label }}</a></nav>
+    <section class="page-head">
+        <div class="wrap">
+            <p class="crumbs"><a href="{{ route('posts.index') }}">Panduan</a> / <a href="{{ route('posts.index', ['kategori' => $post->category]) }}">{{ $post->category_label }}</a></p>
             <h1>{{ $post->title }}</h1>
             @if ($post->excerpt)<p class="lead">{{ $post->excerpt }}</p>@endif
-            <div class="meta-line">
-                <span>@icon('calendar') {{ $post->published_at?->translatedFormat('j F Y') }}</span>
-                <span>@icon('clock') {{ $post->reading_minutes }} menit baca</span>
-            </div>
+            <p class="meta"><span>{{ $post->published_at?->translatedFormat('j F Y') }}</span><span>{{ $post->reading_minutes }} menit baca</span></p>
         </div>
     </section>
 
     <div class="wrap">
         <div class="detail">
-            <article class="article">
-                @if ($post->cover_url)
-                    <div class="article-cover"><img src="{{ $post->cover_url }}" alt=""></div>
-                @endif
+            <article>
+                @if ($post->cover_url)<img src="{{ $post->cover_url }}" alt="" class="cover">@endif
                 <div class="prose">{!! $post->body_html !!}</div>
             </article>
 
-            <aside class="sticky">
+            <aside class="side">
                 @if ($product)
-                    <div class="card product">
-                        <div class="product-cover">@include('partials.product-art')</div>
-                        <span class="kicker">Starter kit</span>
-                        <h3>{{ $product->name }}</h3>
-                        @if ($product->tagline)<p>{{ $product->tagline }}</p>@endif
-                        @include('partials.price')
-                        <a href="{{ route('products.buy', $product) }}" class="btn btn--gold btn--block" target="_blank" rel="noopener">Dapatkan sekarang @icon('arrow-up-right')</a>
-                    </div>
+                    @include('partials.product-card')
                 @endif
-                <a href="{{ route('vacancies.index') }}" class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
-                    <span><span class="kicker">Sudah siap?</span><b style="display:block;color:var(--ink);margin-top:4px">Lihat loker remote terbaru</b></span>
-                    @icon('arrow-right')
-                </a>
+                <p style="font-size:.9rem;margin:0"><a href="{{ route('home') }}">Kembali ke roadmap 7 step</a></p>
             </aside>
         </div>
 
-        <div style="padding-bottom:clamp(64px,8vw,96px)">@include('partials.join')</div>
-
         @if ($related->isNotEmpty())
-            <section style="padding-bottom:clamp(72px,9vw,112px)">
-                <div class="head"><div><span class="eyebrow">Baca juga</span><h2>Panduan <em>terkait.</em></h2></div></div>
-                <div class="grid grid-3">@each('partials.post-card', $related, 'post')</div>
+            <section style="padding-bottom:40px">
+                <h2>Baca juga</h2>
+                <div class="posts">@each('partials.post-card', $related, 'post')</div>
             </section>
         @endif
+
+        <div style="padding-bottom:clamp(56px,8vw,88px)">@include('partials.join')</div>
     </div>
 @endsection

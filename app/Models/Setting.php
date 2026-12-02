@@ -9,9 +9,9 @@ class Setting extends Model
 {
     public const DEFAULTS = [
         'site_name' => 'Jalur Remote',
-        'tagline' => 'Teman belajar & cari kerja remote',
-        'hero_title' => 'Kerja dari mana saja, dimulai dari langkah yang tepat.',
-        'hero_subtitle' => 'Loker remote yang diverifikasi satu per satu, jalur belajar yang jelas untuk tiap profesi, dan bahan lamaran yang membuatmu dilirik. Dari belum tahu harus mulai di mana, sampai menandatangani kontrak kerja remote pertamamu.',
+        'tagline' => 'Panduan menjadi remote worker',
+        'hero_title' => 'Panduan menjadi remote worker, dari nol sampai bekerja.',
+        'hero_subtitle' => 'Tujuh langkah berurutan, dari mengenali potensi diri sampai punya karier remote yang stabil. Centang yang sudah kamu kerjakan, lewati yang sudah kamu kuasai. Gratis dan tanpa daftar.',
         'lynk_url' => 'https://lynk.id/',
         'threads_url' => 'https://www.threads.net/',
         'instagram_url' => '',

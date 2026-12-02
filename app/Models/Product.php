@@ -14,7 +14,7 @@ class Product extends Model
 
     protected $fillable = [
         'name', 'slug', 'tagline', 'description', 'features', 'price', 'compare_price', 'badge',
-        'image', 'lynk_url', 'is_featured', 'is_published', 'sort_order',
+        'image', 'lynk_url', 'is_featured', 'is_published', 'sort_order', 'roadmap_step',
     ];
 
     protected function casts(): array

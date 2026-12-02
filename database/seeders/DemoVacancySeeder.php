@@ -39,6 +39,7 @@ class DemoVacancySeeder extends Seeder
                 'source' => 'Data contoh',
                 'is_verified' => $i % 3 !== 2,
                 'verified_note' => null,
+                'verified_at' => $i % 3 !== 2 ? now()->subDays($i % 4) : null,
                 'deadline' => now()->addDays(5 + $i * 4)->toDateString(),
                 'is_published' => true,
                 'published_at' => now()->subHours($i * 7),

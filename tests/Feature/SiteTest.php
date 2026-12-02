@@ -9,7 +9,9 @@ use App\Models\Setting;
 use App\Models\Subscriber;
 use App\Models\User;
 use App\Models\Vacancy;
+use App\Models\RoadmapStep;
 use Database\Seeders\DemoVacancySeeder;
+use Database\Seeders\RoadmapSeeder;
 use Database\Seeders\StarterContentSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -21,7 +23,7 @@ class SiteTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->seed([StarterContentSeeder::class, DemoVacancySeeder::class]);
+        $this->seed([StarterContentSeeder::class, RoadmapSeeder::class, DemoVacancySeeder::class]);
     }
 
     public function test_public_pages_render(): void
@@ -39,26 +41,58 @@ class SiteTest extends TestCase
         }
     }
 
-    public function test_home_shows_content(): void
+    public function test_home_is_the_seven_step_roadmap(): void
     {
-        $this->get('/')
-            ->assertSee('Starter Kit Lamaran Remote')
-            ->assertSee('Customer Support Remote')
-            ->assertSee('Cara Membedakan Loker WFH Asli dan Penipuan');
+        $this->assertSame(7, RoadmapStep::count());
+
+        $response = $this->get('/')->assertOk()
+            ->assertSee('Self Discovery')->assertSee('Remote Professional')
+            ->assertSee('Remote Readiness Assessment')
+            ->assertSee('Cek kesiapan melamar')
+            ->assertSee('Customer Support Remote');
+
+        // Produk tampil sebagai lapak di step yang ditentukan.
+        $html = $response->getContent();
+        $step5 = substr($html, strpos($html, 'id="step-5"'), strpos($html, 'id="step-6"') - strpos($html, 'id="step-5"'));
+        $this->assertStringContainsString('Starter Kit Lamaran Remote', $step5);
+
+        // Aktivitas khusus profesi ada di halaman tapi tersembunyi sampai profesi dipilih.
+        $this->assertMatchesRegularExpression('/data-path="web-developer"\s+hidden/', $html);
+        $this->assertStringContainsString('Belajar Git dan GitHub', $html);
+    }
+
+    public function test_admin_can_edit_roadmap_step(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $step = RoadmapStep::where('number', 3)->first();
+        $dev = LearningPath::where('slug', 'web-developer')->first();
+
+        $this->get(route('admin.roadmap.index'))->assertOk()->assertSee('Skill Development');
+        $this->get(route('admin.roadmap.edit', $step))->assertOk()->assertSee('Belajar Git dan GitHub');
+
+        $this->put(route('admin.roadmap.update', $step), [
+            'label' => 'Skill Development', 'title' => 'Bangun skill', 'goal' => 'Tujuan baru', 'output' => 'Rencana belajar',
+            'general' => "- Aktivitas satu\nAktivitas dua\n\nAktivitas dua", 'path' => [$dev->id => 'Belajar Docker'], 'is_published' => 1,
+        ])->assertRedirect();
+
+        $step->refresh()->load('activities');
+        $this->assertSame(['Aktivitas satu', 'Aktivitas dua', 'Belajar Docker'], $step->activities->pluck('text')->all());
+        $this->assertSame($dev->id, $step->activities->last()->learning_path_id);
+        $this->get('/')->assertSee('Bangun skill')->assertSee('Belajar Docker');
     }
 
     public function test_trust_sections_only_show_real_content(): void
     {
         // Tanpa data asli, bagian testimoni dan surat pendiri tidak tampil.
-        $this->get('/')->assertDontSee('Cerita mereka')->assertDontSee('Dari pendiri');
+        $this->get('/')->assertDontSee('Dari yang sudah sampai')->assertDontSee('Kenapa situs ini dibuat');
 
         $this->actingAs(User::factory()->create());
         $this->post(route('admin.testimonials.store'), ['name' => 'Rina Ayu', 'outcome' => 'CS di startup', 'quote' => 'Akhirnya diterima remote.', 'is_published' => 1])->assertRedirect();
         $this->put(route('admin.settings.update'), ['site_name' => 'Jalur Remote', 'founder_name' => 'Ivan', 'founder_note' => "Paragraf satu.\n\nParagraf dua."])->assertRedirect();
 
         $this->get('/')
-            ->assertSee('Cerita mereka')->assertSee('Akhirnya diterima remote.')->assertSee('RA')
-            ->assertSee('Dari pendiri')->assertSee('<p>Paragraf dua.</p>', false);
+            ->assertSee('Dari yang sudah sampai')->assertSee('Akhirnya diterima remote.')->assertSee('RA')
+            ->assertSee('Kenapa situs ini dibuat')->assertSee('<p>Paragraf dua.</p>', false);
     }
 
     public function test_closed_and_draft_vacancies_are_hidden(): void

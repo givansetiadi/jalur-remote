@@ -1,37 +1,25 @@
 @extends('layouts.site')
 
-@section('title', 'Starter Kit Kerja Remote')
-@section('description', 'Template CV ramah ATS, cover letter bahasa Inggris, database loker remote, dan bank jawaban interview. Pembayaran aman lewat lynk.id.')
+@section('title', 'Starter Kit')
+@section('description', 'Template CV ramah ATS, cover letter bahasa Inggris, database loker remote, dan bank jawaban interview. Pembayaran lewat lynk.id.')
 
 @section('content')
-    <section class="page-hero">
+    <section class="page-head">
         <div class="wrap">
-            <span class="eyebrow">Starter kit</span>
-            <h1>Bahan lamaran yang membuatmu <em>tampil lebih siap.</em></h1>
-            <p class="lead">Tidak perlu menyusun dari nol. Pembayaran dan pengiriman file diproses aman oleh lynk.id, dan file langsung masuk ke email setelah bayar.</p>
-            <div class="meta-line" style="margin-top:24px">
-                <span>@icon('download') Akses instan</span>
-                <span>@icon('card') QRIS, e-wallet, transfer</span>
-                <span>@icon('clock') Sekali bayar, pakai selamanya</span>
-            </div>
+            <h1>Starter kit</h1>
+            <p class="lead">Bahan siap pakai untuk step-step di roadmap. Pembayaran dan pengiriman file diproses oleh lynk.id, file langsung masuk ke email setelah bayar.</p>
         </div>
     </section>
 
-    <section class="wrap" style="padding-top:clamp(48px,7vw,80px);padding-bottom:clamp(72px,9vw,112px)">
+    <section class="wrap" style="padding-top:28px;padding-bottom:clamp(56px,8vw,88px)">
         @if ($products->isEmpty())
-            <div class="empty">@icon('sparkle')Produk sedang disiapkan.</div>
+            <p class="empty">Produk sedang disiapkan.</p>
         @else
-            <div class="grid grid-3">@each('partials.product-card', $products, 'product')</div>
+            <div class="products">@each('partials.product-card', $products, 'product')</div>
         @endif
 
         @if ($site['lynk_url'])
-            <div class="seal" style="margin-top:48px;justify-content:space-between;flex-wrap:wrap">
-                <div style="display:flex;gap:18px;align-items:center">
-                    <div class="seal-badge">@icon('lock')</div>
-                    <div><b>Belanja aman di toko resmi kami</b><span>Semua transaksi diproses oleh lynk.id. Kami tidak pernah meminta transfer ke rekening pribadi.</span></div>
-                </div>
-                <a href="{{ $site['lynk_url'] }}" class="btn btn--dark" target="_blank" rel="noopener">Buka toko lynk.id @icon('arrow-up-right')</a>
-            </div>
+            <p style="margin-top:28px">Semua produk juga ada di <a href="{{ $site['lynk_url'] }}" target="_blank" rel="noopener">toko lynk.id kami ↗</a>. Kami tidak pernah meminta transfer ke rekening pribadi.</p>
         @endif
     </section>
 @endsection
