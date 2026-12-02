@@ -24,18 +24,19 @@
                 </div>
                 <div class="packs-row">
                     @foreach ($dataPacks as $pack)
-                        <article @class(['pack', 'is-new' => $loop->first])>
+                        {{-- Harga sengaja tidak ditampilkan: pengunjung melihatnya di lynk.id. --}}
+                        <a href="{{ route('products.buy', $pack) }}" @class(['pack', 'is-new' => $loop->first]) target="_blank" rel="noopener">
                             <div class="pack-top">
                                 <span class="pack-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span>
                                 @if ($pack->badge)<span class="pack-badge">{{ $pack->badge }}</span>@endif
                             </div>
-                            <h3><a href="{{ route('products.show', $pack) }}">{{ $pack->name }}</a></h3>
-                            <span class="data-date">Data {{ $pack->data_date->translatedFormat('j F Y') }}</span>
-                            <div class="pack-foot">
-                                <span class="pack-price">{{ $pack->price_label }}@if ($pack->compare_price_label) <s>{{ $pack->compare_price_label }}</s>@endif</span>
-                                <a href="{{ route('products.buy', $pack) }}" class="pack-buy" target="_blank" rel="noopener">{{ $pack->price > 0 ? 'Beli' : 'Ambil' }} ↗</a>
+                            <div>
+                                <h3>{{ $pack->name }}</h3>
+                                <span class="data-date">Update {{ $pack->data_date->translatedFormat('j F Y') }}</span>
                             </div>
-                        </article>
+                            @if ($pack->tagline)<p class="pack-sum">{{ $pack->tagline }}</p>@endif
+                            <span class="pack-buy">Lihat di lynk.id ↗</span>
+                        </a>
                     @endforeach
                 </div>
             </div>
