@@ -79,6 +79,23 @@ class SiteTest extends TestCase
         $this->get(route('products.index'))->assertSee('Data digenerate 2 Desember 2026');
     }
 
+    public function test_vacancies_page_lists_data_packs(): void
+    {
+        // Contoh paket masih draft: belum tampil.
+        $this->get(route('vacancies.index'))->assertSee('Database Loker Remote (Excel)')->assertDontSee('Loker IT Desember 2026');
+
+        Product::where('slug', 'loker-it-desember-2026')->update(['is_published' => true]);
+        Product::where('slug', 'loker-copywriting-desember-2026')->update(['is_published' => true, 'data_date' => '2026-12-05']);
+
+        $html = $this->get(route('vacancies.index'))->assertSee('Data loker per bidang')->getContent();
+        // Data terbaru tampil lebih dulu.
+        $this->assertLessThan(strpos($html, 'Loker IT Desember 2026'), strpos($html, 'Loker Copywriting Desember 2026'));
+
+        // Tanpa paket data, bagian ini tidak tampil.
+        Product::query()->update(['data_date' => null]);
+        $this->get(route('vacancies.index'))->assertDontSee('Data loker per bidang');
+    }
+
     public function test_admin_can_edit_roadmap_step(): void
     {
         $this->actingAs(User::factory()->create());

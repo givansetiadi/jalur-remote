@@ -68,7 +68,7 @@
                 <div class="field">
                     <label for="data_date">Tanggal data digenerate</label>
                     <input type="date" id="data_date" name="data_date" value="{{ old('data_date', $product->data_date?->format('Y-m-d')) }}">
-                    <div class="hint" style="font-size:.8rem;color:var(--muted)">Untuk produk berisi data (mis. database loker). Kosongkan bila tidak perlu.</div>
+                    <div class="hint" style="font-size:.8rem;color:var(--muted)">Untuk produk berisi data (mis. Loker IT Desember 2026). Produk yang diisi tanggal ini otomatis tampil di halaman Loker. Kosongkan bila tidak perlu.</div>
                 </div>
                 <div class="field">
                     <label for="roadmap_step">Tampil di roadmap</label>

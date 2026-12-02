@@ -105,6 +105,21 @@ class StarterContentSeeder extends Seeder
             $models[$slug] = Product::updateOrCreate(['slug' => $slug], $data + ['is_published' => true]);
         }
 
+        // Contoh paket data loker per bidang (tampil di halaman Loker). Dibuat sebagai draft:
+        // isi harga dan link lynk.id di admin, lalu centang "Tampilkan di lapak".
+        $packs = [
+            'loker-it-desember-2026' => ['Loker IT Desember 2026', 'developer, QA, data, dan IT support'],
+            'loker-copywriting-desember-2026' => ['Loker Copywriting Desember 2026', 'copywriter, content writer, dan editor'],
+        ];
+        foreach ($packs as $slug => [$name, $roles]) {
+            Product::firstOrCreate(['slug' => $slug], [
+                'name' => $name,
+                'tagline' => "Loker remote untuk {$roles}, dirangkum dalam satu file Excel.",
+                'features' => ['Nama perusahaan, posisi, dan level', 'Link lamar ke halaman resmi', 'Keterangan wajib bahasa Inggris atau tidak', 'Format Excel dan Google Sheets'],
+                'price' => 29000, 'data_date' => '2026-12-02', 'sort_order' => 10, 'is_published' => false,
+            ]);
+        }
+
         return $models;
     }
 

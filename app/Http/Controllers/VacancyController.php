@@ -35,7 +35,11 @@ class VacancyController extends Controller
             ->paginate(12)
             ->withQueryString();
 
-        return view('site.vacancies.index', compact('vacancies', 'filters'));
+        // Paket data loker dari lapak: produk yang punya tanggal data, terbaru dulu.
+        $dataPacks = Product::published()->whereNotNull('data_date')
+            ->reorder()->orderByDesc('data_date')->orderBy('sort_order')->take(8)->get();
+
+        return view('site.vacancies.index', compact('vacancies', 'filters', 'dataPacks'));
     }
 
     public function show(Vacancy $vacancy)
