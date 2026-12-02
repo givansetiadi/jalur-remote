@@ -32,12 +32,10 @@
         </div>
 
         @if ($related->isNotEmpty())
-            <section style="padding-bottom:40px">
+            <section style="padding-bottom:clamp(56px,8vw,88px)">
                 <h2>Baca juga</h2>
                 <div class="posts">@each('partials.post-card', $related, 'post')</div>
             </section>
         @endif
-
-        <div style="padding-bottom:clamp(56px,8vw,88px)">@include('partials.join')</div>
     </div>
 @endsection

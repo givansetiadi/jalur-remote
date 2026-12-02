@@ -45,6 +45,5 @@
             {{ $vacancies->links() }}
         @endif
 
-        <div style="margin-top:56px">@include('partials.join')</div>
     </section>
 @endsection

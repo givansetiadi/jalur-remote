@@ -106,8 +106,4 @@
             </div>
         </section>
     @endif
-
-    <section class="section">
-        <div class="wrap">@include('partials.join')</div>
-    </section>
 @endsection
