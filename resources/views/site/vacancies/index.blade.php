@@ -18,7 +18,7 @@
                 <div class="packs-head">
                     <div>
                         <h2>Data loker per bidang</h2>
-                        <p>Rangkuman loker remote dalam satu file Excel, diperbarui tiap bulan.</p>
+                        <p>Rangkuman loker remote dalam satu file Excel, diperbarui tiap beberapa hari sekali.</p>
                     </div>
                     <a href="{{ route('products.index') }}" class="packs-all">Semua di lapak →</a>
                 </div>
