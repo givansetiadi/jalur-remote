@@ -87,7 +87,7 @@ class StarterContentSeeder extends Seeder
 
         $items = [
             'customer-support-remote' => [
-                'title' => 'Customer Support Remote', 'icon' => '🎧', 'difficulty' => 'pemula', 'sort_order' => 1,
+                'title' => 'Customer Support Remote', 'icon' => 'headset', 'difficulty' => 'pemula', 'sort_order' => 1,
                 'summary' => 'Membantu pelanggan lewat chat dan email. Pintu masuk paling ramah pemula ke dunia kerja remote.',
                 'duration_text' => '3–6 minggu', 'salary_text' => 'Perkiraan Rp4–7 jt (lokal) · $500–1.200 (luar)', 'product_id' => $interview,
                 'steps' => <<<'MD'
@@ -113,7 +113,7 @@ Mulai dari loker berlabel **Ramah pemula**. Target 5 lamaran yang disesuaikan pe
 MD,
             ],
             'virtual-assistant' => [
-                'title' => 'Virtual Assistant', 'icon' => '🗂️', 'difficulty' => 'pemula', 'sort_order' => 2,
+                'title' => 'Virtual Assistant', 'icon' => 'folder', 'difficulty' => 'pemula', 'sort_order' => 2,
                 'summary' => 'Membantu urusan administrasi bisnis dari jarak jauh: jadwal, email, data, dan riset.',
                 'duration_text' => '4–6 minggu', 'salary_text' => 'Perkiraan $4–10 per jam (freelance)', 'product_id' => $kit,
                 'steps' => <<<'MD'
@@ -138,7 +138,7 @@ Klien pertama biasanya datang dari kenalan atau tarif awal yang lebih rendah. Fo
 MD,
             ],
             'content-writer' => [
-                'title' => 'Content Writer', 'icon' => '✍️', 'difficulty' => 'pemula', 'sort_order' => 3,
+                'title' => 'Content Writer', 'icon' => 'pen', 'difficulty' => 'pemula', 'sort_order' => 3,
                 'summary' => 'Menulis artikel, caption, dan konten web untuk bisnis. Cocok untuk yang suka menulis dan riset.',
                 'duration_text' => '4–8 minggu', 'salary_text' => 'Perkiraan Rp50–300 rb per artikel', 'product_id' => $kit,
                 'steps' => <<<'MD'
@@ -156,7 +156,7 @@ Lamar loker writer remote, dan kirim pitching langsung ke blog atau brand yang k
 MD,
             ],
             'social-media-specialist' => [
-                'title' => 'Social Media Specialist', 'icon' => '📱', 'difficulty' => 'pemula', 'sort_order' => 4,
+                'title' => 'Social Media Specialist', 'icon' => 'phone', 'difficulty' => 'pemula', 'sort_order' => 4,
                 'summary' => 'Mengelola akun media sosial bisnis: konten, jadwal posting, dan laporan performa.',
                 'duration_text' => '4–8 minggu', 'salary_text' => 'Perkiraan Rp3–8 jt per bulan', 'product_id' => $kit,
                 'steps' => <<<'MD'
@@ -177,7 +177,7 @@ Banyak UMKM butuh admin sosmed paruh waktu yang bekerja dari rumah.
 MD,
             ],
             'web-developer' => [
-                'title' => 'Web Developer', 'icon' => '💻', 'difficulty' => 'menengah', 'sort_order' => 5,
+                'title' => 'Web Developer', 'icon' => 'code', 'difficulty' => 'menengah', 'sort_order' => 5,
                 'summary' => 'Membangun situs dan aplikasi web. Belajarnya lebih lama, tapi peluang dan gaji remote-nya paling besar.',
                 'duration_text' => '6–12 bulan', 'salary_text' => 'Perkiraan Rp8–20 jt (lokal) · $1.500+ (luar)', 'product_id' => $interview,
                 'steps' => <<<'MD'

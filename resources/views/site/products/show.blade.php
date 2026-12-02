@@ -1,28 +1,31 @@
 @extends('layouts.site')
 
 @section('title', $product->name)
-@section('description', $product->tagline ?: 'Produk dari lapak '.$site['site_name'])
+@section('description', $product->tagline ?: 'Starter kit dari '.$site['site_name'])
 @if ($product->image_url)
     @section('og_image', $product->image_url)
 @endif
 
 @section('content')
-    <div class="wrap">
-        <nav class="breadcrumb"><a href="{{ route('products.index') }}">Lapak</a> / {{ $product->name }}</nav>
+    <section class="page-hero">
+        <div class="wrap">
+            <nav class="crumbs"><a href="{{ route('products.index') }}">Starter Kit</a><span>/</span>{{ $product->name }}</nav>
+            @if ($product->badge)<span class="eyebrow">{{ $product->badge }}</span>@endif
+            <h1>{{ $product->name }}</h1>
+            @if ($product->tagline)<p class="lead">{{ $product->tagline }}</p>@endif
+        </div>
+    </section>
 
-        <div class="detail" style="padding-top:24px">
+    <div class="wrap">
+        <div class="detail">
             <div>
-                <div class="product-media" style="border-radius:24px;aspect-ratio:16/10;margin-bottom:28px">
-                    @if ($product->image_url)<img src="{{ $product->image_url }}" alt="{{ $product->name }}">@else<span class="product-media-fallback" style="font-size:5rem" aria-hidden="true">🎒</span>@endif
-                </div>
-                @if ($product->badge)<span class="chip chip--sun">{{ $product->badge }}</span>@endif
-                <h1 style="font-size:clamp(1.8rem,4.5vw,2.6rem);margin-top:12px">{{ $product->name }}</h1>
-                @if ($product->tagline)<p style="font-size:1.12rem;color:var(--ink-soft)">{{ $product->tagline }}</p>@endif
+                <div class="showcase-art" style="transform:none;aspect-ratio:16/10;margin-bottom:40px">@include('partials.product-art')</div>
 
                 @if ($product->features)
-                    <div class="card" style="margin:24px 0">
-                        <h2 style="font-size:1.2rem">Yang kamu dapat</h2>
-                        <ul class="checks">@foreach ($product->features as $f)<li>{{ $f }}</li>@endforeach</ul>
+                    <div class="card" style="margin-bottom:32px;padding:clamp(24px,4vw,36px)">
+                        <span class="kicker">Isi paket</span>
+                        <h2 style="font-size:2rem;margin:8px 0 20px">Yang <em>kamu dapatkan.</em></h2>
+                        <ul class="checks" style="font-size:1rem;gap:12px">@foreach ($product->features as $f)<li>{{ $f }}</li>@endforeach</ul>
                     </div>
                 @endif
 
@@ -33,21 +36,25 @@
 
             <aside class="sticky">
                 <div class="card">
-                    <div class="price" style="margin-bottom:4px"><b style="font-size:2rem">{{ $product->price_label }}</b>@if ($product->compare_price_label)<s>{{ $product->compare_price_label }}</s>@endif</div>
-                    <p class="muted" style="font-size:.88rem">Sekali bayar, file dikirim ke email.</p>
-                    <a href="{{ route('products.buy', $product) }}" class="btn btn--primary btn--block" target="_blank" rel="noopener">Ambil di lynk.id ↗</a>
-                    <ul class="checks" style="margin-top:16px;font-size:.86rem">
-                        <li>Bayar QRIS, e-wallet, atau transfer</li>
-                        <li>Diproses aman oleh lynk.id</li>
+                    <span class="kicker">Harga</span>
+                    <div style="margin:10px 0 6px">@include('partials.price')</div>
+                    <p class="muted" style="font-size:.86rem">Sekali bayar. File dikirim ke email kamu.</p>
+                    <a href="{{ route('products.buy', $product) }}" class="btn btn--gold btn--block" target="_blank" rel="noopener">
+                        {{ $product->price > 0 ? 'Dapatkan sekarang' : 'Ambil gratis' }} @icon('arrow-up-right')
+                    </a>
+                    <ul class="checks" style="margin-top:20px;font-size:.86rem">
+                        <li>Bayar dengan QRIS, e-wallet, atau transfer</li>
+                        <li>Transaksi diproses aman oleh lynk.id</li>
                         <li>File langsung bisa diunduh</li>
                     </ul>
                 </div>
+                <div class="note note--ok">@icon('shield')<div><b>Bebas cemas</b>Kami tidak pernah meminta transfer ke rekening pribadi. Semua pembelian hanya melalui lynk.id.</div></div>
             </aside>
         </div>
 
         @if ($others->isNotEmpty())
-            <section style="padding-bottom:72px">
-                <h2 style="font-size:1.4rem">Produk lainnya</h2>
+            <section style="padding-bottom:clamp(72px,9vw,112px)">
+                <div class="head"><div><span class="eyebrow">Lengkapi persiapanmu</span><h2>Produk <em>lainnya.</em></h2></div></div>
                 <div class="grid grid-3">@each('partials.product-card', $others, 'product')</div>
             </section>
         @endif

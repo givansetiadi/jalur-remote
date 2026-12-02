@@ -18,7 +18,7 @@ class PathController extends Controller
     public function create()
     {
         return view('admin.paths.form', [
-            'path' => new LearningPath(['is_published' => true, 'icon' => '🧭', 'difficulty' => 'pemula', 'steps' => "## Langkah pertama\nTulis penjelasan di sini.\n\n## Langkah kedua\n..."]),
+            'path' => new LearningPath(['is_published' => true, 'icon' => 'compass', 'difficulty' => 'pemula', 'steps' => "## Langkah pertama\nTulis penjelasan di sini.\n\n## Langkah kedua\n..."]),
             'products' => Product::orderBy('name')->get(),
         ]);
     }

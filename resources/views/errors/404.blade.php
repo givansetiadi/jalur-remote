@@ -3,13 +3,15 @@
 @section('title', 'Halaman tidak ditemukan')
 
 @section('content')
-    <section class="wrap" style="padding:96px 16px;text-align:center;max-width:620px">
-        <div style="font-size:3.5rem">🧭</div>
-        <h1 style="font-size:2.2rem">Sepertinya kamu salah belok.</h1>
-        <p class="muted">Halaman ini tidak ada atau sudah dipindahkan. Loker yang sudah lama ditutup juga bisa kami hapus.</p>
-        <div class="hero-actions" style="justify-content:center">
-            <a href="{{ route('vacancies.index') }}" class="btn btn--primary">Lihat loker terbaru</a>
-            <a href="{{ route('home') }}" class="btn btn--ghost">Ke beranda</a>
+    <section class="page-hero" style="text-align:center;padding:clamp(88px,14vw,160px) 0">
+        <div class="wrap" style="max-width:680px">
+            <span class="eyebrow">404 · Rute tidak ditemukan</span>
+            <h1>Sepertinya kamu <em>salah belok.</em></h1>
+            <p class="lead" style="margin-inline:auto">Halaman ini tidak ada atau sudah dipindahkan. Loker yang sudah lama ditutup juga bisa kami hapus.</p>
+            <div class="hero-actions" style="justify-content:center">
+                <a href="{{ route('vacancies.index') }}" class="btn btn--gold">Lihat loker terbaru @icon('arrow-right')</a>
+                <a href="{{ route('home') }}" class="btn btn--line">Ke beranda</a>
+            </div>
         </div>
     </section>
 @endsection

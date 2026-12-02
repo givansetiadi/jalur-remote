@@ -21,6 +21,11 @@
                 ['whatsapp_url', 'Saluran WhatsApp', 'url', 'https://whatsapp.com/channel/...'],
                 ['contact_email', 'Email kontak', 'email', 'halo@domainkamu.com'],
             ],
+            'Surat dari pendiri (tampil di beranda bila diisi)' => [
+                ['founder_name', 'Nama kamu', 'text', 'Ivan'],
+                ['founder_role', 'Peran / latar belakang', 'text', 'Pendiri Jalur Remote · kerja remote sejak 2021'],
+                ['founder_note', 'Isi surat (pisahkan paragraf dengan baris kosong)', 'textarea', ''],
+            ],
         ];
     @endphp
 

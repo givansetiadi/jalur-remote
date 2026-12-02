@@ -1,16 +1,18 @@
-@php($icons = ['panduan' => '🧭', 'cv' => '📄', 'interview' => '🎤', 'freelance' => '💼', 'skill' => '🛠️', 'keamanan' => '🛡️', 'cerita' => '💬'])
+@php
+    $icons = ['panduan' => 'compass', 'cv' => 'file', 'interview' => 'users', 'freelance' => 'briefcase', 'skill' => 'sparkle', 'keamanan' => 'shield', 'cerita' => 'quote'];
+@endphp
 <a href="{{ route('posts.show', $post) }}" class="card post-card">
     <div class="post-cover">
         @if ($post->cover_url)
             <img src="{{ $post->cover_url }}" alt="" loading="lazy">
         @else
-            <span class="post-cover-fallback" aria-hidden="true">{{ $icons[$post->category] ?? '📝' }}</span>
+            <div class="cover-art">@icon($icons[$post->category] ?? 'book')<span>{{ $post->category_label }}</span></div>
         @endif
     </div>
     <div class="post-body">
-        <div><span class="chip chip--brand">{{ $post->category_label }}</span></div>
+        <span class="kicker">{{ $post->category_label }}</span>
         <h3>{{ $post->title }}</h3>
         @if ($post->excerpt)<p>{{ $post->excerpt }}</p>@endif
-        <div class="post-foot">{{ $post->published_at?->translatedFormat('j M Y') }} · {{ $post->reading_minutes }} menit baca</div>
+        <div class="post-meta">{{ $post->published_at?->translatedFormat('j F Y') }} · {{ $post->reading_minutes }} menit baca</div>
     </div>
 </a>

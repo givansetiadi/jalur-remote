@@ -47,6 +47,20 @@ class SiteTest extends TestCase
             ->assertSee('Cara Membedakan Loker WFH Asli dan Penipuan');
     }
 
+    public function test_trust_sections_only_show_real_content(): void
+    {
+        // Tanpa data asli, bagian testimoni dan surat pendiri tidak tampil.
+        $this->get('/')->assertDontSee('Cerita mereka')->assertDontSee('Dari pendiri');
+
+        $this->actingAs(User::factory()->create());
+        $this->post(route('admin.testimonials.store'), ['name' => 'Rina Ayu', 'outcome' => 'CS di startup', 'quote' => 'Akhirnya diterima remote.', 'is_published' => 1])->assertRedirect();
+        $this->put(route('admin.settings.update'), ['site_name' => 'Jalur Remote', 'founder_name' => 'Ivan', 'founder_note' => "Paragraf satu.\n\nParagraf dua."])->assertRedirect();
+
+        $this->get('/')
+            ->assertSee('Cerita mereka')->assertSee('Akhirnya diterima remote.')->assertSee('RA')
+            ->assertSee('Dari pendiri')->assertSee('<p>Paragraf dua.</p>', false);
+    }
+
     public function test_closed_and_draft_vacancies_are_hidden(): void
     {
         $closed = Vacancy::first();
@@ -121,6 +135,7 @@ class SiteTest extends TestCase
             route('admin.products.index'), route('admin.products.create'), route('admin.products.edit', Product::first()),
             route('admin.paths.index'), route('admin.paths.create'), route('admin.paths.edit', LearningPath::first()),
             route('admin.settings.edit'), route('admin.subscribers.index'), route('admin.subscribers.export'),
+            route('admin.testimonials.index'), route('admin.testimonials.create'),
         ];
         foreach ($pages as $url) {
             $this->get($url)->assertOk();

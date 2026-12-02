@@ -25,6 +25,9 @@ class SettingController extends Controller
             'instagram_url' => ['nullable', 'url:http,https', 'max:255'],
             'whatsapp_url' => ['nullable', 'url:http,https', 'max:255'],
             'contact_email' => ['nullable', 'email', 'max:190'],
+            'founder_name' => ['nullable', 'string', 'max:80'],
+            'founder_role' => ['nullable', 'string', 'max:120'],
+            'founder_note' => ['nullable', 'string', 'max:1500'],
         ]);
 
         Setting::store($data);

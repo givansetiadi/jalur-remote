@@ -6,6 +6,7 @@ use App\Models\LearningPath;
 use App\Models\Post;
 use App\Models\Product;
 use App\Models\Subscriber;
+use App\Models\Testimonial;
 use App\Models\Vacancy;
 use App\Support\Options;
 use Illuminate\Http\Request;
@@ -21,6 +22,8 @@ class SiteController extends Controller
             'posts' => Post::published()->latest('published_at')->take(3)->get(),
             'products' => Product::published()->take(3)->get(),
             'featured' => Product::published()->where('is_featured', true)->first(),
+            'testimonials' => Testimonial::published()->take(6)->get(),
+            'verifiedCount' => Vacancy::open()->where('is_verified', true)->count(),
         ]);
     }
 

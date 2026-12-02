@@ -16,10 +16,12 @@
         @if ($path->exists) @method('put') @endif
 
         <div class="card">
-            <div class="row" style="grid-template-columns:90px 1fr">
+            <div class="row" style="grid-template-columns:220px 1fr">
                 <div class="field">
                     <label for="icon">Ikon</label>
-                    <input type="text" id="icon" name="icon" value="{{ old('icon', $path->icon) }}" maxlength="16" style="text-align:center;font-size:1.3rem">
+                    <select id="icon" name="icon">
+                        @foreach (\App\Support\Icon::PATH_CHOICES as $k => $l)<option value="{{ $k }}" @selected(old('icon', $path->icon) === $k)>{{ $l }}</option>@endforeach
+                    </select>
                 </div>
                 <div class="field">
                     <label for="title">Nama profesi</label>

@@ -41,6 +41,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('vacancies', Admin\VacancyController::class)->except('show');
         Route::resource('products', Admin\ProductController::class)->except('show');
         Route::resource('paths', Admin\PathController::class)->except('show');
+        Route::resource('testimonials', Admin\TestimonialController::class)->except('show');
 
         Route::get('settings', [Admin\SettingController::class, 'edit'])->name('settings.edit');
         Route::put('settings', [Admin\SettingController::class, 'update'])->name('settings.update');

@@ -20,6 +20,7 @@
                 <a href="{{ route('admin.posts.index') }}" @class(['is-active' => request()->routeIs('admin.posts.*')])>📝 Artikel</a>
                 <a href="{{ route('admin.paths.index') }}" @class(['is-active' => request()->routeIs('admin.paths.*')])>🧭 Jalur Belajar</a>
                 <a href="{{ route('admin.products.index') }}" @class(['is-active' => request()->routeIs('admin.products.*')])>🛍️ Produk Lapak</a>
+                <a href="{{ route('admin.testimonials.index') }}" @class(['is-active' => request()->routeIs('admin.testimonials.*')])>💬 Testimoni</a>
                 <a href="{{ route('admin.subscribers.index') }}" @class(['is-active' => request()->routeIs('admin.subscribers.*')])>📬 Pelanggan</a>
                 <a href="{{ route('admin.settings.edit') }}" @class(['is-active' => request()->routeIs('admin.settings.*')])>⚙️ Pengaturan</a>
                 <div class="sep"></div>
