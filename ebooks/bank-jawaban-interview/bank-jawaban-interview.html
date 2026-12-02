@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Bank Jawaban Interview Remote · Remote Kerja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_shared/ebook.css">
+<style>
+/* Step 05 · biru */
+:root { --c: #3a4bc0; --c-dark: #2a3aa3; --t: #e7e9f8; --on: #ffffff; --hl: #fdf0c4; }
+.cover h1 { font-size: 36pt; }
+mark { background: var(--hl); color: inherit; padding: 0 .5mm; border-radius: .6mm; }
+
+/* Kartu tanya-jawab */
+.cat-head { margin-bottom: 3mm; }
+.cat-head h2 { font-size: 16pt; margin-bottom: 1.4mm; }
+.cat-intro { font-size: 8.2pt; color: var(--ink-2); margin: 0; }
+.qa { padding: 2.6mm 0 2.8mm; border-top: 1px solid var(--line); }
+.cat-head + .qa { border-top: 1.4px solid var(--ink); }
+.qa-h { display: grid; grid-template-columns: 7.4mm 1fr; gap: 2.2mm; align-items: start; }
+.qa-n { height: 5.6mm; border-radius: 1.4mm; background: var(--c); color: #fff; display: grid; place-items: center; font-family: var(--mono); font-size: 6.8pt; font-weight: 600; }
+.qa-q b { display: block; font-size: 9.6pt; line-height: 1.25; letter-spacing: -.01em; }
+.qa-q span { display: block; font-family: var(--serif); font-style: italic; font-size: 8.4pt; color: var(--ink-2); margin-top: .3mm; }
+.qa-body { margin-left: 9.6mm; }
+.qa-why { font-size: 7.4pt; color: var(--c-dark); margin: 1.3mm 0 0; line-height: 1.4; }
+.qa-why::before { content: "Maksudnya · "; font-family: var(--mono); font-size: 6pt; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+.qa-a { margin-top: 1.5mm; background: #fff; border: 1px solid var(--line); border-left: 1mm solid var(--c); border-radius: 0 1.8mm 1.8mm 0; padding: 1.8mm 2.6mm; font-size: 8.1pt; line-height: 1.45; }
+.qa-t { font-size: 7.4pt; color: var(--ink-2); line-height: 1.42; margin: 1.2mm 0 0; padding-left: 2.6mm; }
+.qa-t::before { content: "Artinya · "; font-family: var(--mono); font-size: 6pt; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; color: var(--muted); }
+
+/* Halaman statis */
+.phr { list-style: none; padding: 0; margin: 0; }
+.phr li { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3mm; padding: .85mm 0; border-bottom: 1px solid var(--line); font-size: 7.6pt; line-height: 1.3; }
+.phr li b { font-weight: 600; }
+.phr li span { color: var(--ink-2); }
+.phr-h { font-family: var(--mono); font-size: 6.6pt; text-transform: uppercase; letter-spacing: .07em; color: var(--c-dark); font-weight: 600; margin: 2mm 0 .2mm; padding-bottom: .8mm; border-bottom: 1.4px solid var(--ink); }
+.star { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4mm; margin: 2mm 0 2.6mm; }
+.star div { background: var(--t); border-radius: 2mm; padding: 2.2mm 2mm; font-size: 7.2pt; line-height: 1.35; }
+.star b { display: block; font-family: var(--mono); font-size: 15pt; color: var(--c-dark); line-height: 1; margin-bottom: .6mm; }
+.star i { display: block; font-style: normal; font-weight: 700; font-size: 7.8pt; margin-bottom: .4mm; }
+.three { list-style: none; padding: 0; margin: 1.6mm 0 2.6mm; display: grid; gap: 1.4mm; }
+.three li { display: grid; grid-template-columns: 22mm 1fr; gap: 2.4mm; background: #fff; border: 1px solid var(--line); border-radius: 2mm; padding: 2mm 2.6mm; font-size: 7.9pt; }
+.three li b { font-family: var(--mono); font-size: 6.8pt; text-transform: uppercase; letter-spacing: .05em; color: var(--c-dark); padding-top: .3mm; }
+.wl { counter-reset: w; list-style: none; padding: 0; margin: 0; }
+.wl li { counter-increment: w; margin-bottom: 2.6mm; }
+.wl li > b { display: block; font-size: 8.6pt; margin-bottom: .6mm; }
+.wl li > b::before { content: counter(w) ". "; color: var(--c-dark); font-family: var(--mono); }
+.wl .line { height: 6.4mm; }
+</style>
+</head>
+<body>
+
+<!-- SAMPUL -->
+<section class="page dark cover">
+    <div class="dots"></div>
+    <div class="metro" style="top:24mm">
+        <i style="left:0;width:16.6%;background:var(--o)"></i><i style="left:16.6%;width:16.7%;background:var(--y)"></i><i style="left:33.3%;width:16.7%;background:var(--g)"></i><i style="left:50%;width:16.6%;background:var(--tl)"></i><i style="left:66.6%;width:16.7%;background:var(--b)"></i><i style="left:83.3%;width:16.7%;background:var(--p)"></i>
+        <b style="left:0;border-color:var(--o);background:var(--o)"></b><b style="left:16.6%;border-color:var(--y);background:var(--y)"></b><b style="left:33.3%;border-color:var(--g);background:var(--g)"></b><b style="left:50%;border-color:var(--tl);background:var(--tl)"></b><b style="left:66.6%;border-color:#5468e0;background:#5468e0"></b><b style="left:83.3%;border-color:var(--p)"></b><b style="left:100%;border-color:var(--m)"></b>
+    </div>
+    <div class="cover-in" style="top:50mm">
+        <div class="over" style="color:#8f9cff">Seri Remote Kerja · Step 05 dari 7</div>
+        <h1>Bank<br>Jawaban<br><span style="color:#8f9cff">Interview.</span></h1>
+        <p class="sub">100 pertanyaan yang paling sering muncul di interview kerja remote, lengkap dengan contoh jawaban bahasa Inggris dan artinya. Untuk dilatih, bukan dihafal.</p>
+        <div class="feats">
+            <div><b style="color:#8f9cff">100</b>pertanyaan + contoh jawaban</div>
+            <div><b style="color:#8f9cff">10</b>bagian, termasuk khusus remote</div>
+            <div><b style="color:#8f9cff">20</b>frasa penyelamat saat grogi</div>
+            <div><b style="color:#8f9cff">15</b>pertanyaan balik untuk perekrut</div>
+        </div>
+    </div>
+    <div class="cover-foot">
+        <div><div class="brand">Remote Kerja</div><div style="margin-top:1.4mm">oleh Queenova Tech</div></div>
+        <div style="text-align:right">Edisi 1 · 2026</div>
+    </div>
+</section>
+
+<!-- HAK CIPTA -->
+<section class="page">
+    <div style="position:absolute;left:15mm;right:13mm;bottom:17mm">
+        <p style="font-weight:800;font-size:12pt;margin-bottom:1mm">Bank Jawaban Interview Remote</p>
+        <p class="muted" style="margin-bottom:5mm">Seri Remote Kerja · Step 05 dari 7 · Edisi 1, 2026</p>
+        <p class="small">© 2026 Queenova Tech. Hak cipta dilindungi undang-undang.</p>
+        <p class="small">Ebook ini adalah produk berbayar untuk penggunaan pribadi pembeli. Dilarang memperbanyak, membagikan, menjual ulang, atau mengunggah sebagian maupun seluruh isi ebook ini dalam bentuk apa pun tanpa izin tertulis dari Queenova Tech, sesuai Undang-Undang Nomor 28 Tahun 2014 tentang Hak Cipta.</p>
+        <p class="small">Semua contoh jawaban adalah ilustrasi. Nama, angka, perusahaan, dan pengalaman di dalamnya bukan milik orang tertentu. Ganti dengan pengalamanmu sendiri dan jangan mengaku pernah melakukan sesuatu yang tidak kamu lakukan. Nama aplikasi disebut sebagai contoh, bukan rekomendasi berbayar.</p>
+        <p class="small" style="margin-top:4mm"><b>Instagram</b> @queenovatech<br><b>WhatsApp</b> 0819-4746-4105</p>
+    </div>
+</section>
+
+<!-- CARA PAKAI -->
+<section class="page">
+    <div class="rail"></div>
+    <div class="run"><span>Bank Jawaban Interview</span><span>Cara pakai</span></div>
+    <div class="kicker"><b>Mulai</b></div>
+    <h2>Latih, jangan hafalkan</h2>
+    <p class="lead">Perekrut cepat sadar kalau jawabanmu hafalan. Pakai contoh di ebook ini sebagai kerangka, lalu isi dengan ceritamu sendiri.</p>
+    <h3>Cara memakai ebook ini</h3>
+    <ol class="num">
+        <li><strong>Baca halaman Rumus Jawaban</strong> (halaman <span data-to="rumus"></span>) dulu. Hampir semua jawaban di sini memakai tiga pola yang sama.</li>
+        <li><strong>Pilih 20 pertanyaan</strong> yang paling mungkin muncul untuk posisimu. Bagian 1, 2, 6, dan 10 hampir selalu ditanyakan.</li>
+        <li><strong>Ganti bagian yang distabilo</strong> <mark>seperti ini</mark> dengan pengalaman, angka, dan nama tools milikmu.</li>
+        <li><strong>Ucapkan dengan suara keras</strong>, rekam di HP, lalu dengarkan. Ubah kata yang terasa kaku sampai terdengar seperti kamu.</li>
+        <li><strong>Simpan frasa penyelamat</strong> (halaman <span data-to="frasa"></span>) di dekat laptop saat interview.</li>
+    </ol>
+    <div class="box box--tip"><span class="tag">Kenapa ada artinya?</span>Supaya kamu paham isi setiap kalimat sebelum mengucapkannya. Kalau kamu melamar ke perusahaan Indonesia, artinya juga bisa dipakai sebagai contoh jawaban berbahasa Indonesia.</div>
+    <div class="box box--warn"><span class="tag">Jujur itu wajib</span>Contoh jawaban berisi pengalaman ilustrasi. Pakai hanya bagian yang benar-benar kamu alami. Perekrut sering menggali lebih dalam dengan pertanyaan lanjutan, dan cerita karangan biasanya ketahuan di situ.</div>
+    <div class="foot"><span>remote kerja · step 05</span><span class="pg"></span></div>
+</section>
+
+<!-- DAFTAR ISI -->
+<section class="page">
+    <div class="rail"></div>
+    <div class="run"><span>Bank Jawaban Interview</span><span>Daftar isi</span></div>
+    <div class="kicker"><b>Isi</b></div>
+    <h2>Daftar isi</h2>
+    <ol class="toc" id="toc">
+        <li><b>Rumus jawaban yang selalu bisa dipakai</b><span data-to="rumus"></span></li>
+        <li><b>Frasa penyelamat saat grogi</b><span data-to="frasa"></span></li>
+        <li class="h"><b>100 pertanyaan dan jawaban</b><span></span></li>
+    </ol>
+    <ol class="toc" id="toc-end">
+        <li class="h"><b>Setelah berlatih</b><span></span></li>
+        <li><b>15 pertanyaan balik untuk perekrut</b><span data-to="balik"></span></li>
+        <li><b>Persiapan video interview</b><span data-to="persiapan"></span></li>
+        <li><b>Lembar latihan: 5 jawaban inti</b><span data-to="latihan"></span></li>
+        <li><b>Langkah berikutnya</b><span data-to="lanjut"></span></li>
+    </ol>
+    <div class="foot"><span>remote kerja · step 05</span><span class="pg"></span></div>
+</section>
+
+<!-- RUMUS -->
+<section class="page" id="rumus">
+    <div class="rail"></div>
+    <div class="run"><span>Bank Jawaban Interview</span><span>Rumus jawaban</span></div>
+    <div class="kicker"><b>Rumus</b></div>
+    <h2>Tiga pola jawaban<br>yang selalu bisa dipakai</h2>
+    <h3>1 · Jawab, buktikan, kaitkan</h3>
+    <p class="small">Untuk pertanyaan umum seperti kelebihan, motivasi, atau cara kerja.</p>
+    <ul class="three">
+        <li><b>Jawab</b><span>Langsung jawab di kalimat pertama. Jangan berputar-putar.</span></li>
+        <li><b>Buktikan</b><span>Beri satu contoh nyata, lebih baik lagi dengan angka.</span></li>
+        <li><b>Kaitkan</b><span>Hubungkan dengan posisi yang dilamar.</span></li>
+    </ul>
+    <h3>2 · STAR untuk "Ceritakan saat kamu…"</h3>
+    <div class="star">
+        <div><b>S</b><i>Situation</i>Situasinya apa, di mana, kapan</div>
+        <div><b>T</b><i>Task</i>Tugas atau masalah yang harus kamu selesaikan</div>
+        <div><b>A</b><i>Action</i>Apa yang <u>kamu</u> lakukan, bukan tim</div>
+        <div><b>R</b><i>Result</i>Hasilnya dan pelajaran yang kamu ambil</div>
+    </div>
+    <p class="small">Porsi terbesar ada di <strong>Action</strong>. Situation dan Task cukup satu atau dua kalimat.</p>
+    <h3>3 · Sekarang, dulu, nanti</h3>
+    <p class="small">Untuk "Tell me about yourself": siapa kamu <strong>sekarang</strong>, pengalaman <strong>sebelumnya</strong> yang relevan, dan kenapa posisi ini langkah <strong>berikutnya</strong> yang tepat.</p>
+    <div class="box box--tip"><span class="tag">Berapa panjang jawaban yang pas?</span>Saran kami: 30–90 detik untuk sebagian besar pertanyaan, atau sekitar 4–8 kalimat. Kalau perekrut ingin tahu lebih banyak, mereka akan bertanya lagi.</div>
+    <div class="foot"><span>remote kerja · step 05</span><span class="pg"></span></div>
+</section>
+
+<!-- FRASA -->
+<section class="page" id="frasa">
+    <div class="rail"></div>
+    <div class="run"><span>Bank Jawaban Interview</span><span>Frasa penyelamat</span></div>
+    <div class="kicker"><b>Simpan di dekat laptop</b></div>
+    <h2 style="font-size:15pt">20 frasa penyelamat</h2>
+    <div class="phr-h">Kalau belum paham pertanyaannya</div>
+    <ul class="phr">
+        <li><b>Could you repeat the question, please?</b><span>Bisa tolong diulang pertanyaannya?</span></li>
+        <li><b>Sorry, could you say that a bit more slowly?</b><span>Maaf, bisa diucapkan sedikit lebih pelan?</span></li>
+        <li><b>Just to make sure I understand, are you asking about…?</b><span>Untuk memastikan saya paham, maksud Anda soal…?</span></li>
+        <li><b>Could you give me an example?</b><span>Bisa beri contoh?</span></li>
+    </ul>
+    <div class="phr-h">Kalau butuh waktu berpikir</div>
+    <ul class="phr">
+        <li><b>That's a good question. Let me think for a moment.</b><span>Pertanyaan bagus. Saya pikir sebentar.</span></li>
+        <li><b>Let me give you an example.</b><span>Saya beri contoh.</span></li>
+        <li><b>I haven't done that yet, but here's how I would approach it.</b><span>Saya belum pernah, tapi begini cara saya mengerjakannya.</span></li>
+        <li><b>I'm not sure, but I would find out by…</b><span>Saya belum yakin, tapi saya akan mencari tahu dengan…</span></li>
+    </ul>
+    <div class="phr-h">Kalau ada gangguan teknis</div>
+    <ul class="phr">
+        <li><b>Sorry, I think your audio cut off.</b><span>Maaf, sepertinya suara Anda terputus.</span></li>
+        <li><b>Can you hear me clearly?</b><span>Suara saya terdengar jelas?</span></li>
+        <li><b>My connection is unstable. May I turn off my camera for a moment?</b><span>Koneksi saya kurang stabil. Boleh saya matikan kamera sebentar?</span></li>
+        <li><b>I'm sorry, I got disconnected. I'm back now.</b><span>Maaf, tadi koneksi saya terputus. Sekarang sudah kembali.</span></li>
+    </ul>
+    <div class="phr-h">Membuka, merangkum, menutup</div>
+    <ul class="phr">
+        <li><b>Thank you for having me today.</b><span>Terima kasih sudah mengundang saya hari ini.</span></li>
+        <li><b>To sum up, …</b><span>Singkatnya, …</span></li>
+        <li><b>Does that answer your question?</b><span>Apakah itu menjawab pertanyaan Anda?</span></li>
+        <li><b>Let me correct what I said earlier.</b><span>Izinkan saya meralat yang tadi saya katakan.</span></li>
+        <li><b>I really enjoyed our conversation.</b><span>Saya senang sekali dengan obrolan kita.</span></li>
+        <li><b>What are the next steps?</b><span>Apa langkah selanjutnya?</span></li>
+        <li><b>When can I expect to hear from you?</b><span>Kapan kira-kira saya bisa mendapat kabar?</span></li>
+        <li><b>Thank you for your time.</b><span>Terima kasih atas waktunya.</span></li>
+    </ul>
+    <div class="foot"><span>remote kerja · step 05</span><span class="pg"></span></div>
+</section>
+
+<div id="flow-end" hidden></div>
+
+<!-- PERTANYAAN BALIK -->
+<section class="page" id="balik">
+    <div class="rail"></div>
+    <div class="run"><span>Bank Jawaban Interview</span><span>Pertanyaan balik</span></div>
+    <div class="kicker"><b>Giliranmu bertanya</b></div>
+    <h2 style="font-size:15pt">15 pertanyaan balik<br>untuk perekrut</h2>
+    <p class="small">Pilih 2–3 yang jawabannya belum kamu temukan di situs perusahaan. Bertanya menunjukkan kamu serius, sekaligus membantumu menilai apakah perusahaannya cocok.</p>
+    <div class="phr-h">Tentang pekerjaannya</div>
+    <ul class="phr">
+        <li><b>What does a typical day look like in this role?</b><span>Seperti apa hari kerja biasa di posisi ini?</span></li>
+        <li><b>What does success look like after the first three months?</b><span>Seperti apa ukuran berhasil setelah tiga bulan pertama?</span></li>
+        <li><b>What are the biggest challenges in this role right now?</b><span>Apa tantangan terbesar posisi ini sekarang?</span></li>
+        <li><b>Why is this position open?</b><span>Kenapa posisi ini dibuka?</span></li>
+    </ul>
+    <div class="phr-h">Tentang tim remote</div>
+    <ul class="phr">
+        <li><b>How does the team communicate during the day?</b><span>Bagaimana tim berkomunikasi sehari-hari?</span></li>
+        <li><b>Which time zones is the team in, and how many hours overlap?</b><span>Tim ada di zona waktu mana, dan berapa jam yang beririsan?</span></li>
+        <li><b>How often does the team meet on video calls?</b><span>Seberapa sering tim rapat lewat video call?</span></li>
+        <li><b>Who would I work with most closely?</b><span>Saya akan paling sering bekerja dengan siapa?</span></li>
+    </ul>
+    <div class="phr-h">Tentang perkembangan</div>
+    <ul class="phr">
+        <li><b>How does onboarding work for new remote team members?</b><span>Bagaimana proses orientasi untuk anggota tim baru?</span></li>
+        <li><b>How do you give feedback to team members?</b><span>Bagaimana perusahaan memberi masukan ke anggota tim?</span></li>
+        <li><b>What learning opportunities are available?</b><span>Kesempatan belajar apa saja yang tersedia?</span></li>
+        <li><b>What do you enjoy most about working here?</b><span>Apa yang paling Anda sukai bekerja di sini?</span></li>
+    </ul>
+    <div class="phr-h">Tentang proses</div>
+    <ul class="phr">
+        <li><b>What are the next steps in the hiring process?</b><span>Apa tahap selanjutnya dalam proses rekrutmen?</span></li>
+        <li><b>Is there anything in my background you'd like me to explain more?</b><span>Ada hal dari latar belakang saya yang ingin dijelaskan lebih jauh?</span></li>
+        <li><b>Will I work as an employee or a contractor?</b><span>Statusnya karyawan atau kontraktor?</span></li>
+    </ul>
+    <div class="foot"><span>remote kerja · step 05</span><span class="pg"></span></div>
+</section>
+
+<!-- PERSIAPAN -->
+<section class="page" id="persiapan">
+    <div class="rail"></div>
+    <div class="run"><span>Bank Jawaban Interview</span><span>Persiapan</span></div>
+    <div class="kicker"><b>Checklist</b></div>
+    <h2 style="font-size:15pt">Persiapan video interview</h2>
+    <div class="phr-h">Sehari sebelumnya</div>
+    <ul class="check small">
+        <li>Cek zona waktu undangan. Ubah ke WIB/WITA/WIT dan pasang pengingat.</li>
+        <li>Instal dan coba aplikasinya (Zoom, Google Meet, Teams). Masuk dengan nama lengkap.</li>
+        <li>Baca ulang lowongan, CV yang kamu kirim, dan situs perusahaannya.</li>
+        <li>Latih 5 jawaban inti di halaman latihan dengan suara keras.</li>
+        <li>Siapkan 2–3 pertanyaan balik.</li>
+    </ul>
+    <div class="phr-h">30 menit sebelumnya</div>
+    <ul class="check small">
+        <li>Cek internet, kamera, mikrofon, dan headset. Siapkan hotspot cadangan.</li>
+        <li>Cahaya dari depan, latar belakang rapi, kamera sejajar mata.</li>
+        <li>Tutup aplikasi lain dan matikan notifikasi HP.</li>
+        <li>Siapkan air minum, catatan, dan halaman frasa penyelamat.</li>
+        <li>Masuk ke ruang meeting 5 menit lebih awal.</li>
+    </ul>
+    <div class="phr-h">Sesudahnya</div>
+    <ul class="check small">
+        <li>Catat pertanyaan yang muncul dan jawaban yang terasa kurang.</li>
+        <li>Kirim email terima kasih singkat di hari yang sama.</li>
+    </ul>
+    <div class="box box--ex"><span class="tag">Contoh email terima kasih</span><em>Subject: Thank you, <mark>[Position]</mark> interview</em><br>Hi <mark>[Name]</mark>, thank you for your time today. I enjoyed learning about <mark>[the team's plan for …]</mark>, and I'm even more excited about the role. Please let me know if you need anything else from me. Best regards, <mark>[Your name]</mark></div>
+    <div class="foot"><span>remote kerja · step 05</span><span class="pg"></span></div>
+</section>
+
+<!-- LATIHAN -->
+<section class="page" id="latihan">
+    <div class="rail"></div>
+    <div class="run"><span>Bank Jawaban Interview</span><span>Lembar latihan</span></div>
+    <div class="kicker"><b>Lembar kerja</b></div>
+    <h2 style="font-size:15pt">5 jawaban inti yang<br>wajib kamu siapkan</h2>
+    <p class="small">Tulis poin-poinnya saja, bukan kalimat lengkap. Lalu latih dengan suara keras sampai lancar.</p>
+    <ol class="wl">
+        <li><b>Tell me about yourself.</b><div class="line"></div><div class="line"></div><div class="line"></div></li>
+        <li><b>Why do you want to work remotely?</b><div class="line"></div><div class="line"></div></li>
+        <li><b>Why should we hire you?</b><div class="line"></div><div class="line"></div></li>
+        <li><b>Your weakness, and what you do about it.</b><div class="line"></div><div class="line"></div></li>
+        <li><b>One STAR story you're proud of.</b><div class="line">S:</div><div class="line">T:</div><div class="line">A:</div><div class="line">R:</div></li>
+    </ol>
+    <div class="foot"><span>remote kerja · step 05</span><span class="pg"></span></div>
+</section>
+
+<!-- LANJUT -->
+<section class="page" id="lanjut">
+    <div class="rail"></div>
+    <div class="run"><span>Bank Jawaban Interview</span><span>Langkah berikutnya</span></div>
+    <div class="kicker"><b>Selanjutnya</b></div>
+    <h2>Siap diwawancara.<br>Saatnya melamar.</h2>
+    <p class="lead">Interview makin lancar dengan latihan. Setiap interview, termasuk yang gagal, adalah latihan untuk interview berikutnya.</p>
+    <ol class="steps7">
+        <li class="done" style="--s:var(--o)"><i>01</i><div><b>Kenali dirimu</b><span>selesai ✓</span></div></li>
+        <li class="done" style="--s:var(--y)"><i style="color:#1c1c1c">02</i><div><b>Pilih satu profesi</b><span>selesai ✓</span></div></li>
+        <li class="done" style="--s:var(--g)"><i style="color:#fff">03</i><div><b>Belajar skill intinya</b><span>selesai ✓</span></div></li>
+        <li class="done" style="--s:var(--tl)"><i style="color:#fff">04</i><div><b>Buat portofolio</b><span>selesai ✓</span></div></li>
+        <li class="now" style="--s:#5468e0"><i style="color:#fff">05</i><div><b>Siapkan lamaran</b><span>kamu di sini</span></div></li>
+        <li style="--s:var(--p)"><i>06</i><div><b>Mulai melamar</b><span>berikutnya</span></div></li>
+        <li style="--s:var(--m)"><i>07</i><div><b>Bertahan dan naik level</b></div></li>
+    </ol>
+    <div class="box box--ink"><span class="tag" style="color:#8f9cff">Lanjutkan di Remote Kerja</span>Roadmap lengkap, cek loker palsu, dan data loker remote yang rutin diperbarui ada di situs <strong>Remote Kerja</strong>. Ikuti Instagram <strong>@queenovatech</strong> untuk update.</div>
+    <div class="box box--tip"><span class="tag">Mau latihan bareng?</span>Kirim jawaban "Tell me about yourself" versimu lewat WhatsApp ke <strong>0819-4746-4105</strong>. Kami senang membantu melihatnya.</div>
+    <div class="foot"><span>remote kerja · step 05</span><span class="pg"></span></div>
+</section>
+
+<!-- SAMPUL BELAKANG -->
+<section class="page dark">
+    <div class="dots"></div>
+    <div class="cover-in" style="top:28mm">
+        <div class="over" style="color:#8f9cff">Terima kasih sudah membaca</div>
+        <h1 style="font-size:26pt;font-weight:800;letter-spacing:-.04em;line-height:1;margin:4mm 0">Semoga lancar<br><span style="color:#8f9cff">interview-nya.</span></h1>
+        <p style="font-size:10pt;color:#d6d3cb;max-width:105mm">Kabari kami kalau kamu diterima. Kami ikut senang.</p>
+        <div class="contact">
+            <div><span>Instagram</span><b><a href="https://instagram.com/queenovatech">@queenovatech</a></b></div>
+            <div><span>WhatsApp</span><b><a href="https://wa.me/6281947464105">0819-4746-4105</a></b></div>
+        </div>
+    </div>
+    <div class="cover-foot" style="display:block">
+        <div class="brand" style="margin-bottom:3mm">Remote Kerja</div>
+        <div style="font-size:7pt;line-height:1.6">© 2026 Queenova Tech. Hak cipta dilindungi undang-undang.<br>Dilarang memperbanyak atau menyebarkan tanpa izin tertulis.</div>
+    </div>
+</section>
+
+<script src="pertanyaan.js"></script>
+<script>
+// Menata 100 kartu tanya-jawab ke halaman A5 secara otomatis, lalu memberi nomor halaman dan daftar isi.
+(function () {
+    var end = document.getElementById('flow-end');
+    function mark(s) { return s.replace(/\[([^\]]+)\]/g, '<mark>$1</mark>'); }
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function newPage(label) {
+        var sec = document.createElement('section');
+        sec.className = 'page';
+        sec.innerHTML = '<div class="rail"></div><div class="run"><span>Bank Jawaban Interview</span><span>' + label + '</span></div><div class="flow"></div><div class="foot"><span>remote kerja · step 05</span><span class="pg"></span></div>';
+        end.parentNode.insertBefore(sec, end);
+        return { sec: sec, body: sec.querySelector('.flow') };
+    }
+    function full(p) { return p.body.getBoundingClientRect().bottom > p.sec.getBoundingClientRect().bottom - 54; }
+    function card(q, n) {
+        var d = document.createElement('div');
+        d.className = 'qa';
+        d.innerHTML = '<div class="qa-h"><span class="qa-n">' + pad(n) + '</span><div class="qa-q"><b>' + q[0] + '</b><span>' + q[1] + '</span></div></div>'
+            + '<div class="qa-body">' + (q[2] ? '<p class="qa-why">' + q[2] + '</p>' : '')
+            + '<div class="qa-a" lang="en">' + mark(q[3]) + '</div><p class="qa-t">' + mark(q[4]) + '</p></div>';
+        return d;
+    }
+    function build() {
+        var n = 0, toc = document.getElementById('toc');
+        CATS.forEach(function (cat, ci) {
+            var first = n + 1, last = n + cat.qs.length;
+            var p = newPage(cat.short);
+            p.sec.id = 'bagian-' + (ci + 1);
+            var head = document.createElement('div');
+            head.className = 'cat-head';
+            head.innerHTML = '<div class="kicker"><b>Bagian ' + pad(ci + 1) + '</b> Pertanyaan ' + first + '–' + last + '</div><h2>' + cat.title + '</h2><p class="cat-intro">' + cat.intro + '</p>';
+            p.body.appendChild(head);
+            cat.qs.forEach(function (q) {
+                var c = card(q, ++n);
+                p.body.appendChild(c);
+                if (full(p)) { p.body.removeChild(c); p = newPage(cat.short); p.body.appendChild(c); }
+            });
+            var li = document.createElement('li');
+            li.innerHTML = '<b>' + pad(ci + 1) + ' · ' + cat.title + '</b><span data-to="bagian-' + (ci + 1) + '"></span>';
+            toc.appendChild(li);
+        });
+        var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+        pages.forEach(function (pg, i) { var s = pg.querySelector('.pg'); if (s) s.textContent = i + 1; });
+        document.querySelectorAll('[data-to]').forEach(function (s) {
+            var t = document.getElementById(s.getAttribute('data-to'));
+            if (t) s.textContent = pages.indexOf(t) + 1;
+        });
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(build); else window.addEventListener('load', build);
+})();
+</script>
+<script src="../_shared/overflow-check.js"></script>
+</body>
+</html>
