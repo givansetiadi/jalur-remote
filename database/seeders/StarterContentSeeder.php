@@ -24,6 +24,13 @@ class StarterContentSeeder extends Seeder
     private function products(): array
     {
         $items = [
+            'ebook-kenali-dirimu' => [
+                'name' => 'Ebook Kenali Dirimu (Gratis)',
+                'tagline' => 'Panduan 30 menit menemukan modal dan arah kerja remote yang paling cocok untukmu.',
+                'features' => ['16 halaman, nyaman dibaca di HP', 'Lembar kerja daftar pengalaman', 'Kuis minat: profesi remote yang cocok', 'Kartu Arah Karier untuk diisi'],
+                'price' => 0, 'compare_price' => null, 'badge' => 'Gratis', 'is_featured' => false, 'sort_order' => 0,
+                'description' => "Step 01 dari 7 langkah jadi remote worker, dalam bentuk ebook.\n\n## Isinya\n- Cara mengubah pengalaman sehari-hari menjadi skill yang dicari perekrut\n- Tabel level bahasa Inggris dan peluang kerjanya\n- Cek modal teknis sebelum melamar\n- Kerja tetap, freelance, atau sampingan: mana yang cocok\n- Kuis minat dan Kartu Arah Karier\n\n> Gratis. Ambil di lynk.id, file langsung dikirim ke email kamu.",
+            ],
             'checklist-cv-remote' => [
                 'name' => 'Checklist CV Remote (Gratis)',
                 'tagline' => 'Cek CV kamu dalam 10 menit sebelum kirim lamaran ke perusahaan remote.',
