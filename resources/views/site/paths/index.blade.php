@@ -4,11 +4,6 @@
 @section('description', 'Bandingkan profesi remote: customer support, virtual assistant, penulis, desainer, marketer, data analyst, developer.')
 
 @php
-    // Warna kartu bergiliran, memakai warna jalur roadmap: [warna, warna muda].
-    $palette = [
-        ['#e0562c', '#fdeae3'], ['#c98a00', '#fdf3dc'], ['#2e9e5b', '#e3f4ea'], ['#138a8a', '#ddf1f1'],
-        ['#3a4bc0', '#e6e9fa'], ['#7a4bb5', '#efe8f8'], ['#d23b6e', '#fbe5ed'],
-    ];
     $beginner = $paths->where('difficulty', 'pemula')->count();
 @endphp
 
@@ -30,11 +25,7 @@
         @else
             <div class="prof-grid">
                 @foreach ($paths as $path)
-                    @php
-                        [$c, $t] = $palette[$loop->index % count($palette)];
-                        $salary = array_filter(array_map('trim', explode('·', \Illuminate\Support\Str::after($path->salary_text ?? '', 'Perkiraan ')))) ?: ['–'];
-                    @endphp
-                    <a href="{{ route('paths.show', $path) }}" class="prof" style="--c:{{ $c }};--t:{{ $t }}">
+                    <a href="{{ route('paths.show', $path) }}" class="prof" style="{{ \App\Models\LearningPath::colorVars($loop->index) }}">
                         <div class="prof-top">
                             <span class="prof-icon">@include('partials.path-icon', ['icon' => $path->icon])</span>
                             <span @class(['prof-level', 'is-easy' => $path->difficulty === 'pemula'])>{{ $path->difficulty === 'pemula' ? 'Ramah pemula' : $path->difficulty_label }}</span>
@@ -43,7 +34,7 @@
                         <p class="prof-sum">{{ $path->summary }}</p>
                         <dl class="prof-meta">
                             <div><dt>Lama belajar</dt><dd>{{ $path->duration_text ?: '–' }}</dd></div>
-                            <div><dt>Perkiraan penghasilan</dt><dd>@foreach ($salary as $s)<span>{{ $s }}</span>@endforeach</dd></div>
+                            <div><dt>Perkiraan penghasilan</dt><dd>@foreach ($path->salary_lines as $s)<span>{{ $s }}</span>@endforeach</dd></div>
                         </dl>
                         <span class="prof-go">Lihat langkah belajar <span aria-hidden="true">→</span></span>
                     </a>

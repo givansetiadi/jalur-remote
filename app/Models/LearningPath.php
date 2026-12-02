@@ -11,6 +11,27 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class LearningPath extends Model
 {
+    /** Warna kartu bergiliran sesuai urutan tampil, memakai warna jalur roadmap: [warna, warna muda]. */
+    public const PALETTE = [
+        ['#e0562c', '#fdeae3'], ['#c98a00', '#fdf3dc'], ['#2e9e5b', '#e3f4ea'], ['#138a8a', '#ddf1f1'],
+        ['#3a4bc0', '#e6e9fa'], ['#7a4bb5', '#efe8f8'], ['#d23b6e', '#fbe5ed'],
+    ];
+
+    public static function colorVars(int $index): string
+    {
+        [$c, $t] = self::PALETTE[$index % count(self::PALETTE)];
+
+        return "--c:{$c};--t:{$t}";
+    }
+
+    /** @return array<int, string> Penghasilan dipecah per baris (lokal / luar). */
+    public function getSalaryLinesAttribute(): array
+    {
+        $text = \Illuminate\Support\Str::after((string) $this->salary_text, 'Perkiraan ');
+
+        return array_values(array_filter(array_map('trim', explode('·', $text)))) ?: ['–'];
+    }
+
     use HasSlug;
 
     protected $fillable = [
