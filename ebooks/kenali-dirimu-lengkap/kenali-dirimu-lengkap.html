@@ -1,0 +1,1141 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kenali Dirimu: Edisi Lengkap · Jalur Remote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   Ebook A5 berbayar. Setiap .page = satu halaman PDF.
+   Warna jalur: 1 oranye (utama), dipakai juga warna 7 step situs.
+   ========================================================= */
+@page { size: 148mm 210mm; margin: 0; }
+:root {
+    --c: #e0562c; --c-dark: #b9431d; --t: #fcebe4;
+    --ink: #161616; --ink-2: #47463f; --muted: #8b897f; --line: #e2dfd6; --paper: #fbf9f4;
+    --o: #e0562c; --y: #e9a21a; --g: #2e9e5b; --tl: #138a8a; --b: #2a3aa3; --p: #7a4bb5; --m: #d23b6e;
+    --sans: "Schibsted Grotesk", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace; --serif: "Newsreader", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: var(--sans); color: var(--ink); background: #888; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 148mm; height: 210mm; position: relative; overflow: hidden; background: var(--paper); padding: 15mm 13mm 17mm 15mm; break-after: page; page-break-after: always; font-size: 9pt; line-height: 1.52; }
+.page:last-child { break-after: auto; page-break-after: auto; }
+@media screen { .page { margin: 10mm auto; box-shadow: 0 4px 20px rgba(0,0,0,.25); } }
+
+.run { position: absolute; left: 15mm; right: 13mm; top: 6.5mm; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 6.4pt; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.foot { position: absolute; left: 15mm; right: 13mm; bottom: 6.5mm; display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 6.4pt; color: var(--muted); }
+.foot .pg { min-width: 6.5mm; height: 6.5mm; padding: 0 1.4mm; border-radius: 99px; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 600; }
+.rail { position: absolute; left: 0; top: 0; bottom: 0; width: 2.6mm; background: var(--accent, var(--c)); }
+
+h1, h2, h3, h4 { margin: 0; letter-spacing: -.02em; line-height: 1.12; }
+h2 { font-size: 17pt; font-weight: 800; margin-bottom: 2.6mm; }
+h3 { font-size: 10.4pt; font-weight: 700; margin: 3.4mm 0 1.4mm; }
+h4 { font-size: 9.2pt; font-weight: 700; margin: 0 0 .8mm; }
+p { margin: 0 0 2.3mm; }
+.lead { font-family: var(--serif); font-size: 11pt; line-height: 1.45; color: var(--ink-2); }
+.kicker { font-family: var(--mono); font-size: 6.8pt; text-transform: uppercase; letter-spacing: .08em; color: var(--c-dark); margin-bottom: 1.8mm; display: inline-flex; gap: 1.8mm; align-items: center; }
+.kicker b { background: var(--accent, var(--c)); color: #fff; padding: .3mm 1.8mm; border-radius: 99px; font-weight: 500; }
+.small { font-size: 7.8pt; }
+.muted { color: var(--muted); }
+.src { font-family: var(--mono); font-size: 6.2pt; color: var(--muted); }
+strong { color: var(--ink); }
+ul.dot, ol.num { padding: 0; margin: 0 0 2.6mm; list-style: none; }
+ul.dot li, ol.num li { position: relative; padding-left: 4.6mm; margin-bottom: 1.2mm; }
+ul.dot li::before { content: ""; position: absolute; left: .6mm; top: 1.75mm; width: 1.7mm; height: 1.7mm; border-radius: 50%; background: var(--accent, var(--c)); }
+ol.num { counter-reset: n; }
+ol.num li { counter-increment: n; padding-left: 6mm; }
+ol.num li::before { content: counter(n); position: absolute; left: 0; top: .2mm; width: 4.2mm; height: 4.2mm; border-radius: 1.2mm; background: var(--t); color: var(--c-dark); font-family: var(--mono); font-size: 6.6pt; font-weight: 600; display: grid; place-items: center; }
+
+.box { border-radius: 2.6mm; padding: 3mm 3.6mm; margin: 2.6mm 0; }
+.box > :last-child { margin-bottom: 0; }
+.box .tag { font-family: var(--mono); font-size: 6.4pt; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; display: block; margin-bottom: .8mm; }
+.box--tip { background: var(--t); } .box--tip .tag { color: var(--c-dark); }
+.box--ex { background: #fff; border: 1px solid var(--line); border-left: 1.1mm solid var(--y); } .box--ex .tag { color: #9a6300; }
+.box--data { background: #e7e9f8; } .box--data .tag { color: var(--b); }
+.box--warn { background: #fbe6ee; } .box--warn .tag { color: #a22652; }
+.box--ink { background: var(--ink); color: #e9e6df; } .box--ink .tag { color: #ffb89c; } .box--ink strong { color: #fff; }
+.quote { font-family: var(--serif); font-size: 13pt; line-height: 1.3; border-left: 1.2mm solid var(--accent, var(--c)); padding-left: 3.6mm; margin: 3mm 0; color: var(--ink); }
+
+table { width: 100%; border-collapse: collapse; margin: 1.6mm 0 2.6mm; font-size: 8pt; line-height: 1.4; }
+th { text-align: left; font-family: var(--mono); font-weight: 500; font-size: 6.2pt; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 1.3mm 1.8mm 1.3mm 0; border-bottom: 1.4px solid var(--ink); vertical-align: bottom; }
+td { padding: 1.6mm 1.8mm 1.6mm 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+td b { font-weight: 700; }
+.pill { display: inline-block; font-family: var(--mono); font-size: 6.4pt; font-weight: 600; padding: .3mm 1.6mm; border-radius: 99px; color: #fff; white-space: nowrap; }
+
+/* Lembar kerja */
+.ws { background: #fff; border: 1px dashed #c9c5b9; border-radius: 2.6mm; padding: 3mm 3.6mm; }
+.ws table td { height: 8.4mm; }
+.line { border-bottom: 1px solid #d7d3c8; height: 7.4mm; display: flex; align-items: flex-end; padding-bottom: .8mm; font-size: 7.6pt; color: var(--muted); }
+.check { list-style: none; padding: 0; margin: 0; }
+.check li { display: flex; gap: 2.6mm; align-items: flex-start; padding: 1.5mm 0; border-bottom: 1px solid var(--line); }
+.check li::before { content: ""; flex: none; width: 3.3mm; height: 3.3mm; border: 1.3px solid var(--ink); border-radius: .8mm; margin-top: .4mm; }
+.check li b { display: block; }
+.check li span { display: block; color: var(--ink-2); font-size: 7.8pt; }
+.scale { font-family: var(--mono); font-size: 6.6pt; white-space: nowrap; color: var(--ink-2); }
+.scale i { font-style: normal; display: inline-grid; place-items: center; width: 3.9mm; height: 3.9mm; border: 1.1px solid var(--ink); border-radius: 50%; margin-left: .7mm; }
+.rate td:last-child { text-align: right; width: 30mm; }
+.rate td { padding-top: 1.25mm; padding-bottom: 1.25mm; }
+
+/* Sampul & pembatas bagian */
+.dark { background: var(--ink); color: #fff; padding: 0; }
+.dots { position: absolute; inset: 0; background: radial-gradient(circle at 1px 1px, rgba(255,255,255,.12) 1px, transparent 0) 0 0 / 5mm 5mm; }
+.metro { position: absolute; left: 15mm; right: 13mm; height: 9mm; }
+.metro i { position: absolute; top: 3.2mm; height: 2.4mm; }
+.metro b { position: absolute; top: 0; width: 8.6mm; height: 8.6mm; border-radius: 50%; background: var(--ink); border: 1.9mm solid; transform: translateX(-50%); }
+.cover-in { position: absolute; left: 15mm; right: 13mm; }
+.over { font-family: var(--mono); font-size: 7.6pt; letter-spacing: .1em; text-transform: uppercase; color: #ffb89c; }
+.cover h1 { font-size: 44pt; font-weight: 800; letter-spacing: -.045em; line-height: .93; margin: 4mm 0 3mm; }
+.cover h1 span { color: var(--c); }
+.cover .ed { font-family: var(--serif); font-style: italic; font-size: 15pt; color: #f1d7cc; }
+.cover .sub { font-size: 10.4pt; color: #d6d3cb; max-width: 108mm; line-height: 1.45; margin-top: 5mm; }
+.cover .feats { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; margin-top: 7mm; font-size: 8pt; color: #e9e6df; }
+.cover .feats div { border-top: 1px solid #3a3a36; padding-top: 1.8mm; }
+.cover .feats b { display: block; font-family: var(--mono); color: var(--c); font-size: 11pt; }
+.cover-foot { position: absolute; left: 15mm; right: 13mm; bottom: 11mm; display: flex; justify-content: space-between; align-items: flex-end; font-size: 7.6pt; color: #b9b5ac; }
+.brand { font-weight: 800; font-size: 10.6pt; color: #fff; display: flex; align-items: center; gap: 2mm; }
+.brand::before { content: ""; width: 2.8mm; height: 2.8mm; border-radius: 50%; background: var(--b); box-shadow: 0 0 0 .9mm #fff; }
+.part { color: #fff; padding: 0; }
+.part .num { position: absolute; right: 10mm; top: 8mm; font-family: var(--mono); font-weight: 600; font-size: 92pt; line-height: 1; color: rgba(255,255,255,.16); letter-spacing: -.05em; }
+.part .in { position: absolute; left: 15mm; right: 13mm; bottom: 26mm; }
+.part h2 { font-size: 30pt; line-height: 1; letter-spacing: -.04em; margin: 3mm 0 4mm; }
+.part p { font-family: var(--serif); font-size: 11.5pt; line-height: 1.4; color: rgba(255,255,255,.86); max-width: 105mm; }
+.part ul { list-style: none; padding: 0; margin: 6mm 0 0; font-size: 8.6pt; }
+.part ul li { padding: 1.6mm 0; border-top: 1px solid rgba(255,255,255,.22); display: flex; justify-content: space-between; }
+.part ul li span { font-family: var(--mono); opacity: .8; }
+
+.chap { position: absolute; right: 11mm; top: 11mm; font-family: var(--mono); font-size: 34pt; font-weight: 600; color: var(--t); line-height: 1; letter-spacing: -.04em; }
+
+/* Komponen lain */
+.toc { list-style: none; padding: 0; margin: 2mm 0 0; }
+.toc li { display: flex; align-items: baseline; gap: 2.6mm; padding: 1.3mm 0; border-bottom: 1px solid var(--line); font-size: 8.6pt; }
+.toc li.h { border-bottom: 1.4px solid var(--ink); padding-top: 3.2mm; font-family: var(--mono); font-size: 6.8pt; text-transform: uppercase; letter-spacing: .07em; color: var(--c-dark); }
+.toc li b { flex: 1; font-weight: 600; }
+.toc li span { font-family: var(--mono); font-size: 7pt; color: var(--muted); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm; }
+.cell { background: #fff; border: 1px solid var(--line); border-radius: 2.4mm; padding: 2.8mm 3mm; }
+.cell h4 { display: flex; gap: 1.8mm; align-items: center; }
+.cell p { font-size: 7.9pt; color: var(--ink-2); margin: 0; }
+.ic { width: 5.6mm; height: 5.6mm; border-radius: 1.4mm; display: inline-grid; place-items: center; color: #fff; font-family: var(--mono); font-size: 6.6pt; font-weight: 600; flex: none; }
+.lens { display: grid; grid-template-columns: 9mm 1fr; gap: 3mm; align-items: start; padding: 2mm 0; border-bottom: 1px solid var(--line); }
+.lens .ic { width: 9mm; height: 9mm; border-radius: 50%; font-size: 8pt; }
+.lens b { display: block; font-size: 9.6pt; }
+.lens span { color: var(--ink-2); font-size: 8pt; }
+.myth { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-bottom: 1.8mm; border: 1px solid var(--line); border-radius: 2.4mm; overflow: hidden; background: #fff; }
+.myth div { padding: 1.9mm 2.8mm; font-size: 7.9pt; line-height: 1.42; }
+.myth div:first-child { background: #f3f1ea; color: var(--ink-2); text-decoration: line-through; text-decoration-color: #c9a59b; }
+.myth div:first-child::before { content: "MITOS"; display: block; font-family: var(--mono); font-size: 6pt; letter-spacing: .08em; color: #a22652; text-decoration: none; margin-bottom: .6mm; }
+.myth div:last-child::before { content: "FAKTA"; display: block; font-family: var(--mono); font-size: 6pt; letter-spacing: .08em; color: var(--g); margin-bottom: .6mm; }
+.myth .no-strike { display: inline; }
+.stat { display: grid; grid-template-columns: 22mm 1fr; gap: 3mm; align-items: center; padding: 2.2mm 0; border-bottom: 1px solid var(--line); }
+.stat b { font-family: var(--mono); font-size: 17pt; font-weight: 600; color: var(--accent, var(--c)); letter-spacing: -.03em; }
+.stat span { font-size: 8.2pt; color: var(--ink-2); }
+.bar { height: 3.2mm; background: #ece9e1; border-radius: 99px; overflow: hidden; margin-top: .8mm; }
+.bar i { display: block; height: 100%; border-radius: 99px; }
+.profile { background: #fff; border: 1px solid var(--line); border-top: 1.4mm solid var(--pc); border-radius: 2.4mm; padding: 2.6mm 3.2mm; }
+.profile h4 { font-size: 9.6pt; }
+.profile .meta { display: flex; flex-wrap: wrap; gap: 1mm; margin: 1.2mm 0; }
+.profile .meta span { font-family: var(--mono); font-size: 6pt; background: #f1efe8; padding: .2mm 1.4mm; border-radius: 99px; color: var(--ink-2); }
+.profile p { font-size: 7.6pt; color: var(--ink-2); margin: 0 0 .8mm; line-height: 1.42; }
+.case-head { display: flex; gap: 3mm; align-items: center; margin-bottom: 2mm; }
+.avatar { width: 12mm; height: 12mm; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff; font-size: 12pt; flex: none; }
+.card { background: #fff; border: 1.4px solid var(--ink); border-radius: 3.4mm; box-shadow: 1.4mm 1.4mm 0 var(--c); padding: 4mm; }
+.card .head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.4px solid var(--ink); padding-bottom: 2mm; margin-bottom: .6mm; }
+.card .head b { font-size: 11pt; }
+.card .f { display: grid; grid-template-columns: 29mm 1fr; gap: 2mm; align-items: end; height: 9.2mm; border-bottom: 1px solid #d9d5ca; padding-bottom: 1mm; }
+.card .f span { font-family: var(--mono); font-size: 6.2pt; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.card .f i { font-style: normal; font-size: 7pt; color: #c3bfb4; }
+.week { display: grid; grid-template-columns: 15mm 1fr; gap: 3mm; padding: 2.2mm 0; border-bottom: 1px solid var(--line); }
+.week .w { font-family: var(--mono); font-weight: 600; font-size: 7.4pt; color: #fff; background: var(--wc); border-radius: 1.6mm; text-align: center; padding: 1.2mm 0; align-self: start; }
+.week b { display: block; font-size: 9.2pt; }
+.week ul { margin: .8mm 0 0; }
+.week li { font-size: 7.9pt; margin-bottom: .5mm; }
+.steps7 { list-style: none; padding: 0; margin: 2mm 0; }
+.steps7 li { display: grid; grid-template-columns: 8mm 1fr; gap: 3mm; align-items: center; padding: 1.1mm 0; position: relative; }
+.steps7 li::after { content: ""; position: absolute; left: 3.5mm; top: 8.2mm; height: 3.2mm; width: 1.1mm; background: var(--s); }
+.steps7 li:last-child::after { display: none; }
+.steps7 i { font-style: normal; width: 8mm; height: 8mm; border-radius: 50%; border: 1.6mm solid var(--s); background: #fff; display: grid; place-items: center; font-family: var(--mono); font-size: 6pt; font-weight: 600; }
+.steps7 li.now i { background: var(--s); color: #fff; }
+.steps7 b { font-size: 9pt; }
+.steps7 span { color: var(--muted); font-size: 7.6pt; margin-left: 1.4mm; }
+.refs { list-style: none; padding: 0; margin: 0; counter-reset: r; }
+.refs li { counter-increment: r; position: relative; padding: 1.5mm 0 1.5mm 6mm; border-bottom: 1px solid var(--line); font-size: 7.4pt; line-height: 1.4; }
+.refs li::before { content: "[" counter(r) "]"; position: absolute; left: 0; font-family: var(--mono); font-size: 6.6pt; color: var(--c-dark); }
+.refs a { color: var(--ink-2); font-family: var(--mono); font-size: 6pt; word-break: break-all; text-decoration: none; display: block; }
+sup.r { font-family: var(--mono); font-size: 5.8pt; color: var(--c-dark); vertical-align: 1.6mm; line-height: 0; }
+.contact { display: grid; gap: 2.6mm; margin-top: 5mm; }
+.contact div { display: grid; grid-template-columns: 21mm 1fr; align-items: center; padding: 3mm 3.6mm; border: 1px solid #3a3a36; border-radius: 2.6mm; }
+.contact span { font-family: var(--mono); font-size: 6.6pt; text-transform: uppercase; letter-spacing: .06em; color: #a9a59b; }
+.contact b { font-size: 10.6pt; color: #fff; }
+.contact a { color: #fff; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<!-- 1 · SAMPUL -->
+<section class="page dark cover">
+    <div class="dots"></div>
+    <div class="metro" style="top:24mm">
+        <i style="left:0;width:16.6%;background:var(--o)"></i><i style="left:16.6%;width:16.7%;background:var(--y)"></i><i style="left:33.3%;width:16.7%;background:var(--g)"></i><i style="left:50%;width:16.6%;background:var(--tl)"></i><i style="left:66.6%;width:16.7%;background:var(--b)"></i><i style="left:83.3%;width:16.7%;background:var(--p)"></i>
+        <b style="left:0;border-color:var(--o);background:var(--o)"></b><b style="left:16.6%;border-color:var(--y)"></b><b style="left:33.3%;border-color:var(--g)"></b><b style="left:50%;border-color:var(--tl)"></b><b style="left:66.6%;border-color:var(--b)"></b><b style="left:83.3%;border-color:var(--p)"></b><b style="left:100%;border-color:var(--m)"></b>
+    </div>
+    <div class="cover-in" style="top:52mm">
+        <div class="over">Seri Jalur Remote · Step 01 dari 7</div>
+        <h1>Kenali<br><span>Dirimu.</span></h1>
+        <div class="ed">Edisi Lengkap</div>
+        <p class="sub">Panduan memetakan pengalaman, skill, minat, dan modalmu, lalu menemukan profesi remote yang paling masuk akal untuk dikejar.</p>
+        <div class="feats">
+            <div><b>6</b>lensa audit diri</div>
+            <div><b>24</b>soal kuis minat karier</div>
+            <div><b>8</b>profil profesi remote</div>
+            <div><b>30</b>hari rencana aksi</div>
+        </div>
+    </div>
+    <div class="cover-foot">
+        <div><div class="brand">Jalur Remote</div><div style="margin-top:1.4mm">oleh Queenova Tech</div></div>
+        <div style="text-align:right">Edisi 1 · 2026</div>
+    </div>
+</section>
+
+<!-- 2 · HAK CIPTA -->
+<section class="page">
+    <div style="position:absolute;left:15mm;right:13mm;bottom:17mm">
+        <p style="font-weight:800;font-size:12pt;margin-bottom:1mm">Kenali Dirimu: Edisi Lengkap</p>
+        <p class="muted" style="margin-bottom:5mm">Seri Jalur Remote · Step 01 dari 7 · Edisi 1, 2026</p>
+        <p class="small">© 2026 Queenova Tech. Hak cipta dilindungi undang-undang.</p>
+        <p class="small">Ebook ini adalah produk berbayar untuk penggunaan pribadi pembeli. Dilarang memperbanyak, membagikan, menjual ulang, atau mengunggah sebagian maupun seluruh isi ebook ini dalam bentuk apa pun tanpa izin tertulis dari Queenova Tech, sesuai Undang-Undang Nomor 28 Tahun 2014 tentang Hak Cipta.</p>
+        <p class="small">Isi ebook ini bersifat edukatif dan bukan pengganti konseling karier profesional. Kuis dan asesmen di dalamnya adalah alat refleksi, bukan tes psikologi resmi. Data dan contoh lowongan dikutip dari sumber yang tercantum di halaman Referensi dan dapat berubah sewaktu-waktu.</p>
+        <p class="small" style="margin-top:4mm"><b>Instagram</b> @queenovatech<br><b>WhatsApp</b> 0819-4746-4105</p>
+    </div>
+</section>
+
+<!-- 3 · UNTUK SIAPA -->
+<section class="page">
+    <div class="rail"></div>
+    <div class="run"><span>Kenali Dirimu</span><span>Sebelum mulai</span></div>
+    <div class="kicker"><b>Pembuka</b></div>
+    <h2>Untuk siapa ebook ini?</h2>
+    <p class="lead">Untuk kamu yang ingin kerja remote, tapi belum yakin harus mulai dari mana, atau sudah melamar ke mana-mana tanpa hasil.</p>
+    <ul class="dot">
+        <li><strong>Fresh graduate</strong> yang merasa "belum punya pengalaman".</li>
+        <li><strong>Karyawan kantor</strong> yang ingin pindah ke kerja dari rumah.</li>
+        <li><strong>Ibu rumah tangga atau pekerja informal</strong> yang ingin penghasilan dengan waktu fleksibel.</li>
+        <li><strong>Mahasiswa</strong> yang ingin mulai dari kerja sampingan.</li>
+    </ul>
+    <h3>Yang akan kamu dapatkan</h3>
+    <p>Di akhir ebook, kamu punya satu halaman berisi <strong>Kartu Arah Karier</strong>: profesi remote yang paling cocok, bentuk kerja yang realistis, dan rencana 30 hari pertama. Semua dibangun dari data dirimu sendiri, bukan tebakan.</p>
+    <h3>Cara memakai ebook ini</h3>
+    <ol class="num">
+        <li><strong>Jangan dibaca sekali duduk.</strong> Total waktunya sekitar 3 jam. Bagi menjadi 6 hari, satu lensa per hari.</li>
+        <li><strong>Kerjakan setiap lembar kerja.</strong> Bisa dicetak, atau salin pertanyaannya ke aplikasi catatan.</li>
+        <li><strong>Jujur.</strong> Asesmen ini untuk dirimu sendiri. Nilai yang dibagus-baguskan hanya membuat arahmu salah.</li>
+        <li><strong>Simpan hasilnya.</strong> Kartu Arah Karier akan dipakai lagi di Step 02 sampai 07.</li>
+    </ol>
+    <div class="box box--tip"><span class="tag">Jadwal yang disarankan</span>Hari 1: Bagian 1 · Hari 2: Pengalaman & Skill · Hari 3: Kuis Minat · Hari 4: Kecocokan Remote & Bahasa · Hari 5: Modal · Hari 6: Sintesis & Kartu Arah Karier</div>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">3</span></div>
+</section>
+
+<!-- 4 · DAFTAR ISI -->
+<section class="page">
+    <div class="rail"></div>
+    <div class="run"><span>Kenali Dirimu</span><span>Daftar isi</span></div>
+    <div class="kicker"><b>Isi</b></div>
+    <h2>Daftar isi</h2>
+    <ol class="toc">
+        <li><b>Kenapa semuanya dimulai dari sini</b><span>5</span></li>
+        <li class="h"><b>Bagian 1 · Peta medan</b><span>6</span></li>
+        <li><b>Empat bentuk kerja remote</b><span>7</span></li>
+        <li><b>Mitos dan fakta</b><span>8</span></li>
+        <li><b>Apa yang dicari perusahaan</b><span>9</span></li>
+        <li><b>Tantangan yang jarang dibahas</b><span>10</span></li>
+        <li class="h"><b>Bagian 2 · Audit diri: 6 lensa</b><span>11</span></li>
+        <li><b>Lensa 1 · Pengalaman</b><span>13</span></li>
+        <li><b>Lensa 2 · Skill</b><span>16</span></li>
+        <li><b>Lensa 3 · Minat (kuis RIASEC)</b><span>19</span></li>
+        <li><b>Lensa 4 · Kecocokan dengan kerja remote</b><span>23</span></li>
+        <li><b>Lensa 5 · Bahasa Inggris</b><span>25</span></li>
+        <li><b>Lensa 6 · Modal: teknis, waktu, keuangan</b><span>27</span></li>
+        <li class="h"><b>Bagian 3 · Menyatukan semuanya</b><span>30</span></li>
+        <li><b>Delapan profil profesi remote</b><span>31</span></li>
+        <li><b>Matriks kecocokan profesi</b><span>33</span></li>
+        <li><b>Dua studi kasus</b><span>34</span></li>
+        <li><b>Kartu Arah Karier</b><span>36</span></li>
+        <li><b>Rencana 30 hari</b><span>37</span></li>
+        <li><b>Tujuh kesalahan yang harus dihindari</b><span>38</span></li>
+        <li><b>Langkah berikutnya · Referensi</b><span>39</span></li>
+    </ol>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">4</span></div>
+</section>
+
+<!-- 5 · PENGANTAR -->
+<section class="page">
+    <div class="rail"></div>
+    <div class="run"><span>Kenali Dirimu</span><span>Pengantar</span></div>
+    <div class="kicker"><b>Pengantar</b></div>
+    <h2>Kenapa semuanya<br>dimulai dari sini</h2>
+    <p class="lead">Kebanyakan orang memulai pencarian kerja remote dari langkah keenam: melamar. Lalu heran kenapa tidak ada yang membalas.</p>
+    <p>Mereka melihat lowongan yang menarik, mengirim CV yang sama ke puluhan perusahaan, dan berharap salah satunya tembus. Ketika ditolak, kesimpulannya biasanya keliru: "aku memang tidak cukup pintar", atau "kerja remote cuma untuk orang yang jago bahasa Inggris".</p>
+    <p>Masalah sebenarnya sering lebih sederhana. Mereka <strong>melamar posisi yang tidak cocok dengan modalnya</strong>, dan tidak tahu cara menceritakan modal yang sebenarnya mereka punya.</p>
+    <div class="quote">Perekrut tidak mencari orang yang bisa semua. Mereka mencari orang yang jelas bisa apa.</div>
+    <p>Jalur Remote memecah perjalanan menjadi tujuh langkah. Ebook ini adalah langkah pertama, dan langkah yang paling sering dilewati:</p>
+    <ol class="steps7">
+        <li class="now" style="--s:var(--o)"><i>01</i><div><b>Kenali dirimu</b><span>ebook ini</span></div></li>
+        <li style="--s:var(--y)"><i>02</i><div><b>Pilih satu profesi</b></div></li>
+        <li style="--s:var(--g)"><i>03</i><div><b>Belajar skill intinya</b></div></li>
+        <li style="--s:var(--tl)"><i>04</i><div><b>Buat portofolio</b></div></li>
+        <li style="--s:var(--b)"><i>05</i><div><b>Siapkan lamaran</b></div></li>
+        <li style="--s:var(--p)"><i>06</i><div><b>Mulai melamar</b></div></li>
+        <li style="--s:var(--m)"><i>07</i><div><b>Bertahan dan naik level</b></div></li>
+    </ol>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">5</span></div>
+</section>
+
+<!-- 6 · PEMBATAS BAGIAN 1 -->
+<section class="page part" style="background:var(--o)">
+    <div class="num">01</div>
+    <div class="in">
+        <div class="over" style="color:#fff">Bagian 1</div>
+        <h2>Peta medan</h2>
+        <p>Sebelum melihat ke dalam diri, pahami dulu medan yang akan kamu masuki: bentuk-bentuk kerja remote, apa yang benar dan apa yang mitos, dan apa yang sebenarnya dicari perusahaan.</p>
+        <ul>
+            <li>Empat bentuk kerja remote<span>7</span></li>
+            <li>Mitos dan fakta<span>8</span></li>
+            <li>Apa yang dicari perusahaan<span>9</span></li>
+            <li>Tantangan yang jarang dibahas<span>10</span></li>
+        </ul>
+    </div>
+</section>
+
+<!-- 7 · EMPAT BENTUK -->
+<section class="page">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 1 · Peta medan</span><span>Bentuk kerja</span></div>
+    <div class="chap">1.1</div>
+    <div class="kicker"><b>1.1</b></div>
+    <h2>Empat bentuk<br>kerja remote</h2>
+    <p>"Kerja remote" bukan satu jenis pekerjaan. Setidaknya ada empat bentuk, dan masing-masing punya cara masuk yang berbeda.</p>
+    <table>
+        <tr><th style="width:27%">Bentuk</th><th>Seperti apa</th><th style="width:28%">Cara masuk</th></tr>
+        <tr><td><b>Karyawan remote perusahaan Indonesia</b></td><td>Kontrak atau tetap, digaji rupiah, bahasa kerja umumnya Indonesia.</td><td>Job portal lokal, LinkedIn, situs karier perusahaan</td></tr>
+        <tr><td><b>Karyawan remote perusahaan luar negeri</b></td><td>Digaji mata uang asing, sering lewat pihak ketiga. Bahasa Inggris hampir selalu wajib, kadang ikut zona waktu lain.</td><td>Job board remote internasional, LinkedIn</td></tr>
+        <tr><td><b>Freelance lewat platform</b></td><td>Dibayar per proyek atau per jam. Persaingan ketat di awal, ulasan klien sangat menentukan.</td><td>Upwork, Fiverr, Projects.co.id</td></tr>
+        <tr><td><b>Freelance langsung & sampingan</b></td><td>Klien dari jaringan sendiri: UMKM, kenalan, komunitas. Biasanya paling cepat untuk proyek pertama.</td><td>Relasi, media sosial, rekomendasi</td></tr>
+    </table>
+    <div class="box box--tip"><span class="tag">Kenapa ini penting</span>Bentuk kerja menentukan syarat bahasa, cara melamar, dan kecepatan dapat penghasilan pertama. Orang dengan bahasa Inggris dasar, misalnya, lebih realistis mulai dari bentuk pertama atau keempat.</div>
+    <h3>Pertanyaan refleksi</h3>
+    <p>Dari empat bentuk di atas, mana yang paling mungkin kamu jalani dalam 3 bulan ke depan? Mana yang ingin kamu capai dalam 1–2 tahun? Tulis keduanya. Jawabanmu akan dipakai di Kartu Arah Karier.</p>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">7</span></div>
+</section>
+
+<!-- 8 · MITOS -->
+<section class="page">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 1 · Peta medan</span><span>Mitos dan fakta</span></div>
+    <div class="chap">1.2</div>
+    <div class="kicker"><b>1.2</b></div>
+    <h2>Mitos dan fakta</h2>
+    <p>Lima anggapan yang paling sering membuat orang salah langkah:</p>
+    <div class="myth"><div>Kerja remote berarti santai dan bebas jam kerja.</div><div>Banyak posisi remote punya jam kerja tetap, target harian, dan rapat terjadwal. Yang fleksibel adalah <strong>tempatnya</strong>, belum tentu waktunya.</div></div>
+    <div class="myth"><div>Harus jago bahasa Inggris dulu baru bisa mulai.</div><div>Banyak perusahaan Indonesia membuka posisi remote dengan bahasa Indonesia. Bahasa Inggris memperluas peluang, tapi bukan syarat untuk mulai.</div></div>
+    <div class="myth"><div>Tanpa pengalaman kerja, tidak ada yang mau merekrut.</div><div>Pengalaman bisa berupa organisasi, usaha kecil, proyek pribadi, atau membantu keluarga. Yang penting bisa dibuktikan dan diceritakan dengan jelas.</div></div>
+    <div class="myth"><div>Makin banyak melamar, makin besar peluangnya.</div><div>Lamaran yang sama persis ke banyak posisi biasanya kalah dari sedikit lamaran yang disesuaikan dengan tiap lowongan.</div></div>
+    <div class="myth"><div>Freelance pasti lebih menguntungkan.</div><div>Freelance memberi kebebasan, tapi penghasilan naik turun dan kamu harus mencari klien sendiri. Di awal, banyak freelancer berpenghasilan lebih kecil dari karyawan.</div></div>
+    <div class="box box--ink"><span class="tag">Intinya</span>Kerja remote adalah <strong>pekerjaan sungguhan</strong> yang lokasinya fleksibel. Persiapkan seserius melamar kerja kantoran.</div>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">8</span></div>
+</section>
+
+<!-- 9 · YANG DICARI PERUSAHAAN -->
+<section class="page">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 1 · Peta medan</span><span>Yang dicari perusahaan</span></div>
+    <div class="chap">1.3</div>
+    <div class="kicker"><b>1.3</b></div>
+    <h2>Apa yang dicari<br>perusahaan</h2>
+    <p>Skill teknis tiap profesi berbeda. Tapi riset tentang kerja remote menunjukkan pola yang berulang: perusahaan mencari kemampuan yang sama di hampir semua posisi remote.</p>
+    <div class="box box--data"><span class="tag">Data</span>
+        <p>Dalam survei Paychex, <strong>79% hiring manager</strong> menyatakan sedang melatih karyawannya dengan skill khusus kerja remote. Yang paling banyak dilatih: <strong>manajemen waktu</strong> dan <strong>kemampuan bekerja mandiri</strong>.<sup class="r">[5]</sup></p>
+        <p style="margin:0">Riset ETS menemukan komunikasi lisan dan tertulis, kolaborasi, dan pemecahan masalah termasuk skill yang paling banyak dicari pemberi kerja untuk kerja remote.<sup class="r">[6]</sup></p>
+    </div>
+    <h3>Empat kompetensi inti remote worker</h3>
+    <div class="grid2">
+        <div class="cell"><h4><span class="ic" style="background:var(--o)">1</span>Komunikasi tertulis</h4><p>Sebagian besar kerja terjadi lewat chat, email, dan dokumen. Tulisan yang jelas menghemat waktu semua orang.</p></div>
+        <div class="cell"><h4><span class="ic" style="background:var(--g)">2</span>Manajemen diri</h4><p>Mulai kerja tanpa disuruh, mengatur waktu sendiri, dan menepati tenggat tanpa diawasi.</p></div>
+        <div class="cell"><h4><span class="ic" style="background:var(--b)">3</span>Pemecahan masalah</h4><p>Mencari solusi sendiri dulu (mencari di Google, membaca dokumentasi) sebelum bertanya.</p></div>
+        <div class="cell"><h4><span class="ic" style="background:var(--p)">4</span>Keandalan</h4><p>Perangkat dan koneksi yang siap, kabar yang rutin, dan hasil yang konsisten.</p></div>
+    </div>
+    <p style="margin-top:3mm">Kabar baiknya, keempatnya <strong>bisa dilatih</strong>, dan banyak orang sudah punya bekalnya dari pengalaman sehari-hari. Di Lensa 4 kamu akan mengukur posisimu di keempat area ini.</p>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">9</span></div>
+</section>
+
+<!-- 10 · TANTANGAN -->
+<section class="page">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 1 · Peta medan</span><span>Tantangan</span></div>
+    <div class="chap">1.4</div>
+    <div class="kicker"><b>1.4</b></div>
+    <h2>Tantangan yang<br>jarang dibahas</h2>
+    <p>Kerja remote punya sisi berat yang jarang muncul di konten media sosial. Mengetahuinya sejak awal membantumu menilai apakah gaya kerja ini cocok untukmu.</p>
+    <div class="box box--data"><span class="tag">Data · Buffer State of Remote Work 2021</span>
+        <p style="margin-bottom:1.5mm">Tantangan terbesar menurut para pekerja remote:<sup class="r">[7]</sup></p>
+        <div class="stat" style="border-top:0"><b>27%</b><div><span>Sulit berhenti bekerja (tidak bisa "pulang kantor")</span><div class="bar"><i style="width:27%;background:var(--b)"></i></div></div></div>
+        <div class="stat"><b>16%</b><div><span>Kesulitan berkolaborasi dan berkomunikasi</span><div class="bar"><i style="width:16%;background:var(--b)"></i></div></div></div>
+        <div class="stat" style="border-bottom:0"><b>16%</b><div><span>Kesepian</span><div class="bar"><i style="width:16%;background:var(--b)"></i></div></div></div>
+    </div>
+    <h3>Artinya untukmu</h3>
+    <ul class="dot">
+        <li><strong>Batas kerja harus dibuat sendiri.</strong> Tanpa perjalanan pulang, jam kerja mudah melebar sampai malam.</li>
+        <li><strong>Salah paham lewat chat itu nyata.</strong> Pesan singkat bisa terbaca ketus. Kemampuan menulis dengan jelas dan sopan menjadi penting.</li>
+        <li><strong>Interaksi sosial harus dicari.</strong> Tidak ada obrolan di pantry. Banyak remote worker sengaja ikut komunitas atau kerja dari kafe sesekali.</li>
+    </ul>
+    <div class="box box--tip"><span class="tag">Refleksi</span>Dari tiga tantangan di atas, mana yang paling mungkin menyulitkanmu? Tulis satu cara konkret untuk menghadapinya. Contoh: "alarm pukul 17.00 sebagai tanda selesai kerja".</div>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">10</span></div>
+</section>
+
+<!-- 11 · PEMBATAS BAGIAN 2 -->
+<section class="page part" style="background:var(--tl)">
+    <div class="num">02</div>
+    <div class="in">
+        <div class="over" style="color:#fff">Bagian 2</div>
+        <h2>Audit diri:<br>6 lensa</h2>
+        <p>Kamu akan melihat dirimu dari enam sudut. Setiap lensa punya lembar kerja atau asesmen. Hasilnya dipakai bersama di Bagian 3.</p>
+        <ul>
+            <li>Lensa 1 · Pengalaman<span>13</span></li>
+            <li>Lensa 2 · Skill<span>16</span></li>
+            <li>Lensa 3 · Minat<span>19</span></li>
+            <li>Lensa 4 · Kecocokan remote<span>23</span></li>
+            <li>Lensa 5 · Bahasa Inggris<span>25</span></li>
+            <li>Lensa 6 · Modal<span>27</span></li>
+        </ul>
+    </div>
+</section>
+
+<!-- 12 · ENAM LENSA -->
+<section class="page">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 2 · Audit diri</span><span>Gambaran 6 lensa</span></div>
+    <div class="kicker"><b>Bagian 2</b></div>
+    <h2>Enam lensa untuk<br>melihat dirimu</h2>
+    <p>Kebanyakan orang hanya bertanya "aku bisa apa?". Pertanyaan itu penting, tapi tidak cukup. Seseorang bisa punya skill yang tepat namun tidak menikmatinya, atau berminat tapi belum punya perangkat yang memadai.</p>
+    <div class="lens"><span class="ic" style="background:var(--o)">1</span><div><b>Pengalaman</b><span>Apa saja yang pernah kamu kerjakan, dan apa hasilnya?</span></div></div>
+    <div class="lens"><span class="ic" style="background:var(--y)">2</span><div><b>Skill</b><span>Kemampuan apa yang sudah kamu punya, dan seberapa kuat?</span></div></div>
+    <div class="lens"><span class="ic" style="background:var(--g)">3</span><div><b>Minat</b><span>Jenis kegiatan apa yang membuatmu betah? (kuis RIASEC)</span></div></div>
+    <div class="lens"><span class="ic" style="background:var(--tl)">4</span><div><b>Kecocokan remote</b><span>Seberapa siap gaya kerjamu untuk bekerja tanpa diawasi?</span></div></div>
+    <div class="lens"><span class="ic" style="background:var(--b)">5</span><div><b>Bahasa Inggris</b><span>Di level mana kamu sekarang, dan peluang apa yang terbuka?</span></div></div>
+    <div class="lens" style="border-bottom:0"><span class="ic" style="background:var(--p)">6</span><div><b>Modal</b><span>Perangkat, waktu, dan keuangan untuk menjalani prosesnya.</span></div></div>
+    <div class="box box--tip"><span class="tag">Cara kerja lensa</span>Lensa 1–3 menjawab <strong>profesi apa</strong> yang cocok. Lensa 4–6 menjawab <strong>bentuk kerja apa</strong> yang realistis dan <strong>kapan</strong> kamu siap. Keduanya disatukan di Bagian 3.</div>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">12</span></div>
+</section>
+
+<!-- 13 · LENSA 1 -->
+<section class="page" style="--accent:var(--o)">
+    <div class="rail"></div>
+    <div class="run"><span>Lensa 1 · Pengalaman</span><span>Semua dihitung</span></div>
+    <div class="chap">L1</div>
+    <div class="kicker"><b>Lensa 1</b> Pengalaman</div>
+    <h2>Semua pengalaman<br>dihitung</h2>
+    <p class="lead">"Aku belum punya pengalaman" hampir selalu tidak benar. Yang sering terjadi: pengalamannya ada, tapi tidak dianggap pengalaman.</p>
+    <p>Perekrut kerja remote menilai <strong>apa yang bisa kamu kerjakan dan buktinya</strong>. Bukti itu bisa datang dari mana saja. Gunakan delapan sumber ini untuk menggali ingatanmu:</p>
+    <table>
+        <tr><th>Sumber</th><th>Contoh yang sering terlupakan</th></tr>
+        <tr><td><b>Pekerjaan & magang</b></td><td>Termasuk kerja paruh waktu, kontrak pendek, jaga toko</td></tr>
+        <tr><td><b>Organisasi</b></td><td>Sekretaris, bendahara, panitia acara, humas</td></tr>
+        <tr><td><b>Usaha sendiri</b></td><td>Jualan online, dropship, preorder, titip jual</td></tr>
+        <tr><td><b>Membantu keluarga</b></td><td>Mengurus toko, pembukuan, admin usaha orang tua</td></tr>
+        <tr><td><b>Pendidikan</b></td><td>Proyek kelompok, skripsi, riset, lomba</td></tr>
+        <tr><td><b>Hobi & konten</b></td><td>Akun media sosial, blog, edit video, desain poster</td></tr>
+        <tr><td><b>Relawan & komunitas</b></td><td>Kegiatan sosial, admin grup, moderator komunitas</td></tr>
+        <tr><td><b>Kursus & latihan</b></td><td>Proyek akhir kursus, tugas latihan, sertifikasi</td></tr>
+    </table>
+    <div class="box box--ex"><span class="tag">Contoh (ilustrasi)</span>Sari mengira tidak punya pengalaman. Setelah digali, ia ternyata dua tahun menjadi bendahara karang taruna, mengelola akun Instagram toko kue ibunya, dan menyusun jadwal piket kantor desa. Itu modal kuat untuk posisi <strong>virtual assistant</strong>.</div>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">13</span></div>
+</section>
+
+<!-- 14 · LK 1 -->
+<section class="page" style="--accent:var(--o)">
+    <div class="rail"></div>
+    <div class="run"><span>Lensa 1 · Pengalaman</span><span>Lembar kerja 1</span></div>
+    <div class="kicker"><b>Lembar kerja 1</b> ±20 menit</div>
+    <h2>Inventaris pengalaman</h2>
+    <p>Tulis sebanyak mungkin, dari kedelapan sumber di halaman sebelumnya. Jangan disaring dulu. Tandai <strong>★</strong> pada tiga pengalaman yang paling kamu banggakan.</p>
+    <div class="ws">
+        <table>
+            <tr><th style="width:6%">★</th><th style="width:34%">Pengalaman</th><th style="width:20%">Kapan / berapa lama</th><th>Yang aku kerjakan</th></tr>
+            <tr><td style="color:#b7b3a8">★</td><td style="color:#b7b3a8;font-size:7.4pt">Admin olshop kakak</td><td style="color:#b7b3a8;font-size:7.4pt">2023–sekarang</td><td style="color:#b7b3a8;font-size:7.4pt">Balas ±50 chat/hari, rekap pesanan</td></tr>
+            <tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr>
+        </table>
+    </div>
+    <h3>Pertanyaan pemantik</h3>
+    <ul class="dot">
+        <li>Hal apa yang sering orang minta tolong kepadamu?</li>
+        <li>Tugas apa yang selalu kamu kerjakan lebih rapi dari orang lain?</li>
+        <li>Kapan terakhir kali kamu dipuji karena pekerjaanmu?</li>
+    </ul>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">14</span></div>
+</section>
+
+<!-- 15 · BONGKAR PENGALAMAN -->
+<section class="page" style="--accent:var(--o)">
+    <div class="rail"></div>
+    <div class="run"><span>Lensa 1 · Pengalaman</span><span>Teknik A-B-H</span></div>
+    <div class="kicker"><b>Lensa 1</b> Teknik</div>
+    <h2>Bongkar pengalaman<br>dengan A-B-H</h2>
+    <p>Daftar pengalaman baru setengah jalan. Perekrut ingin tahu <strong>seberapa baik</strong> kamu mengerjakannya. Bongkar tiga pengalaman bertanda ★ dengan rumus sederhana ini:</p>
+    <table>
+        <tr><th style="width:18%">Huruf</th><th>Pertanyaan</th><th style="width:38%">Contoh</th></tr>
+        <tr><td><span class="pill" style="background:var(--o)">A · Apa</span></td><td>Apa tugasnya, dan dalam situasi apa?</td><td>Membalas chat pembeli toko online</td></tr>
+        <tr><td><span class="pill" style="background:var(--y);color:#1c1c1c">B · Bagaimana</span></td><td>Bagaimana caramu mengerjakannya? Alat apa yang dipakai?</td><td>Membuat template jawaban di WhatsApp Business untuk 15 pertanyaan yang sering muncul</td></tr>
+        <tr><td><span class="pill" style="background:var(--g)">H · Hasil</span></td><td>Apa hasilnya? Pakai angka bila bisa.</td><td>Waktu balas turun dari ±1 jam ke ±10 menit, komplain berkurang</td></tr>
+    </table>
+    <div class="box box--tip"><span class="tag">Tidak ingat angka pastinya?</span>Pakai perkiraan yang jujur dan masuk akal: "sekitar", "lebih dari", "rata-rata". Perkiraan yang wajar lebih baik daripada tidak ada angka sama sekali, asal bisa kamu jelaskan saat interview.</div>
+    <h3>Latihan: bongkar satu pengalaman ★</h3>
+    <div class="ws">
+        <div class="line">A · Apa:</div><div class="line"></div>
+        <div class="line">B · Bagaimana:</div><div class="line"></div>
+        <div class="line">H · Hasil:</div><div class="line"></div>
+    </div>
+    <p class="small muted" style="margin-top:2mm">Ulangi untuk dua pengalaman ★ lainnya. Hasil A-B-H ini nanti langsung bisa dipakai sebagai poin di CV pada Step 05.</p>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">15</span></div>
+</section>
+
+<!-- 16 · LENSA 2 -->
+<section class="page" style="--accent:var(--y)">
+    <div class="rail"></div>
+    <div class="run"><span>Lensa 2 · Skill</span><span>Tiga jenis skill</span></div>
+    <div class="chap" style="color:#fdf3dc">L2</div>
+    <div class="kicker" style="color:#9a6300"><b>Lensa 2</b> Skill</div>
+    <h2>Tiga jenis skill<br>yang perlu kamu petakan</h2>
+    <div class="grid2" style="grid-template-columns:1fr">
+        <div class="cell"><h4><span class="ic" style="background:var(--y);color:#1c1c1c">H</span>Hard skill</h4><p>Kemampuan teknis yang bisa diukur dan diuji. Contoh: Google Sheets, Canva, menulis artikel SEO, SQL, mengetik cepat.</p></div>
+        <div class="cell"><h4><span class="ic" style="background:var(--g)">S</span>Soft skill</h4><p>Cara kamu bekerja dan berhubungan dengan orang. Contoh: komunikasi, ketelitian, manajemen waktu, sabar menghadapi komplain.</p></div>
+        <div class="cell"><h4><span class="ic" style="background:var(--b)">T</span>Transferable skill</h4><p>Skill yang bisa dibawa dari satu bidang ke bidang lain. Ini kunci untuk orang yang pindah karier atau baru mulai.<sup class="r">[8]</sup></p></div>
+    </div>
+    <h3>Kenapa transferable skill paling penting untukmu</h3>
+    <p>Saat pindah ke kerja remote, kamu jarang punya pengalaman dengan judul posisi yang persis sama. Yang bisa kamu tunjukkan adalah skill yang sama dari konteks berbeda. Misalnya, kesabaran menghadapi pembeli yang marah di toko adalah skill yang sama dengan menangani komplain di tiket customer support.</p>
+    <div class="box box--warn"><span class="tag">Hati-hati</span>Transferable skill tetap butuh <strong>bukti</strong>. Menulis "komunikatif" di CV tidak berarti apa-apa. Menulis "menangani ±50 chat pelanggan per hari" jauh lebih meyakinkan. Itu sebabnya Lensa 1 dikerjakan lebih dulu.</div>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">16</span></div>
+</section>
+
+<!-- 17 · KAMUS TERJEMAHAN -->
+<section class="page" style="--accent:var(--y)">
+    <div class="rail"></div>
+    <div class="run"><span>Lensa 2 · Skill</span><span>Kamus terjemahan</span></div>
+    <div class="kicker" style="color:#9a6300"><b>Lensa 2</b> Referensi</div>
+    <h2>Kamus terjemahan skill</h2>
+    <p>Perekrut dan sistem penyaring CV (ATS) mencari kata kunci tertentu, umumnya dalam bahasa Inggris. Gunakan tabel ini untuk menerjemahkan kegiatanmu.</p>
+    <table>
+        <tr><th>Kegiatan sehari-hari</th><th>Istilah skill (untuk CV)</th></tr>
+        <tr><td>Membalas chat dan komplain pembeli</td><td><b>Customer service, complaint handling</b></td></tr>
+        <tr><td>Mencatat pesanan dan stok di Excel</td><td><b>Data entry, inventory tracking, spreadsheet</b></td></tr>
+        <tr><td>Mengatur jadwal rapat dan acara</td><td><b>Calendar management, event coordination</b></td></tr>
+        <tr><td>Membuat laporan keuangan organisasi</td><td><b>Bookkeeping, financial reporting</b></td></tr>
+        <tr><td>Membuat konten Instagram</td><td><b>Content creation, social media management</b></td></tr>
+        <tr><td>Menulis caption atau artikel</td><td><b>Copywriting, content writing</b></td></tr>
+        <tr><td>Mendesain poster di Canva</td><td><b>Graphic design, visual content</b></td></tr>
+        <tr><td>Mencari informasi untuk tugas atau atasan</td><td><b>Online research</b></td></tr>
+        <tr><td>Mengajari adik atau teman</td><td><b>Training, tutoring</b></td></tr>
+        <tr><td>Memimpin panitia acara</td><td><b>Project coordination, team leadership</b></td></tr>
+        <tr><td>Menawarkan produk ke calon pembeli</td><td><b>Sales, lead generation</b></td></tr>
+        <tr><td>Merapikan file dan folder bersama</td><td><b>Document management, Google Drive</b></td></tr>
+    </table>
+    <div class="box box--tip"><span class="tag">Coba sekarang</span>Ambil kolom "Yang aku kerjakan" dari Lembar Kerja 1, lalu tulis istilah skill-nya di sebelahnya.</div>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">17</span></div>
+</section>
+
+<!-- 18 · PETA SKILL -->
+<section class="page" style="--accent:var(--y)">
+    <div class="rail"></div>
+    <div class="run"><span>Lensa 2 · Skill</span><span>Lembar kerja 2</span></div>
+    <div class="kicker" style="color:#9a6300"><b>Lembar kerja 2</b> ±10 menit</div>
+    <h2>Peta skill</h2>
+    <p class="small">Lingkari nilaimu. <b>1</b> belum pernah · <b>2</b> pernah coba · <b>3</b> bisa dengan bantuan · <b>4</b> bisa mandiri · <b>5</b> bisa mengajari orang lain.</p>
+    <table class="rate">
+        <tr><th>Skill dasar kerja remote</th><th style="text-align:right">Nilai</th></tr>
+        <tr><td>Menulis pesan dan email kerja yang jelas</td><td class="scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></td></tr>
+        <tr><td>Google Docs / Microsoft Word</td><td class="scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></td></tr>
+        <tr><td>Google Sheets / Excel (rumus dasar, filter)</td><td class="scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></td></tr>
+        <tr><td>Video call (Zoom / Google Meet)</td><td class="scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></td></tr>
+        <tr><td>Mencari solusi sendiri di internet</td><td class="scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></td></tr>
+        <tr><td>Mengetik cepat dan akurat</td><td class="scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></td></tr>
+        <tr><th>Skill profesi</th><th></th></tr>
+        <tr><td>Melayani pelanggan / menangani komplain</td><td class="scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></td></tr>
+        <tr><td>Administrasi, jadwal, dan dokumen</td><td class="scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></td></tr>
+        <tr><td>Menulis artikel atau caption</td><td class="scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></td></tr>
+        <tr><td>Membuat konten media sosial</td><td class="scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></td></tr>
+        <tr><td>Desain visual (Canva / Figma)</td><td class="scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></td></tr>
+        <tr><td>Iklan online / promosi digital</td><td class="scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></td></tr>
+        <tr><td>Mengolah dan menganalisis data</td><td class="scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></td></tr>
+        <tr><td>Coding / membuat situs</td><td class="scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></td></tr>
+    </table>
+    <div class="box box--tip"><span class="tag">Baca hasilnya</span>Nilai <b>4–5</b> adalah modal yang bisa langsung dijual. Nilai <b>2–3</b> di skill profesi yang kamu minati adalah area belajar di Step 03. Tulis tiga skill dengan nilai tertinggi di Kartu Arah Karier.</div>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">18</span></div>
+</section>
+
+<!-- 19 · LENSA 3 RIASEC -->
+<section class="page" style="--accent:var(--g)">
+    <div class="rail"></div>
+    <div class="run"><span>Lensa 3 · Minat</span><span>Model RIASEC</span></div>
+    <div class="chap" style="color:#e3f4ea">L3</div>
+    <div class="kicker" style="color:#1f7a43"><b>Lensa 3</b> Minat</div>
+    <h2>Enam tipe minat<br>karier (RIASEC)</h2>
+    <p>Skill bisa dipelajari, tapi <strong>minat</strong> menentukan apakah kamu betah bertahun-tahun. Untuk memetakannya, kita pakai model <strong>RIASEC</strong> dari psikolog John Holland, salah satu model minat karier yang paling banyak dipakai dalam konseling karier.<sup class="r">[3]</sup></p>
+    <p>Holland membagi minat kerja menjadi enam tipe. Setiap orang adalah campuran, biasanya dengan dua atau tiga tipe yang paling dominan.</p>
+    <svg viewBox="0 0 300 172" style="width:100%;height:auto;margin:1mm 0" font-family="Schibsted Grotesk, sans-serif">
+        <polygon points="150,14 238,62 238,124 150,160 62,124 62,62" fill="none" stroke="#d9d5ca" stroke-width="1.5"/>
+        <g font-size="9" font-weight="700" text-anchor="middle">
+            <circle cx="150" cy="14" r="12" fill="#e0562c"/><text x="150" y="17.5" fill="#fff">R</text>
+            <circle cx="238" cy="62" r="12" fill="#e9a21a"/><text x="238" y="65.5" fill="#1c1c1c">I</text>
+            <circle cx="238" cy="124" r="12" fill="#2e9e5b"/><text x="238" y="127.5" fill="#fff">A</text>
+            <circle cx="150" cy="160" r="12" fill="#138a8a"/><text x="150" y="163.5" fill="#fff">S</text>
+            <circle cx="62" cy="124" r="12" fill="#2a3aa3"/><text x="62" y="127.5" fill="#fff">E</text>
+            <circle cx="62" cy="62" r="12" fill="#7a4bb5"/><text x="62" y="65.5" fill="#fff">C</text>
+        </g>
+        <g font-size="7.4" fill="#47463f">
+            <text x="168" y="12">Realistic · Pelaku</text>
+            <text x="254" y="65">Investigative</text><text x="254" y="74">Pemikir</text>
+            <text x="254" y="127">Artistic</text><text x="254" y="136">Kreator</text>
+            <text x="168" y="166">Social · Penolong</text>
+            <text x="46" y="127" text-anchor="end">Enterprising</text><text x="46" y="136" text-anchor="end">Pemengaruh</text>
+            <text x="46" y="65" text-anchor="end">Conventional</text><text x="46" y="74" text-anchor="end">Pengatur</text>
+        </g>
+    </svg>
+    <p class="small">Tipe yang <strong>bersebelahan</strong> di heksagon lebih mirip satu sama lain (misalnya S dan E), sedangkan tipe yang <strong>berseberangan</strong> paling berbeda (misalnya R dan S).<sup class="r">[3]</sup></p>
+    <div class="box box--warn"><span class="tag">Catatan</span>Kuis di halaman berikut adalah adaptasi sederhana untuk refleksi, bukan tes resmi seperti Self-Directed Search atau Strong Interest Inventory.</div>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">19</span></div>
+</section>
+
+<!-- 20 · KUIS 1 -->
+<section class="page" style="--accent:var(--g)">
+    <div class="rail"></div>
+    <div class="run"><span>Lensa 3 · Minat</span><span>Kuis · bagian 1</span></div>
+    <div class="kicker" style="color:#1f7a43"><b>Kuis minat</b> 1 dari 2</div>
+    <h2>Seberapa kamu menikmati…</h2>
+    <p class="small">Lingkari: <b>0</b> tidak suka · <b>1</b> biasa saja · <b>2</b> sangat suka. Jawab berdasarkan <em>rasa suka</em>, bukan kemampuan.</p>
+    <table class="rate">
+        <tr><th>Kegiatan</th><th style="text-align:right">Nilai</th></tr>
+        <tr><td><span class="pill" style="background:var(--o)">R</span> Mengoprek dan memperbaiki perangkat atau aplikasi</td><td class="scale"><i>0</i><i>1</i><i>2</i></td></tr>
+        <tr><td><span class="pill" style="background:var(--y);color:#1c1c1c">I</span> Memecahkan teka-teki atau soal logika</td><td class="scale"><i>0</i><i>1</i><i>2</i></td></tr>
+        <tr><td><span class="pill" style="background:var(--g)">A</span> Menulis cerita, caption, atau artikel</td><td class="scale"><i>0</i><i>1</i><i>2</i></td></tr>
+        <tr><td><span class="pill" style="background:var(--tl)">S</span> Membantu orang menyelesaikan masalahnya</td><td class="scale"><i>0</i><i>1</i><i>2</i></td></tr>
+        <tr><td><span class="pill" style="background:var(--b)">E</span> Meyakinkan orang untuk membeli atau setuju</td><td class="scale"><i>0</i><i>1</i><i>2</i></td></tr>
+        <tr><td><span class="pill" style="background:var(--p)">C</span> Merapikan data, file, atau catatan</td><td class="scale"><i>0</i><i>1</i><i>2</i></td></tr>
+        <tr><td><span class="pill" style="background:var(--o)">R</span> Merakit atau membuat sesuatu yang bisa dipakai</td><td class="scale"><i>0</i><i>1</i><i>2</i></td></tr>
+        <tr><td><span class="pill" style="background:var(--y);color:#1c1c1c">I</span> Mencari tahu kenapa sesuatu bisa terjadi</td><td class="scale"><i>0</i><i>1</i><i>2</i></td></tr>
+        <tr><td><span class="pill" style="background:var(--g)">A</span> Mendesain, menggambar, atau mengedit foto/video</td><td class="scale"><i>0</i><i>1</i><i>2</i></td></tr>
+        <tr><td><span class="pill" style="background:var(--tl)">S</span> Menjelaskan atau mengajari sesuatu ke orang lain</td><td class="scale"><i>0</i><i>1</i><i>2</i></td></tr>
+        <tr><td><span class="pill" style="background:var(--b)">E</span> Memimpin kelompok atau mengambil keputusan</td><td class="scale"><i>0</i><i>1</i><i>2</i></td></tr>
+        <tr><td><span class="pill" style="background:var(--p)">C</span> Mengikuti prosedur yang jelas langkah demi langkah</td><td class="scale"><i>0</i><i>1</i><i>2</i></td></tr>
+    </table>
+    <p class="small muted">Lanjut ke halaman berikutnya untuk 12 kegiatan lainnya.</p>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">20</span></div>
+</section>
+
+<!-- 21 · KUIS 2 + SKOR -->
+<section class="page" style="--accent:var(--g)">
+    <div class="rail"></div>
+    <div class="run"><span>Lensa 3 · Minat</span><span>Kuis · bagian 2</span></div>
+    <div class="kicker" style="color:#1f7a43"><b>Kuis minat</b> 2 dari 2</div>
+    <table class="rate" style="margin-top:0">
+        <tr><th>Kegiatan</th><th style="text-align:right">Nilai</th></tr>
+        <tr><td><span class="pill" style="background:var(--o)">R</span> Bekerja dengan alat, mesin, atau sistem teknis</td><td class="scale"><i>0</i><i>1</i><i>2</i></td></tr>
+        <tr><td><span class="pill" style="background:var(--y);color:#1c1c1c">I</span> Mengolah angka dan menarik kesimpulan dari data</td><td class="scale"><i>0</i><i>1</i><i>2</i></td></tr>
+        <tr><td><span class="pill" style="background:var(--g)">A</span> Mencari ide yang belum pernah dibuat orang</td><td class="scale"><i>0</i><i>1</i><i>2</i></td></tr>
+        <tr><td><span class="pill" style="background:var(--tl)">S</span> Mendengarkan orang dan membuatnya merasa dipahami</td><td class="scale"><i>0</i><i>1</i><i>2</i></td></tr>
+        <tr><td><span class="pill" style="background:var(--b)">E</span> Berjualan atau mengejar target</td><td class="scale"><i>0</i><i>1</i><i>2</i></td></tr>
+        <tr><td><span class="pill" style="background:var(--p)">C</span> Memeriksa detail sampai tidak ada yang salah</td><td class="scale"><i>0</i><i>1</i><i>2</i></td></tr>
+        <tr><td><span class="pill" style="background:var(--o)">R</span> Mempelajari cara kerja teknologi baru dengan mencoba langsung</td><td class="scale"><i>0</i><i>1</i><i>2</i></td></tr>
+        <tr><td><span class="pill" style="background:var(--y);color:#1c1c1c">I</span> Membaca dan meriset sebuah topik sampai dalam</td><td class="scale"><i>0</i><i>1</i><i>2</i></td></tr>
+        <tr><td><span class="pill" style="background:var(--g)">A</span> Menyusun tampilan agar terlihat menarik</td><td class="scale"><i>0</i><i>1</i><i>2</i></td></tr>
+        <tr><td><span class="pill" style="background:var(--tl)">S</span> Bekerja sama dalam tim untuk membantu orang lain</td><td class="scale"><i>0</i><i>1</i><i>2</i></td></tr>
+        <tr><td><span class="pill" style="background:var(--b)">E</span> Membangun jaringan dan berkenalan dengan orang baru</td><td class="scale"><i>0</i><i>1</i><i>2</i></td></tr>
+        <tr><td><span class="pill" style="background:var(--p)">C</span> Menyusun jadwal, anggaran, atau rencana kerja</td><td class="scale"><i>0</i><i>1</i><i>2</i></td></tr>
+    </table>
+    <h3>Hitung skormu</h3>
+    <p class="small">Jumlahkan nilai tiap huruf (4 kegiatan per huruf, maksimal 8).</p>
+    <table style="text-align:center">
+        <tr><th style="text-align:center">R</th><th style="text-align:center">I</th><th style="text-align:center">A</th><th style="text-align:center">S</th><th style="text-align:center">E</th><th style="text-align:center">C</th></tr>
+        <tr><td style="height:9mm"></td><td></td><td></td><td></td><td></td><td></td></tr>
+    </table>
+    <p class="small">Tiga huruf dengan skor tertinggi adalah <strong>kode minatmu</strong>, misalnya <b>S-C-E</b>. Tulis di sini: <span style="display:inline-block;width:30mm;border-bottom:1px solid var(--ink)">&nbsp;</span></p>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">21</span></div>
+</section>
+
+<!-- 22 · ARTI KODE -->
+<section class="page" style="--accent:var(--g)">
+    <div class="rail"></div>
+    <div class="run"><span>Lensa 3 · Minat</span><span>Arti kode minat</span></div>
+    <div class="kicker" style="color:#1f7a43"><b>Lensa 3</b> Hasil</div>
+    <h2>Dari kode minat<br>ke profesi remote</h2>
+    <p>Holland menyusun teorinya berdasarkan pekerjaan secara umum. Tabel ini memetakannya ke <strong>profesi yang umum dikerjakan secara remote</strong>.</p>
+    <table>
+        <tr><th style="width:24%">Tipe</th><th style="width:34%">Cenderung menikmati</th><th>Profesi remote yang dekat</th></tr>
+        <tr><td><span class="pill" style="background:var(--o)">R</span> <b>Pelaku</b></td><td>Hal praktis dan teknis, mencoba langsung</td><td>IT support, web developer, QA tester</td></tr>
+        <tr><td><span class="pill" style="background:var(--y);color:#1c1c1c">I</span> <b>Pemikir</b></td><td>Analisis, riset, memecahkan masalah</td><td>Data analyst, developer, SEO specialist, researcher</td></tr>
+        <tr><td><span class="pill" style="background:var(--g)">A</span> <b>Kreator</b></td><td>Ide, ekspresi, estetika</td><td>Content writer, graphic designer, video editor, social media</td></tr>
+        <tr><td><span class="pill" style="background:var(--tl)">S</span> <b>Penolong</b></td><td>Membantu, menjelaskan, melayani</td><td>Customer support, tutor online, community manager</td></tr>
+        <tr><td><span class="pill" style="background:var(--b)">E</span> <b>Pemengaruh</b></td><td>Meyakinkan, memimpin, target</td><td>Digital marketer, sales/business development, account manager</td></tr>
+        <tr><td><span class="pill" style="background:var(--p)">C</span> <b>Pengatur</b></td><td>Keteraturan, detail, prosedur</td><td>Virtual assistant, data entry, admin keuangan, project coordinator</td></tr>
+    </table>
+    <h3>Cara membaca kombinasi</h3>
+    <ul class="dot">
+        <li><b>S + C</b> (penolong yang teratur): customer support dan virtual assistant sangat cocok.</li>
+        <li><b>A + E</b> (kreator yang persuasif): social media specialist dan copywriter.</li>
+        <li><b>I + C</b> (pemikir yang teliti): data analyst.</li>
+        <li><b>I + R</b> (pemikir yang suka praktik): web developer.</li>
+    </ul>
+    <div class="box box--tip"><span class="tag">Penting</span>Kode minat <strong>bukan vonis</strong>. Pakai sebagai kompas, lalu cek silang dengan Lensa 1 dan 2. Profesi yang cocok dengan minat <em>dan</em> modalmu adalah kandidat terkuat.</div>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">22</span></div>
+</section>
+
+<!-- 23 · LENSA 4 -->
+<section class="page" style="--accent:var(--tl)">
+    <div class="rail"></div>
+    <div class="run"><span>Lensa 4 · Kecocokan remote</span><span>Asesmen</span></div>
+    <div class="chap" style="color:#dff2f1">L4</div>
+    <div class="kicker" style="color:#0e6e6e"><b>Lensa 4</b> Kecocokan remote</div>
+    <h2>Seberapa siap gaya<br>kerjamu?</h2>
+    <p class="small">Nilai setiap pernyataan: <b>1</b> sangat tidak sesuai · <b>3</b> kadang-kadang · <b>5</b> sangat sesuai. Ingat empat kompetensi inti di halaman 9.</p>
+    <table class="rate">
+        <tr><th>Manajemen diri</th><th></th></tr>
+        <tr><td>1. Aku bisa mulai kerja tanpa ada yang menyuruh</td><td class="scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></td></tr>
+        <tr><td>2. Aku menepati tenggat yang aku buat sendiri</td><td class="scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></td></tr>
+        <tr><td>3. Aku tidak mudah terdistraksi media sosial saat bekerja</td><td class="scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></td></tr>
+        <tr><th>Komunikasi tertulis</th><th></th></tr>
+        <tr><td>4. Aku bisa menjelaskan sesuatu dengan jelas lewat tulisan</td><td class="scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></td></tr>
+        <tr><td>5. Aku berani bertanya kalau instruksi tidak jelas</td><td class="scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></td></tr>
+        <tr><td>6. Aku terbiasa memberi kabar progres tanpa ditanya</td><td class="scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></td></tr>
+        <tr><th>Pemecahan masalah</th><th></th></tr>
+        <tr><td>7. Aku mencari solusi sendiri dulu sebelum bertanya</td><td class="scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></td></tr>
+        <tr><td>8. Aku cepat belajar memakai aplikasi baru</td><td class="scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></td></tr>
+        <tr><td>9. Aku bisa menerima kritik lewat chat tanpa tersinggung</td><td class="scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></td></tr>
+        <tr><th>Keandalan & lingkungan</th><th></th></tr>
+        <tr><td>10. Lingkungan rumahku memungkinkan untuk fokus</td><td class="scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></td></tr>
+        <tr><td>11. Aku bisa membuat batas jam kerja dan jam istirahat</td><td class="scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></td></tr>
+        <tr><td>12. Aku nyaman bekerja sendirian berjam-jam</td><td class="scale"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></td></tr>
+    </table>
+    <p class="small">Total skor (12–60): <span style="display:inline-block;width:20mm;border-bottom:1px solid var(--ink)">&nbsp;</span> &nbsp; Area dengan skor terendah: <span style="display:inline-block;width:32mm;border-bottom:1px solid var(--ink)">&nbsp;</span></p>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">23</span></div>
+</section>
+
+<!-- 24 · ARTI SKOR L4 -->
+<section class="page" style="--accent:var(--tl)">
+    <div class="rail"></div>
+    <div class="run"><span>Lensa 4 · Kecocokan remote</span><span>Arti skor</span></div>
+    <div class="kicker" style="color:#0e6e6e"><b>Lensa 4</b> Hasil</div>
+    <h2>Membaca skormu</h2>
+    <table>
+        <tr><th style="width:20%">Skor</th><th>Artinya</th></tr>
+        <tr><td><span class="pill" style="background:var(--g)">48–60</span></td><td><b>Gaya kerjamu sudah cocok untuk remote.</b> Kamu bisa mempertimbangkan posisi full-time remote, termasuk dengan perusahaan luar negeri.</td></tr>
+        <tr><td><span class="pill" style="background:var(--y);color:#1c1c1c">36–47</span></td><td><b>Cukup siap, dengan beberapa catatan.</b> Mulai sambil memperbaiki area terlemah. Posisi dengan jadwal dan atasan yang jelas akan membantumu.</td></tr>
+        <tr><td><span class="pill" style="background:var(--o)">12–35</span></td><td><b>Latih kebiasaan kerjanya dulu.</b> Ini bukan larangan mulai. Mulailah dari proyek sampingan kecil untuk membangun ritme kerja mandiri.</td></tr>
+    </table>
+    <h3>Cara memperbaiki area yang lemah</h3>
+    <div class="grid2">
+        <div class="cell"><h4><span class="ic" style="background:var(--g)">1</span>Manajemen diri</h4><p>Pakai teknik blok waktu: 50 menit kerja, 10 menit istirahat. Matikan notifikasi media sosial di jam kerja.</p></div>
+        <div class="cell"><h4><span class="ic" style="background:var(--o)">2</span>Komunikasi tertulis</h4><p>Biasakan pola update: <em>sudah selesai, kendalanya, langkah berikutnya</em>. Baca ulang pesan sebelum dikirim.</p></div>
+        <div class="cell"><h4><span class="ic" style="background:var(--b)">3</span>Pemecahan masalah</h4><p>Terapkan aturan 15 menit: cari solusi sendiri selama 15 menit, baru bertanya sambil menjelaskan apa yang sudah dicoba.</p></div>
+        <div class="cell"><h4><span class="ic" style="background:var(--p)">4</span>Keandalan & lingkungan</h4><p>Tetapkan satu sudut kerja, jam mulai dan selesai yang sama setiap hari, dan beri tahu orang rumah jam kerjamu.</p></div>
+    </div>
+    <div class="box box--ink" style="margin-top:3mm"><span class="tag">Kenapa ini penting</span>Perusahaan bisa melatih skill teknis. Yang sulit dilatih dari jauh adalah <strong>kebiasaan</strong>. Remote worker yang dipercaya adalah yang kabarnya bisa diandalkan.</div>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">24</span></div>
+</section>
+
+<!-- 25 · LENSA 5 -->
+<section class="page" style="--accent:var(--b)">
+    <div class="rail"></div>
+    <div class="run"><span>Lensa 5 · Bahasa Inggris</span><span>Posisi kita</span></div>
+    <div class="chap" style="color:#e7e9f8">L5</div>
+    <div class="kicker" style="color:#2a3aa3"><b>Lensa 5</b> Bahasa Inggris</div>
+    <h2>Di mana posisi kita?</h2>
+    <div class="box box--data"><span class="tag">Data · EF English Proficiency Index 2025</span>
+        <p style="margin-bottom:1.6mm">Indonesia berada di <strong>peringkat 80 dari 123 negara</strong> dengan skor <strong>471</strong>, masuk kategori kemampuan rendah. Rata-rata global 488.<sup class="r">[1]</sup> Skor per keterampilan:</p>
+        <div class="stat" style="border-top:0;grid-template-columns:18mm 1fr"><b style="font-size:13pt">491</b><div><span>Membaca (reading), tertinggi</span><div class="bar"><i style="width:79%;background:var(--b)"></i></div></div></div>
+        <div class="stat" style="grid-template-columns:18mm 1fr"><b style="font-size:13pt">479</b><div><span>Menulis (writing)</span><div class="bar"><i style="width:73%;background:var(--b)"></i></div></div></div>
+        <div class="stat" style="grid-template-columns:18mm 1fr"><b style="font-size:13pt">454</b><div><span>Mendengar (listening)</span><div class="bar"><i style="width:62%;background:var(--b)"></i></div></div></div>
+        <div class="stat" style="border-bottom:0;grid-template-columns:18mm 1fr"><b style="font-size:13pt">447</b><div><span>Berbicara (speaking), terendah</span><div class="bar"><i style="width:58%;background:var(--b)"></i></div></div></div>
+    </div>
+    <h3>Kenapa data ini kabar baik</h3>
+    <p>Kemampuan terkuat rata-rata orang Indonesia adalah <strong>membaca dan menulis</strong>, sedangkan yang terlemah adalah berbicara. Kerja remote justru lebih banyak terjadi lewat <strong>tulisan</strong>: chat, email, tiket, dan dokumen.</p>
+    <p>Artinya, posisi yang dominan tertulis (customer support lewat chat, virtual assistant, content writer, data entry) adalah pintu masuk yang lebih realistis, sambil kamu melatih kemampuan berbicara untuk interview.</p>
+    <p class="src">Lebar bar ilustratif, skala 300–700 tidak ditampilkan penuh.</p>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">25</span></div>
+</section>
+
+<!-- 26 · CEFR -->
+<section class="page" style="--accent:var(--b)">
+    <div class="rail"></div>
+    <div class="run"><span>Lensa 5 · Bahasa Inggris</span><span>Level CEFR</span></div>
+    <div class="kicker" style="color:#2a3aa3"><b>Lensa 5</b> Ukur levelmu</div>
+    <h2>Enam level CEFR</h2>
+    <p class="small">CEFR adalah standar internasional kemampuan bahasa dari Council of Europe.<sup class="r">[2]</sup> Kolom kedua diterjemahkan bebas dari deskripsi resminya.</p>
+    <table>
+        <tr><th style="width:11%">Level</th><th>Kira-kira kamu bisa</th><th style="width:30%">Peluang kerja remote</th></tr>
+        <tr><td><span class="pill" style="background:#8b897f">A1</span></td><td>Memahami ungkapan sehari-hari dan frasa sangat dasar</td><td>Perusahaan Indonesia</td></tr>
+        <tr><td><span class="pill" style="background:#8b897f">A2</span></td><td>Memahami kalimat dan ungkapan umum tentang hal sehari-hari</td><td>Perusahaan Indonesia</td></tr>
+        <tr><td><span class="pill" style="background:var(--y);color:#1c1c1c">B1</span></td><td>Memahami poin utama dari bahasa yang jelas tentang hal yang sering ditemui di kerja atau sekolah</td><td>Posisi dominan tertulis, sebagian perusahaan luar</td></tr>
+        <tr><td><span class="pill" style="background:var(--g)">B2</span></td><td>Memahami gagasan utama teks kompleks, termasuk diskusi teknis di bidangnya</td><td>Kebanyakan posisi di perusahaan luar</td></tr>
+        <tr><td><span class="pill" style="background:var(--b)">C1</span></td><td>Memahami beragam teks panjang dan makna tersiratnya</td><td>Hampir semua posisi</td></tr>
+        <tr><td><span class="pill" style="background:var(--p)">C2</span></td><td>Memahami hampir semua yang didengar atau dibaca dengan mudah</td><td>Semua posisi</td></tr>
+    </table>
+    <p class="src" style="margin-top:-1mm">Kolom "peluang" adalah gambaran umum dari penulis, bukan bagian dari CEFR.</p>
+    <h3>Cara mengukur levelmu (gratis)</h3>
+    <p><strong>EF SET</strong> di efset.org adalah tes gratis 50 menit (25 menit membaca, 25 menit mendengar) yang hasilnya dipetakan ke level CEFR, dan sertifikatnya bisa dicantumkan di LinkedIn atau CV.<sup class="r">[4]</sup></p>
+    <div class="box box--warn"><span class="tag">Batasan tes</span>EF SET tidak menguji <strong>berbicara dan menulis</strong>, dan tidak diawasi. Untuk melengkapinya, rekam dirimu memperkenalkan diri selama 1 menit dan tulis satu email pendek dalam bahasa Inggris, lalu nilai sendiri dengan jujur.</div>
+    <p class="small">Hasil EF SET-ku: <span style="display:inline-block;width:16mm;border-bottom:1px solid var(--ink)">&nbsp;</span> &nbsp; Level CEFR: <span style="display:inline-block;width:14mm;border-bottom:1px solid var(--ink)">&nbsp;</span></p>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">26</span></div>
+</section>
+
+<!-- 27 · LENSA 6 TEKNIS -->
+<section class="page" style="--accent:var(--p)">
+    <div class="rail"></div>
+    <div class="run"><span>Lensa 6 · Modal</span><span>Modal teknis</span></div>
+    <div class="chap" style="color:#efe8f8">L6</div>
+    <div class="kicker" style="color:#6a3ca3"><b>Lensa 6</b> Modal teknis</div>
+    <h2>Kantormu adalah<br>mejamu sendiri</h2>
+    <p>Syarat teknis berbeda di setiap perusahaan. Sebagai gambaran, ini contoh syarat yang tercantum di lowongan customer support remote, umumnya dari perusahaan Amerika Serikat:</p>
+    <div class="box box--data"><span class="tag">Contoh dari lowongan nyata</span>
+        <ul class="dot" style="margin:0">
+            <li>Kecepatan upload minimal antara <strong>3 sampai 20 Mbps</strong>, tergantung perusahaan, sering disertai bukti hasil speedtest.<sup class="r">[9]</sup></li>
+            <li>Beberapa mewajibkan <strong>koneksi kabel (LAN)</strong>, bukan WiFi atau hotspot, dan ping di bawah 50 ms.<sup class="r">[9]</sup></li>
+            <li>Kecepatan mengetik umumnya <strong>35–40 kata per menit</strong>, kadang diuji saat melamar.<sup class="r">[10]</sup></li>
+        </ul>
+    </div>
+    <h3>Cek modalmu sekarang</h3>
+    <ul class="check">
+        <li><div><b>Laptop yang lancar</b><span>Bisa membuka banyak tab dan video call bersamaan tanpa macet.</span></div></li>
+        <li><div><b>Internet stabil</b><span>Tes di speedtest.net pada jam sibuk. Catat download, upload, dan ping.</span></div></li>
+        <li><div><b>Koneksi cadangan</b><span>Hotspot HP atau paket data untuk keadaan darurat.</span></div></li>
+        <li><div><b>Headset dengan mikrofon</b><span>Suara jernih saat interview memberi kesan profesional.</span></div></li>
+        <li><div><b>Kecepatan mengetik</b><span>Tes gratis di monkeytype.com atau 10fastfingers.com. Target awal 35 kata per menit.</span></div></li>
+        <li><div><b>Rekening atau e-wallet atas nama sendiri</b><span>Untuk menerima gaji atau pembayaran klien.</span></div></li>
+    </ul>
+    <p class="small" style="margin-top:2mm">Hasil tesku: download ____ Mbps · upload ____ Mbps · ping ____ ms · mengetik ____ kpm</p>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">27</span></div>
+</section>
+
+<!-- 28 · MODAL WAKTU -->
+<section class="page" style="--accent:var(--p)">
+    <div class="rail"></div>
+    <div class="run"><span>Lensa 6 · Modal</span><span>Modal waktu</span></div>
+    <div class="kicker" style="color:#6a3ca3"><b>Lensa 6</b> Modal waktu</div>
+    <h2>Audit 168 jam</h2>
+    <p>Setiap orang punya 168 jam per minggu. Pertanyaannya: berapa yang benar-benar bisa kamu pakai untuk belajar dan mempersiapkan diri? Isi perkiraan jam per minggu:</p>
+    <div class="ws">
+        <table>
+            <tr><th>Kegiatan</th><th style="width:28%;text-align:right">Jam / minggu</th></tr>
+            <tr><td>Tidur (mis. 7 jam × 7 hari = 49)</td><td></td></tr>
+            <tr><td>Kerja / kuliah / sekolah, termasuk perjalanan</td><td></td></tr>
+            <tr><td>Urusan rumah tangga dan keluarga</td><td></td></tr>
+            <tr><td>Makan, ibadah, dan kebutuhan pribadi</td><td></td></tr>
+            <tr><td>Media sosial dan hiburan (cek Screen Time di HP)</td><td></td></tr>
+            <tr><td><b>Sisa waktu = 168 − total di atas</b></td><td></td></tr>
+        </table>
+    </div>
+    <h3>Berapa lama sampai siap?</h3>
+    <p class="small">Perkiraan waktu belajar sampai siap melamar posisi pemula, dengan asumsi belajar konsisten:</p>
+    <table>
+        <tr><th>Profesi</th><th>Perkiraan lama belajar</th></tr>
+        <tr><td>Customer support, virtual assistant</td><td>1–2 bulan</td></tr>
+        <tr><td>Content writer, social media specialist</td><td>1–2 bulan</td></tr>
+        <tr><td>Graphic designer, digital marketer</td><td>2–4 bulan</td></tr>
+        <tr><td>Data analyst</td><td>4–8 bulan</td></tr>
+        <tr><td>Web developer</td><td>6–12 bulan</td></tr>
+    </table>
+    <p class="src">Perkiraan penulis, bukan angka pasti. Sangat bergantung pada jam belajar dan modal awalmu.</p>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">28</span></div>
+</section>
+
+<!-- 29 · MODAL KEUANGAN -->
+<section class="page" style="--accent:var(--p)">
+    <div class="rail"></div>
+    <div class="run"><span>Lensa 6 · Modal</span><span>Modal keuangan</span></div>
+    <div class="kicker" style="color:#6a3ca3"><b>Lensa 6</b> Modal keuangan</div>
+    <h2>Berapa lama kamu<br>bisa bertahan?</h2>
+    <p>Keputusan karier yang terburu-buru sering lahir dari kantong yang menipis. Menghitung <strong>runway</strong>, yaitu berapa bulan kamu bisa bertahan, membantumu memilih jalur yang realistis.</p>
+    <div class="ws">
+        <div class="line">A · Tabungan yang boleh dipakai: Rp</div>
+        <div class="line">B · Penghasilan bulanan saat ini (kalau ada): Rp</div>
+        <div class="line">C · Pengeluaran wajib per bulan: Rp</div>
+        <div class="line">Selisih bulanan (B − C): Rp</div>
+        <div class="line">Runway = A ÷ (C − B) = ______ bulan</div>
+    </div>
+    <h3>Membaca hasilnya</h3>
+    <table>
+        <tr><th style="width:24%">Kondisi</th><th>Saran</th></tr>
+        <tr><td><b>Masih punya penghasilan</b></td><td>Pertahankan pekerjaan sekarang. Siapkan diri di waktu luang, dan mulai dari kerja sampingan.</td></tr>
+        <tr><td><b>Runway &gt; 6 bulan</b></td><td>Kamu punya ruang untuk profesi yang butuh waktu belajar lebih lama.</td></tr>
+        <tr><td><b>Runway 2–6 bulan</b></td><td>Pilih profesi yang cepat dimulai, seperti customer support atau virtual assistant.</td></tr>
+        <tr><td><b>Runway &lt; 2 bulan</b></td><td>Prioritaskan penghasilan dulu, termasuk pekerjaan non-remote, sambil menyiapkan diri.</td></tr>
+    </table>
+    <div class="box box--warn"><span class="tag">Waspada</span>Kondisi keuangan yang mendesak membuat orang rentan terhadap penipuan berkedok lowongan kerja. Ingat aturannya: <strong>perusahaan yang asli tidak pernah meminta uang dari pelamar.</strong></div>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">29</span></div>
+</section>
+
+<!-- 30 · PEMBATAS BAGIAN 3 -->
+<section class="page part" style="background:var(--b)">
+    <div class="num">03</div>
+    <div class="in">
+        <div class="over" style="color:#fff">Bagian 3</div>
+        <h2>Menyatukan<br>semuanya</h2>
+        <p>Enam lensa sudah memberimu banyak data tentang dirimu. Sekarang saatnya menyatukannya menjadi satu arah yang jelas, lengkap dengan rencana untuk 30 hari pertama.</p>
+        <ul>
+            <li>Delapan profil profesi remote<span>31</span></li>
+            <li>Matriks kecocokan profesi<span>33</span></li>
+            <li>Dua studi kasus<span>34</span></li>
+            <li>Kartu Arah Karier<span>36</span></li>
+            <li>Rencana 30 hari<span>37</span></li>
+        </ul>
+    </div>
+</section>
+
+<!-- 31 · PROFIL 1 -->
+<section class="page" style="--accent:var(--b)">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 3 · Sintesis</span><span>Profil profesi 1/2</span></div>
+    <div class="kicker" style="color:#2a3aa3"><b>3.1</b> Profil profesi</div>
+    <h2>Delapan profesi remote</h2>
+    <p class="small">Kode minat, level bahasa Inggris yang disarankan untuk perusahaan luar negeri, dan perkiraan lama belajar untuk posisi pemula.</p>
+    <div style="display:grid;gap:2.2mm">
+        <div class="profile" style="--pc:var(--tl)"><h4>Customer Support</h4><div class="meta"><span>Minat S-C</span><span>Inggris B1+</span><span>1–2 bulan</span></div><p>Menjawab pertanyaan dan menyelesaikan masalah pelanggan lewat chat, email, atau tiket. Pintu masuk paling ramah pemula.</p><p><b>Cocok jika:</b> sabar, rapi menulis, nyaman dengan target harian.</p></div>
+        <div class="profile" style="--pc:var(--p)"><h4>Virtual Assistant</h4><div class="meta"><span>Minat C-S-E</span><span>Inggris B1+</span><span>1–2 bulan</span></div><p>Membantu pemilik bisnis dengan jadwal, email, data, riset, dan administrasi.</p><p><b>Cocok jika:</b> teratur, teliti, bisa mengerjakan banyak hal kecil.</p></div>
+        <div class="profile" style="--pc:var(--g)"><h4>Content Writer</h4><div class="meta"><span>Minat A-I</span><span>Inggris B2+ untuk tulisan Inggris</span><span>1–2 bulan</span></div><p>Menulis artikel, konten web, dan materi pemasaran. Banyak klien Indonesia membutuhkan tulisan berbahasa Indonesia.</p><p><b>Cocok jika:</b> suka membaca, menulis, dan riset.</p></div>
+        <div class="profile" style="--pc:var(--o)"><h4>Social Media Specialist</h4><div class="meta"><span>Minat A-E</span><span>Inggris A2–B1</span><span>1–2 bulan</span></div><p>Merencanakan konten, membuat postingan, dan membaca performa akun bisnis.</p><p><b>Cocok jika:</b> kreatif, peka tren, nyaman dengan angka insight.</p></div>
+    </div>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">31</span></div>
+</section>
+
+<!-- 32 · PROFIL 2 -->
+<section class="page" style="--accent:var(--b)">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 3 · Sintesis</span><span>Profil profesi 2/2</span></div>
+    <div class="kicker" style="color:#2a3aa3"><b>3.1</b> Profil profesi</div>
+    <div style="display:grid;gap:2.2mm">
+        <div class="profile" style="--pc:var(--g)"><h4>Graphic Designer</h4><div class="meta"><span>Minat A-R</span><span>Inggris A2–B1</span><span>2–4 bulan</span></div><p>Membuat materi visual: konten media sosial, presentasi, kemasan, identitas brand.</p><p><b>Cocok jika:</b> peka estetika, tahan revisi, suka detail visual.</p></div>
+        <div class="profile" style="--pc:var(--b)"><h4>Digital Marketer</h4><div class="meta"><span>Minat E-C-I</span><span>Inggris B1+</span><span>2–4 bulan</span></div><p>Mendatangkan pelanggan lewat iklan online, SEO, atau email. Hasil kerjanya diukur dengan angka.</p><p><b>Cocok jika:</b> suka eksperimen, persuasif, tidak takut data.</p></div>
+        <div class="profile" style="--pc:var(--y)"><h4>Data Analyst</h4><div class="meta"><span>Minat I-C</span><span>Inggris B1+</span><span>4–8 bulan</span></div><p>Mengolah data menjadi jawaban untuk keputusan bisnis dengan spreadsheet, SQL, dan dashboard.</p><p><b>Cocok jika:</b> teliti, logis, suka mencari pola.</p></div>
+        <div class="profile" style="--pc:var(--m)"><h4>Web Developer</h4><div class="meta"><span>Minat I-R</span><span>Inggris B1+ (membaca dokumentasi)</span><span>6–12 bulan</span></div><p>Membangun situs dan aplikasi web. Belajarnya paling lama, tapi peluang dan bayarannya termasuk yang tertinggi.</p><p><b>Cocok jika:</b> sabar memecahkan masalah, suka membangun sesuatu.</p></div>
+    </div>
+    <div class="box box--tip"><span class="tag">Detail lebih lengkap</span>Langkah belajar setiap profesi ada di halaman <strong>Profesi</strong> situs Jalur Remote.</div>
+    <p class="src">Kode minat dan level bahasa adalah pemetaan penulis untuk panduan ini. Syarat sebenarnya berbeda di tiap perusahaan.</p>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">32</span></div>
+</section>
+
+<!-- 33 · MATRIKS -->
+<section class="page" style="--accent:var(--b)">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 3 · Sintesis</span><span>Lembar kerja 3</span></div>
+    <div class="kicker" style="color:#2a3aa3"><b>Lembar kerja 3</b> Matriks kecocokan</div>
+    <h2>Matriks kecocokan</h2>
+    <p class="small">Pilih tiga profesi kandidat. Beri nilai 1–5 untuk setiap kolom berdasarkan hasil lensamu, lalu jumlahkan.</p>
+    <div class="ws" style="padding:2.4mm 3mm">
+        <table style="font-size:7.4pt">
+            <tr><th style="width:24%">Profesi</th><th>Minat<br>(L3)</th><th>Skill &amp; pengalaman<br>(L1–2)</th><th>Bahasa<br>(L5)</th><th>Waktu &amp; uang<br>(L6)</th><th>Total</th></tr>
+            <tr><td style="height:11mm"></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td style="height:11mm"></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td style="height:11mm"></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </table>
+    </div>
+    <h3>Panduan memberi nilai</h3>
+    <ul class="dot small">
+        <li><b>Minat:</b> 5 jika profesi itu sesuai dua huruf teratas kode RIASEC-mu.</li>
+        <li><b>Skill & pengalaman:</b> 5 jika kamu punya pengalaman A-B-H dan skill bernilai 4–5 yang relevan.</li>
+        <li><b>Bahasa:</b> 5 jika levelmu sudah memenuhi saran di halaman profil.</li>
+        <li><b>Waktu & uang:</b> 5 jika lama belajarnya masuk dalam sisa waktu dan runway-mu.</li>
+    </ul>
+    <div class="box box--ex"><span class="tag">Contoh (ilustrasi)</span>
+        <table style="font-size:7.4pt;margin:0">
+            <tr><th>Profesi</th><th>Minat</th><th>Skill</th><th>Bahasa</th><th>Waktu</th><th>Total</th></tr>
+            <tr><td>Customer Support</td><td>5</td><td>4</td><td>3</td><td>5</td><td><b>17</b></td></tr>
+            <tr><td>Social Media</td><td>4</td><td>3</td><td>4</td><td>4</td><td><b>15</b></td></tr>
+            <tr><td style="border:0">Data Analyst</td><td style="border:0">3</td><td style="border:0">2</td><td style="border:0">3</td><td style="border:0">2</td><td style="border:0"><b>10</b></td></tr>
+        </table>
+    </div>
+    <p class="small">Total tertinggi adalah <strong>kandidat utama</strong>. Nilai rendah di satu kolom bukan pembatal. Itu daftar hal yang perlu kamu siapkan.</p>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">33</span></div>
+</section>
+
+<!-- 34 · STUDI KASUS 1 -->
+<section class="page" style="--accent:var(--b)">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 3 · Sintesis</span><span>Studi kasus 1</span></div>
+    <div class="kicker" style="color:#2a3aa3"><b>Studi kasus</b> ilustrasi</div>
+    <div class="case-head"><div class="avatar" style="background:var(--tl)">D</div><div><h2 style="margin:0">Dina, 26 tahun</h2><span class="muted small">Admin toko online, ingin kerja dari rumah setelah punya anak</span></div></div>
+    <table>
+        <tr><th style="width:24%">Lensa</th><th>Temuan</th></tr>
+        <tr><td><b>Pengalaman</b></td><td>3 tahun membalas chat pembeli dan merekap pesanan. A-B-H: membuat template jawaban, waktu balas turun dari ±1 jam ke ±10 menit.</td></tr>
+        <tr><td><b>Skill</b></td><td>Pelayanan pelanggan 5, Google Sheets 4, menulis pesan kerja 4.</td></tr>
+        <tr><td><b>Minat</b></td><td>Kode S-C-E.</td></tr>
+        <tr><td><b>Kecocokan</b></td><td>Skor 44. Terlemah: lingkungan rumah (anak kecil).</td></tr>
+        <tr><td><b>Bahasa</b></td><td>EF SET level A2.</td></tr>
+        <tr><td><b>Modal</b></td><td>Laptop ada, internet 20 Mbps. Sisa waktu ±12 jam/minggu. Masih ada penghasilan suami.</td></tr>
+    </table>
+    <h3>Arah yang diambil</h3>
+    <p>Matriks menunjukkan <strong>customer support</strong> sebagai kandidat utama. Karena bahasa Inggrisnya masih A2, Dina menargetkan <strong>perusahaan Indonesia</strong> dulu, dengan shift yang menyesuaikan jam tidur anak.</p>
+    <div class="box box--tip"><span class="tag">Pelajaran</span>Dina tidak perlu belajar skill baru dari nol. Ia hanya perlu <strong>menerjemahkan</strong> pengalaman yang sudah ada, lalu memilih bentuk kerja yang realistis untuk kondisinya.</div>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">34</span></div>
+</section>
+
+<!-- 35 · STUDI KASUS 2 -->
+<section class="page" style="--accent:var(--b)">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 3 · Sintesis</span><span>Studi kasus 2</span></div>
+    <div class="kicker" style="color:#2a3aa3"><b>Studi kasus</b> ilustrasi</div>
+    <div class="case-head"><div class="avatar" style="background:var(--y);color:#1c1c1c">B</div><div><h2 style="margin:0">Bayu, 21 tahun</h2><span class="muted small">Mahasiswa teknik semester 6, ingin penghasilan sampingan</span></div></div>
+    <table>
+        <tr><th style="width:24%">Lensa</th><th>Temuan</th></tr>
+        <tr><td><b>Pengalaman</b></td><td>Asisten praktikum, bendahara himpunan, mengolah data kuesioner untuk tugas akhir teman.</td></tr>
+        <tr><td><b>Skill</b></td><td>Excel 4, analisis data 3, coding 2, menulis 3.</td></tr>
+        <tr><td><b>Minat</b></td><td>Kode I-C-R.</td></tr>
+        <tr><td><b>Kecocokan</b></td><td>Skor 39. Terlemah: memberi kabar tanpa ditanya.</td></tr>
+        <tr><td><b>Bahasa</b></td><td>EF SET level B1.</td></tr>
+        <tr><td><b>Modal</b></td><td>Laptop kuliah, WiFi kos. Sisa ±15 jam/minggu. Runway tidak relevan karena masih ditanggung orang tua.</td></tr>
+    </table>
+    <h3>Arah yang diambil</h3>
+    <p>Minat dan skill mengarah ke <strong>data analyst</strong>, yang butuh waktu belajar 4–8 bulan. Karena tidak terdesak penghasilan, Bayu memilih jalur itu sebagai tujuan jangka panjang, sambil menerima <strong>proyek kecil olah data</strong> untuk mahasiswa lain sebagai portofolio.</p>
+    <div class="box box--tip"><span class="tag">Pelajaran</span>Profesi dengan waktu belajar panjang masuk akal <strong>jika modal waktu dan keuangannya mendukung</strong>. Bayu juga sadar kelemahannya, sehingga melatih kebiasaan memberi update rutin sejak proyek pertama.</div>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">35</span></div>
+</section>
+
+<!-- 36 · KARTU ARAH KARIER -->
+<section class="page" style="--accent:var(--o)">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 3 · Sintesis</span><span>Lembar kerja 4</span></div>
+    <div class="kicker"><b>Hasil akhir</b> step 01</div>
+    <h2>Kartu Arah Karier</h2>
+    <p class="small">Rangkum semua temuanmu di sini. Foto dan simpan halaman ini.</p>
+    <div class="card">
+        <div class="head"><b>Arah karier remote-ku</b><span class="pill" style="background:var(--c)">STEP 01 ✓</span></div>
+        <div class="f"><span>Nama · tanggal</span><i></i></div>
+        <div class="f"><span>3 pengalaman ★</span><i>Lensa 1</i></div>
+        <div class="f"><span>3 skill terkuat</span><i>Lensa 2</i></div>
+        <div class="f"><span>Kode minat</span><i>Lensa 3 · mis. S-C-E</i></div>
+        <div class="f"><span>Skor kecocokan</span><i>Lensa 4 · ___/60, terlemah: ...</i></div>
+        <div class="f"><span>Level Inggris</span><i>Lensa 5 · CEFR</i></div>
+        <div class="f"><span>Jam / minggu</span><i>Lensa 6</i></div>
+        <div class="f"><span>Runway</span><i>Lensa 6 · ___ bulan</i></div>
+        <div class="f"><span>Profesi utama</span><i>Matriks · total tertinggi</i></div>
+        <div class="f"><span>Profesi cadangan</span><i>Matriks · total kedua</i></div>
+        <div class="f"><span>Bentuk kerja</span><i>Bagian 1 · 3 bulan ke depan</i></div>
+        <div class="f"><span>Target siap melamar</span><i>bulan & tahun</i></div>
+    </div>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">36</span></div>
+</section>
+
+<!-- 37 · RENCANA 30 HARI -->
+<section class="page" style="--accent:var(--o)">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 3 · Sintesis</span><span>Rencana 30 hari</span></div>
+    <div class="kicker"><b>3.5</b> Rencana aksi</div>
+    <h2>30 hari pertama</h2>
+    <p>Arah tanpa tindakan hanya akan menjadi catatan. Ini rencana sederhana untuk sebulan setelah ebook ini selesai.</p>
+    <div class="week" style="--wc:var(--y)"><span class="w">Minggu 1</span><div><b>Validasi pilihan (Step 02)</b><ul class="dot"><li>Baca 10 lowongan profesi utamamu, catat skill yang paling sering diminta.</li><li>Bandingkan dengan peta skill-mu. Tandai yang belum dikuasai.</li></ul></div></div>
+    <div class="week" style="--wc:var(--g)"><span class="w">Minggu 2</span><div><b>Mulai belajar (Step 03)</b><ul class="dot"><li>Pilih satu kursus gratis untuk skill yang paling sering diminta.</li><li>Kunci jadwal belajar sesuai audit 168 jam.</li></ul></div></div>
+    <div class="week" style="--wc:var(--tl)"><span class="w">Minggu 3</span><div><b>Buat karya pertama (Step 04)</b><ul class="dot"><li>Kerjakan satu proyek latihan dari materi yang dipelajari.</li><li>Tulis versi A-B-H dari proyek itu.</li></ul></div></div>
+    <div class="week" style="--wc:var(--b)"><span class="w">Minggu 4</span><div><b>Rapikan identitas (Step 05)</b><ul class="dot"><li>Perbarui LinkedIn dengan istilah dari kamus terjemahan skill.</li><li>Ikuti EF SET kalau belum, dan pasang sertifikatnya.</li></ul></div></div>
+    <div class="box box--tip"><span class="tag">Kunci konsistensi</span>Pasang target <strong>mingguan</strong>, bukan harian. Satu hari bolong tidak menggagalkan rencana. Yang menggagalkan adalah berhenti total.</div>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">37</span></div>
+</section>
+
+<!-- 38 · KESALAHAN -->
+<section class="page" style="--accent:var(--m)">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 3 · Sintesis</span><span>Kesalahan umum</span></div>
+    <div class="kicker" style="color:#b22a58"><b>3.6</b> Hindari</div>
+    <h2>Tujuh kesalahan yang<br>harus dihindari</h2>
+    <ol class="num">
+        <li><strong>Memilih profesi hanya karena gajinya.</strong> Tanpa minat, kamu sulit bertahan melewati masa belajar.</li>
+        <li><strong>Mengikuti semua tren sekaligus.</strong> Belajar desain minggu ini, coding minggu depan. Fokus pada satu profesi sampai siap melamar.</li>
+        <li><strong>Menganggap diri tidak punya pengalaman.</strong> Kembali ke Lensa 1 dan gali delapan sumber pengalaman.</li>
+        <li><strong>Menunggu bahasa Inggris sempurna.</strong> Mulai dari peluang yang sesuai levelmu sambil terus belajar.</li>
+        <li><strong>Mengabaikan modal teknis.</strong> Internet yang putus saat interview video bisa menggagalkan kesempatan.</li>
+        <li><strong>Mengumpulkan sertifikat tanpa karya.</strong> Perekrut ingin melihat hasil kerja, bukan daftar kursus.</li>
+        <li><strong>Membayar untuk "dijamin diterima kerja".</strong> Perusahaan yang asli tidak memungut biaya dari pelamar. Tawaran seperti itu hampir pasti penipuan.</li>
+    </ol>
+    <div class="quote" style="--accent:var(--m)">Lebih baik berjalan pelan ke arah yang benar daripada berlari ke segala arah.</div>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">38</span></div>
+</section>
+
+<!-- 39 · LANGKAH BERIKUTNYA -->
+<section class="page" style="--accent:var(--y)">
+    <div class="rail"></div>
+    <div class="run"><span>Penutup</span><span>Langkah berikutnya</span></div>
+    <div class="kicker" style="color:#9a6300"><b>Selanjutnya</b></div>
+    <h2>Stasiun pertama:<br>selesai.</h2>
+    <p class="lead">Kalau Kartu Arah Karier-mu sudah terisi, kamu sudah selangkah lebih jelas dibanding kebanyakan pencari kerja remote.</p>
+    <ol class="steps7">
+        <li class="now" style="--s:var(--o)"><i>01</i><div><b>Kenali dirimu</b><span>selesai ✓</span></div></li>
+        <li style="--s:var(--y)"><i>02</i><div><b>Pilih satu profesi</b><span>berikutnya: validasi lewat lowongan nyata</span></div></li>
+        <li style="--s:var(--g)"><i>03</i><div><b>Belajar skill intinya</b></div></li>
+        <li style="--s:var(--tl)"><i>04</i><div><b>Buat portofolio</b></div></li>
+        <li style="--s:var(--b)"><i>05</i><div><b>Siapkan lamaran</b></div></li>
+        <li style="--s:var(--p)"><i>06</i><div><b>Mulai melamar</b></div></li>
+        <li style="--s:var(--m)"><i>07</i><div><b>Bertahan dan naik level</b></div></li>
+    </ol>
+    <div class="box box--ink"><span class="tag">Lanjutkan di Jalur Remote</span>Roadmap 7 step, loker remote yang sudah dicek, alat cek loker palsu, dan starter kit untuk step berikutnya ada di situs <strong>Jalur Remote</strong>. Ikuti juga Instagram <strong>@queenovatech</strong> untuk update.</div>
+    <div class="box box--tip"><span class="tag">Punya pertanyaan?</span>Kirim pesan WhatsApp ke <strong>0819-4746-4105</strong>. Ceritakan hasil Kartu Arah Karier-mu, kami senang membantu.</div>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">39</span></div>
+</section>
+
+<!-- 40 · REFERENSI -->
+<section class="page">
+    <div class="rail" style="background:var(--ink)"></div>
+    <div class="run"><span>Penutup</span><span>Referensi</span></div>
+    <div class="kicker" style="color:var(--ink)"><b style="background:var(--ink)">Sumber</b></div>
+    <h2>Referensi</h2>
+    <ol class="refs">
+        <li>EF Education First. <em>EF English Proficiency Index 2025, Indonesia fact sheet.</em><a href="https://www.ef.com/assetscdn/WIBIwq6RdJvcD9bc8RMd/cefcom-epi-site/fact-sheets/2025/ef-epi-fact-sheet-indonesia-english.pdf">ef.com/…/2025/ef-epi-fact-sheet-indonesia-english.pdf</a></li>
+        <li>Council of Europe. <em>Common European Framework of Reference for Languages: Global scale.</em><a href="https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale">coe.int/…/table-1-cefr-3.3-common-reference-levels-global-scale</a></li>
+        <li>Holland, J. L. Teori pilihan karier dan model RIASEC (Holland Codes); ringkasan oleh EBSCO Research Starters dan Wikipedia.<a href="https://en.wikipedia.org/wiki/Holland_Codes">en.wikipedia.org/wiki/Holland_Codes</a></li>
+        <li>EF. <em>EF SET English Certificate</em> (tes 50 menit, membaca dan mendengar).<a href="https://www.efset.org/english-certificate/">efset.org/english-certificate</a></li>
+        <li>Paychex. <em>Remote Work as a Skill and Hiring Manager Perceptions.</em><a href="https://www.paychex.com/articles/human-resources/remote-work-and-hiring-manager-perceptions">paychex.com/…/remote-work-and-hiring-manager-perceptions</a></li>
+        <li>ETS. <em>Six key skills for remote work.</em><a href="https://www.ets.org/news/stories/six-key-skills-for-remote-work.html">ets.org/news/stories/six-key-skills-for-remote-work.html</a></li>
+        <li>Buffer. <em>2021 State of Remote Work.</em><a href="https://buffer.com/2021-state-of-remote-work">buffer.com/2021-state-of-remote-work</a></li>
+        <li>Coursera. <em>Transferable Skills: Why They Matter &amp; How to Frame Them.</em><a href="https://www.coursera.org/articles/transferable-skills">coursera.org/articles/transferable-skills</a></li>
+        <li>Contoh syarat teknis dari lowongan customer support remote (Teleperformance, Qualfon) dan panduan We Work Remotely.<a href="https://weworkremotely.com/internet-speed-requirements-for-remote-jobs-stay-fast-and-reliable">weworkremotely.com/internet-speed-requirements-for-remote-jobs…</a></li>
+        <li>Contoh syarat kecepatan mengetik dari lowongan customer service remote di berbagai job board (mis. Remotive, ZipRecruiter).<a href="https://remotive.com/remote/jobs/customer-service">remotive.com/remote/jobs/customer-service</a></li>
+    </ol>
+    <p class="src" style="margin-top:3mm">Diakses Desember 2026. Isi halaman sumber dapat berubah.</p>
+    <div class="foot"><span>jalur remote · step 01</span><span class="pg">40</span></div>
+</section>
+
+<!-- 41 · SAMPUL BELAKANG -->
+<section class="page dark">
+    <div class="dots"></div>
+    <div class="cover-in" style="top:28mm">
+        <div class="over">Terima kasih sudah membaca</div>
+        <h1 style="font-size:26pt;font-weight:800;letter-spacing:-.04em;line-height:1;margin:4mm 0">Ada pertanyaan?<br><span style="color:var(--c)">Ngobrol yuk.</span></h1>
+        <p style="font-size:10pt;color:#d6d3cb;max-width:105mm">Kami senang mendengar cerita perjalananmu, atau membantu kalau kamu bingung di salah satu langkah.</p>
+        <div class="contact">
+            <div><span>Instagram</span><b><a href="https://instagram.com/queenovatech">@queenovatech</a></b></div>
+            <div><span>WhatsApp</span><b><a href="https://wa.me/6281947464105">0819-4746-4105</a></b></div>
+        </div>
+    </div>
+    <div class="cover-foot" style="display:block">
+        <div class="brand" style="margin-bottom:3mm">Jalur Remote</div>
+        <div style="font-size:7pt;line-height:1.6">© 2026 Queenova Tech. Hak cipta dilindungi undang-undang.<br>Dilarang memperbanyak atau menyebarkan tanpa izin tertulis.</div>
+    </div>
+</section>
+
+<script>
+// Pemeriksa otomatis: tandai halaman yang isinya melebihi area halaman.
+(function () {
+    function check() {
+        var bad = [];
+        document.querySelectorAll('.page:not(.dark)').forEach(function (p) {
+            var i = Array.prototype.indexOf.call(document.querySelectorAll('.page'), p);
+            var limit = p.getBoundingClientRect().bottom - 50; // ±13mm: area kaki halaman (nomor) harus kosong
+            Array.prototype.forEach.call(p.querySelectorAll(':scope > *:not(.foot):not(.run):not(.rail):not(.dots):not(.chap):not(.num)'), function (el) {
+                var over = Math.round(el.getBoundingClientRect().bottom - limit);
+                if (over > 1) bad.push((i + 1) + ':' + over + 'px');
+            });
+        });
+        document.body.setAttribute('data-overflow', Array.from(new Set(bad)).join(',') || 'none');
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(check); else window.addEventListener('load', check);
+})();
+</script>
+</body>
+</html>
