@@ -247,7 +247,7 @@ Unggah 6–8 karya terbaik ke [Behance](https://www.behance.net) atau [Dribbble]
 MD,
             ],
             'digital-marketer' => [
-                'title' => 'Digital Marketer', 'icon' => 'chart', 'difficulty' => 'pemula', 'sort_order' => 7,
+                'title' => 'Digital Marketer', 'icon' => 'megaphone', 'difficulty' => 'pemula', 'sort_order' => 7,
                 'summary' => 'Mendatangkan pelanggan lewat iklan online, SEO, email, dan konten. Hasil kerjanya terukur dengan angka.',
                 'duration_text' => '2–4 bulan', 'salary_text' => 'Perkiraan Rp5–10 jt (lokal) · $800–1.500 (luar)', 'product_id' => $kit,
                 'steps' => <<<'MD'

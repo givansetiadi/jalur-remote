@@ -1,5 +1,5 @@
 /* Jalur Remote — situs publik.
-   Kertas, tinta hitam, satu aksen biru stempel. Schibsted Grotesk + IBM Plex Mono. */
+   Kertas, tinta hitam, satu aksen biru stempel. Rubik + IBM Plex Mono. */
 :root {
     --paper: #f6f5f1;
     --white: #fffefb;
@@ -13,7 +13,7 @@
     --red: #b5321c;
     --red-tint: #f7e4df;
     --amber-tint: #f5ecd5;
-    --sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --sans: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
     --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
     --wrap: 1120px;
     color-scheme: light;
@@ -437,3 +437,36 @@ h1 em, h2 em { font-style: normal; }
 .lapak-card .btn:hover { filter: brightness(1.08); color: var(--on); }
 .lapak-card:not(.is-paid) .btn { background: var(--white); color: var(--ct); }
 .lapak-card:not(.is-paid) .btn:hover { background: var(--t); }
+/* =========================================================
+   Halaman profesi: grid kartu berwarna
+   ========================================================= */
+.prof-head { padding: clamp(36px, 6vw, 64px) 0 clamp(28px, 4vw, 40px); border-bottom: 1px solid var(--line);
+    background: radial-gradient(120% 140% at 100% 0%, #fdf0d8 0%, rgba(253, 240, 216, 0) 55%), radial-gradient(90% 120% at 0% 100%, #e6f3ea 0%, rgba(230, 243, 234, 0) 60%), var(--paper); }
+.prof-head h1 { font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -.03em; margin-bottom: 10px; }
+.prof-head .lead { margin: 0; }
+.prof-count { display: inline-flex; gap: 8px; align-items: center; margin: 20px 0 0; padding: 7px 14px; border-radius: 99px; background: var(--white); border: 1px solid var(--line); font-size: .88rem; color: var(--ink-2); }
+.prof-count b { color: var(--ink); }
+.prof-wrap { padding-top: clamp(28px, 4vw, 40px); padding-bottom: clamp(56px, 8vw, 88px); }
+.prof-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+.prof { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 24px 22px 20px; border-radius: 16px; overflow: hidden;
+    background: var(--white); border: 1px solid var(--line); color: var(--ink); text-decoration: none;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.prof::before { content: ""; position: absolute; inset: 0 0 auto; height: 5px; background: var(--c); }
+.prof:hover { color: var(--ink); transform: translateY(-3px); border-color: var(--c); box-shadow: 0 16px 32px -18px rgba(0, 0, 0, .35); }
+.prof-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.prof-icon { width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center; background: var(--t); color: var(--c); transition: transform .18s ease; }
+.prof:hover .prof-icon { transform: rotate(-6deg) scale(1.05); }
+.prof-level { font-size: .74rem; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: #fdf3dc; color: #8a5a00; }
+.prof-level.is-easy { background: #e3f4ea; color: #1d7a45; }
+.prof h2 { margin: 0; font-size: 1.22rem; letter-spacing: -.015em; }
+.prof-sum { margin: 0; color: var(--ink-2); font-size: .92rem; line-height: 1.55; }
+.prof-meta { display: grid; gap: 8px; margin: 6px 0 4px; padding: 12px 14px; border-radius: 12px; background: var(--t); }
+.prof-meta div { display: grid; grid-template-columns: 112px 1fr; gap: 8px; align-items: baseline; }
+.prof-meta dt { font-size: .74rem; color: var(--ink-2); }
+.prof-meta dd { margin: 0; font-size: .88rem; font-weight: 700; display: grid; gap: 1px; }
+.prof-go { margin-top: auto; padding-top: 6px; font-weight: 700; font-size: .92rem; color: var(--c); }
+.prof-go span { display: inline-block; transition: transform .18s ease; }
+.prof:hover .prof-go span { transform: translateX(4px); }
+.prof-note { margin-top: 22px; font-size: .88rem; }
+@media (max-width: 520px) { .prof-meta div { grid-template-columns: 1fr; gap: 0; } }
+@media (prefers-reduced-motion: reduce) { .prof, .prof-icon, .prof-go span { transition: none; } }
