@@ -311,11 +311,17 @@ h1 em, h2 em { font-style: normal; }
 [hidden] { display: none !important; }
 
 /* Pembuka: papan jalur gelap, warna tiap step menyala di atasnya */
-.hero { --navy: #10173f; position: relative; padding: clamp(48px, 8vw, 88px) 0 0; color: #fff; overflow: hidden;
+/* Foto: Rui Silvestre di Unsplash (Unsplash License). */
+.hero { --navy: #1c1712; position: relative; padding: clamp(48px, 8vw, 88px) 0 0; color: #fff; overflow: hidden;
     background:
-        linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px) 0 0 / 44px 44px,
-        linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px) 0 0 / 44px 44px,
-        linear-gradient(160deg, #1a2468 0%, var(--navy) 62%); }
+        linear-gradient(90deg, rgba(24, 19, 14, .95) 0%, rgba(24, 19, 14, .86) 50%, rgba(24, 19, 14, .4) 80%, rgba(24, 19, 14, .15) 100%),
+        linear-gradient(0deg, rgba(24, 19, 14, .9) 0%, rgba(24, 19, 14, 0) 38%),
+        url("../images/hero-slow-living.jpg") 70% 55% / cover no-repeat, var(--navy); }
+@media (max-width: 760px) {
+    .hero { background:
+        linear-gradient(0deg, rgba(24, 19, 14, .95) 25%, rgba(24, 19, 14, .7) 70%, rgba(24, 19, 14, .55) 100%),
+        url("../images/hero-slow-living.jpg") 60% 50% / cover no-repeat, var(--navy); }
+}
 .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px;
     background: linear-gradient(90deg, #e0562c 0 14.28%, #e9a21a 0 28.57%, #2e9e5b 0 42.85%, #138a8a 0 57.14%, #2a3aa3 0 71.42%, #7a4bb5 0 85.71%, #d23b6e 0); }
 .hero .label { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; padding: 6px 12px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 99px; color: rgba(255, 255, 255, .85); background: rgba(255, 255, 255, .06); }
