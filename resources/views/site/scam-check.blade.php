@@ -4,62 +4,106 @@
 @section('description', 'Sepuluh pertanyaan singkat untuk mengecek apakah loker kerja dari rumah (WFH) yang kamu temukan berisiko penipuan.')
 
 @php
-$signs = [
-    [3, 'Diminta membayar sesuatu', 'Biaya pendaftaran, pelatihan, seragam, deposit, atau "aktivasi akun".'],
-    [3, 'Tugasnya like, subscribe, rating, atau "isi saldo"', 'Modus tugas berbayar: awalnya dibayar kecil, lalu diminta top-up.'],
-    [3, 'Diminta data sensitif di awal', 'PIN, OTP, foto KTP sambil selfie, atau login rekening sebelum ada kontrak.'],
-    [2, 'Gaji tidak masuk akal', 'Contoh: Rp500 ribu per hari untuk kerja satu jam tanpa keahlian.'],
-    [2, 'Dihubungi duluan oleh nomor asing', 'Lewat WhatsApp atau Telegram, padahal kamu tidak pernah melamar.'],
-    [2, 'Tidak ada interview sama sekali', 'Langsung "diterima" tanpa ditanya soal kemampuan atau pengalaman.'],
-    [1, 'Perusahaannya tidak bisa dilacak', 'Tidak ada situs resmi, LinkedIn, atau alamat yang jelas.'],
-    [1, 'Rekruter memakai email gratisan', 'Perusahaan resmi biasanya memakai domain sendiri (nama@perusahaan.com).'],
-    [1, 'Kamu didesak cepat memutuskan', '"Slot tinggal dua orang, putuskan dalam satu jam!"'],
-    [1, 'Deskripsi pekerjaannya kabur', 'Hanya "kerja santai dari HP", tanpa penjelasan tugas yang jelas.'],
-];
+    // [bobot, judul, penjelasan]. Bobot 3 = fatal, 2 = bahaya, 1 = waspada.
+    $signs = [
+        [3, 'Diminta membayar sesuatu', 'Biaya pendaftaran, pelatihan, seragam, deposit, atau "aktivasi akun".'],
+        [3, 'Tugasnya like, subscribe, rating, atau "isi saldo"', 'Modus tugas berbayar: awalnya dibayar kecil, lalu diminta top-up.'],
+        [3, 'Diminta data sensitif di awal', 'PIN, OTP, foto KTP sambil selfie, atau login rekening sebelum ada kontrak.'],
+        [2, 'Gaji tidak masuk akal', 'Contoh: Rp500 ribu per hari untuk kerja satu jam tanpa keahlian.'],
+        [2, 'Dihubungi duluan oleh nomor asing', 'Lewat WhatsApp atau Telegram, padahal kamu tidak pernah melamar.'],
+        [2, 'Tidak ada interview sama sekali', 'Langsung "diterima" tanpa ditanya soal kemampuan atau pengalaman.'],
+        [1, 'Perusahaannya tidak bisa dilacak', 'Tidak ada situs resmi, LinkedIn, atau alamat yang jelas.'],
+        [1, 'Rekruter memakai email gratisan', 'Perusahaan resmi biasanya memakai domain sendiri (nama@perusahaan.com).'],
+        [1, 'Kamu didesak cepat memutuskan', '"Slot tinggal dua orang, putuskan dalam satu jam!"'],
+        [1, 'Deskripsi pekerjaannya kabur', 'Hanya "kerja santai dari HP", tanpa penjelasan tugas yang jelas.'],
+    ];
+    $groups = [
+        3 => ['Tanda fatal', 'Satu saja sudah cukup untuk berhenti.'],
+        2 => ['Tanda bahaya', 'Sering muncul di loker penipuan.'],
+        1 => ['Perlu diwaspadai', 'Belum tentu penipuan, tapi cek lebih dulu.'],
+    ];
+    $steps = [
+        ['Hentikan komunikasi', 'Jangan transfer uang lagi, sekecil apa pun.'],
+        ['Simpan bukti', 'Tangkapan layar chat, nomor rekening, dan bukti transfer.'],
+        ['Hubungi bank', 'Minta pemblokiran rekening tujuan secepatnya.'],
+        ['Laporkan pelaku', 'Nomor rekening atau telepon pelaku ke situs resmi di bawah.'],
+        ['Amankan akun', 'Ganti password dan aktifkan verifikasi dua langkah.'],
+    ];
 @endphp
 
 @section('content')
-    <section class="page-head">
+    <section class="scam-head">
         <div class="wrap">
             <p class="crumbs"><a href="{{ route('home') }}">Roadmap</a> / Step 06</p>
-            <h1>Cek loker palsu</h1>
-            <p class="lead">Centang yang sesuai dengan loker yang kamu temukan. Hasilnya langsung muncul di bawah. Tidak ada data yang dikirim ke mana pun.</p>
+            <div class="scam-title">
+                <span class="scam-icon" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.3 8.3 8 9 4.7-.7 8-4.5 8-9V6z"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r=".6" fill="currentColor"/></svg></span>
+                <h1>Cek loker palsu</h1>
+            </div>
+            <p class="lead">Ragu dengan loker yang kamu temukan? Centang tanda yang sesuai, hasilnya langsung muncul.</p>
+            <ul class="scam-facts">
+                <li>10 pertanyaan</li>
+                <li>Kurang dari 1 menit</li>
+                <li>Tidak ada data yang dikirim</li>
+            </ul>
         </div>
     </section>
 
-    <section class="wrap" style="max-width:820px;padding-top:28px;padding-bottom:clamp(56px,8vw,88px)">
-        <div class="checker" id="checker">
-            @foreach ($signs as [$weight, $title, $desc])
-                <label>
-                    <input type="checkbox" data-weight="{{ $weight }}">
-                    <span><b>{{ $title }}</b><span>{{ $desc }}</span></span>
-                    <em @class(['w3' => $weight === 3])>{{ [1 => 'waspada', 2 => 'bahaya', 3 => 'fatal'][$weight] }}</em>
-                </label>
+    <section class="wrap scam-body">
+        <div class="scam-list" id="checker">
+            @foreach ($groups as $weight => [$gTitle, $gDesc])
+                <div class="scam-group" data-w="{{ $weight }}">
+                    <div class="scam-group-head"><h2>{{ $gTitle }}</h2><span>{{ $gDesc }}</span></div>
+                    @foreach (array_filter($signs, fn ($s) => $s[0] === $weight) as [$w, $title, $desc])
+                        <label class="sign">
+                            <input type="checkbox" data-weight="{{ $w }}">
+                            <span class="sign-box" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>
+                            <span class="sign-text"><b>{{ $title }}</b><span>{{ $desc }}</span></span>
+                        </label>
+                    @endforeach
+                </div>
             @endforeach
         </div>
 
-        <div class="verdict" id="verdict" data-level="ok" aria-live="polite">
-            <span class="verdict-score" id="score">0%</span>
-            <div><b id="v-title">Belum ada tanda bahaya yang dicentang.</b><p id="v-text">Tetap cocokkan link lamaran dengan situs resmi perusahaan sebelum mengirim data.</p></div>
-        </div>
+        <aside class="verdict" id="verdict" data-level="ok" aria-live="polite">
+            <div class="meter" id="meter" style="--p:0"><span id="score">0%</span></div>
+            <div class="verdict-text">
+                <p class="verdict-label">Tingkat risiko</p>
+                <b id="v-title">Belum ada tanda bahaya yang dicentang.</b>
+                <p id="v-text">Tetap cocokkan link lamaran dengan situs resmi perusahaan sebelum mengirim data.</p>
+                <button type="button" class="verdict-reset" id="reset" hidden>Ulangi</button>
+            </div>
+        </aside>
+    </section>
 
-        <div class="prose" style="margin-top:40px">
+    <section class="scam-help">
+        <div class="wrap">
             <h2>Kalau sudah terlanjur</h2>
-            <ol>
-                <li><strong>Hentikan komunikasi</strong> dan jangan transfer uang lagi, sekecil apa pun.</li>
-                <li><strong>Simpan bukti</strong>: tangkapan layar chat, nomor rekening, dan bukti transfer.</li>
-                <li><strong>Hubungi bank</strong> kamu untuk meminta pemblokiran rekening tujuan.</li>
-                <li><strong>Laporkan</strong> nomor rekening atau telepon pelaku ke <a href="https://cekrekening.id" target="_blank" rel="noopener">cekrekening.id</a> dan <a href="https://patrolisiber.id" target="_blank" rel="noopener">patrolisiber.id</a>.</li>
-                <li><strong>Ganti password</strong> dan aktifkan verifikasi dua langkah jika kamu sempat memberikan data login.</li>
+            <p class="lead">Jangan panik. Lakukan langkah ini secepatnya, berurutan.</p>
+            <ol class="help-steps">
+                @foreach ($steps as [$title, $desc])
+                    <li><span class="help-num">{{ $loop->iteration }}</span><b>{{ $title }}</b><span>{{ $desc }}</span></li>
+                @endforeach
             </ol>
+            <div class="report-links">
+                <span>Tempat melapor:</span>
+                <a href="https://cekrekening.id" target="_blank" rel="noopener">cekrekening.id ↗</a>
+                <a href="https://patrolisiber.id" target="_blank" rel="noopener">patrolisiber.id ↗</a>
+            </div>
         </div>
+    </section>
 
-        @if ($posts->isNotEmpty())
-            <h2 style="margin-top:40px">Bacaan terkait</h2>
+    @if ($posts->isNotEmpty())
+        <section class="wrap" style="padding-top:clamp(40px,6vw,64px)">
+            <h2 style="margin:0 0 18px">Bacaan terkait</h2>
             <div class="post-grid">@each('partials.post-card', $posts, 'post')</div>
-        @endif
+        </section>
+    @endif
 
-        <p style="margin-top:32px">Lebih aman memilih dari <a href="{{ route('vacancies.index') }}">loker yang sudah kami cek</a>.</p>
+    <section class="wrap" style="padding:32px 16px clamp(56px,8vw,88px)">
+        <a href="{{ route('vacancies.index') }}" class="scam-cta">
+            <span><b>Cari loker yang lebih aman</b>Lihat data loker remote yang sudah kami rangkum dari berbagai sumber.</span>
+            <span aria-hidden="true">→</span>
+        </a>
     </section>
 @endsection
 
@@ -68,6 +112,8 @@ $signs = [
 (function () {
     var boxes = document.querySelectorAll('#checker input');
     var verdict = document.getElementById('verdict');
+    var meter = document.getElementById('meter');
+    var reset = document.getElementById('reset');
     var max = 0;
     boxes.forEach(function (b) { max += +b.dataset.weight; });
     var levels = {
@@ -77,18 +123,21 @@ $signs = [
         bad: ['Sangat mungkin penipuan. Hentikan sekarang.', 'Perusahaan asli tidak meminta uang, top-up, atau OTP. Ikuti langkah di bawah.']
     };
     function update() {
-        var score = 0, critical = false;
+        var score = 0, critical = false, any = false;
         boxes.forEach(function (b) {
-            if (b.checked) { score += +b.dataset.weight; if (+b.dataset.weight === 3) critical = true; }
+            if (b.checked) { any = true; score += +b.dataset.weight; if (+b.dataset.weight === 3) critical = true; }
         });
         var level = critical || score >= 5 ? 'bad' : score >= 3 ? 'warn' : score > 0 ? 'low' : 'ok';
         var pct = Math.min(100, Math.round(score / max * 100 * (critical ? 2.2 : 1.6)));
-        verdict.dataset.level = level === 'low' ? 'ok' : level;
+        verdict.dataset.level = level;
+        meter.style.setProperty('--p', pct);
         document.getElementById('score').textContent = pct + '%';
         document.getElementById('v-title').textContent = levels[level][0];
         document.getElementById('v-text').textContent = levels[level][1];
+        reset.hidden = !any;
     }
     boxes.forEach(function (b) { b.addEventListener('change', update); });
+    reset.addEventListener('click', function () { boxes.forEach(function (b) { b.checked = false; }); update(); });
 })();
 </script>
 @endpush
