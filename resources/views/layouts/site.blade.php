@@ -41,15 +41,16 @@
                 @foreach ($nav as [$pattern, $route, $label])
                     <a href="{{ route($route) }}" @class(['is-active' => request()->routeIs($pattern)])>{{ $label }}</a>
                 @endforeach
-                <a href="{{ route('products.index') }}" class="btn btn--sm">Starter kit</a>
+                <a href="{{ route('products.index') }}" class="treasure"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><span>Starter kit</span><em>Ada gratis</em></a>
             </nav>
+            <a href="{{ route('products.index') }}" class="treasure treasure--m"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><span>Starter kit</span></a>
             <details class="menu">
                 <summary>Menu</summary>
                 <div class="menu-panel">
                     @foreach ($nav as [$pattern, $route, $label])
                         <a href="{{ route($route) }}">{{ $label }}</a>
                     @endforeach
-                    <a href="{{ route('products.index') }}" class="btn">Starter kit</a>
+                    <a href="{{ route('products.index') }}" class="treasure"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><span>Starter kit</span><em>Ada gratis</em></a>
                 </div>
             </details>
         </div>
