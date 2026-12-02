@@ -58,7 +58,7 @@
                                     @foreach ($step->products as $product)
                                         <div @class(['lapak-card', 'is-paid' => $product->price > 0])>
                                             <div class="lapak-top">
-                                                <span class="lapak-badge">{{ $product->badge ?: ($product->price > 0 ? 'Premium' : 'Gratis') }}</span>
+                                                @if ($product->badge)<span class="lapak-badge">{{ $product->badge }}</span>@else<span></span>@endif
                                                 <span class="lapak-price">{{ $product->price_label }}@if ($product->compare_price_label) <s>{{ $product->compare_price_label }}</s>@endif</span>
                                             </div>
                                             <a href="{{ route('products.show', $product) }}" class="lapak-name">{{ $product->name }}</a>
