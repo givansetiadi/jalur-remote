@@ -16,13 +16,8 @@ class SiteController extends Controller
 {
     public function home()
     {
-        $paths = LearningPath::published()->get();
-
         return view('site.home', [
-            'steps' => RoadmapStep::published()->with(['activities.path', 'products'])->get(),
-            'paths' => $paths,
-            'vacancies' => Vacancy::open()->orderByDesc('is_verified')->latest('published_at')->take(4)->get(),
-            'openCount' => Vacancy::open()->count(),
+            'steps' => RoadmapStep::published()->with(['activities', 'products'])->get(),
             'testimonials' => Testimonial::published()->take(6)->get(),
         ]);
     }

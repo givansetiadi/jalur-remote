@@ -46,44 +46,37 @@ class SiteTest extends TestCase
         $this->assertSame(7, RoadmapStep::count());
 
         $response = $this->get('/')->assertOk()
-            ->assertSee('Self Discovery')->assertSee('Remote Professional')
-            ->assertSee('Remote Readiness Assessment')
-            ->assertSee('Customer Support Remote')
-            // Poin berisi judul + penjelasan, bukan checklist.
-            ->assertSee('Kamu tidak mulai dari nol')
-            ->assertSee('<strong>bisa kamu kerjakan</strong>', false)
-            ->assertDontSee('type="checkbox"', false);
+            ->assertSee('Kenali dirimu')->assertSee('Bertahan dan naik level')
+            ->assertSee('Cek level bahasa Inggrismu lewat tes gratis EF SET')
+            ->assertSee('Lihat loker remote');
+
+        // Ringkas: tidak ada formulir, pilihan, atau checklist yang harus diisi pengunjung.
+        $html = $response->getContent();
+        foreach (['<form id="assess', 'type="radio"', 'type="checkbox"', 'data-tab='] as $needle) {
+            $this->assertStringNotContainsString($needle, $html);
+        }
 
         // Produk tampil sebagai lapak di step yang ditentukan.
-        $html = $response->getContent();
         $step5 = substr($html, strpos($html, 'id="step-5"'), strpos($html, 'id="step-6"') - strpos($html, 'id="step-5"'));
         $this->assertStringContainsString('Starter Kit Lamaran Remote', $step5);
-
-        // Tips khusus profesi tampil sebagai tab.
-        $this->assertStringContainsString('data-tab="web-developer"', $html);
-        $this->assertStringContainsString('Yang perlu dikuasai web developer', $html);
     }
 
     public function test_admin_can_edit_roadmap_step(): void
     {
         $this->actingAs(User::factory()->create());
         $step = RoadmapStep::where('number', 3)->first();
-        $dev = LearningPath::where('slug', 'web-developer')->first();
 
         $this->get(route('admin.roadmap.index'))->assertOk()->assertSee('Skill Development');
-        $this->get(route('admin.roadmap.edit', $step))->assertOk()->assertSee('## Belajar secukupnya, lalu langsung praktik');
+        $this->get(route('admin.roadmap.edit', $step))->assertOk()->assertSee('Kuasai Google Workspace, Slack, dan Zoom');
 
         $this->put(route('admin.roadmap.update', $step), [
             'label' => 'Skill Development', 'title' => 'Bangun skill', 'goal' => 'Tujuan baru', 'output' => 'Rencana belajar',
-            'general' => "## Poin satu\nPenjelasan **satu**.\n\n## Poin dua\nPenjelasan dua.",
-            'path' => [$dev->id => "## Belajar Docker\nPakai container."], 'is_published' => 1,
+            'points' => "- Poin satu\nPoin dua\n\nPoin dua", 'is_published' => 1,
         ])->assertRedirect();
 
         $step->refresh()->load('activities');
-        $this->assertSame(['Poin satu', 'Poin dua', 'Belajar Docker'], $step->activities->pluck('text')->all());
-        $this->assertSame('Penjelasan **satu**.', $step->activities->first()->body);
-        $this->assertSame($dev->id, $step->activities->last()->learning_path_id);
-        $this->get('/')->assertSee('Bangun skill')->assertSee('<strong>satu</strong>', false)->assertSee('Pakai container.');
+        $this->assertSame(['Poin satu', 'Poin dua'], $step->activities->pluck('text')->all());
+        $this->get('/')->assertSee('Bangun skill')->assertSee('Poin satu');
     }
 
     public function test_trust_sections_only_show_real_content(): void
