@@ -9,7 +9,7 @@
         <div class="wrap">
             <p class="crumbs"><a href="{{ route('home') }}">Roadmap</a> / Step 06</p>
             <h1>Loker remote</h1>
-            <p class="lead">Loker bercap <span class="stamp" style="vertical-align:middle;margin:0 2px"><b>Dicek</b></span> sudah kami cocokkan dengan situs resmi perusahaan. Perusahaan yang asli tidak pernah meminta biaya dari pelamar.</p>
+            <p class="lead">Rangkuman loker dari beberapa sumber, yang sudah kita rangkum dan update. Silakan dicek, barangkali ada jodohnya temen-temen semuanya.</p>
         </div>
     </section>
 
