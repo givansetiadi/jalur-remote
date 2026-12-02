@@ -7,7 +7,7 @@
 
     <div class="table-wrap">
         <table>
-            <thead><tr><th>Step</th><th>Judul</th><th>Output</th><th>Aktivitas</th><th>Status</th><th></th></tr></thead>
+            <thead><tr><th>Step</th><th>Judul</th><th>Output</th><th>Poin</th><th>Status</th><th></th></tr></thead>
             <tbody>
                 @foreach ($steps as $s)
                     <tr>

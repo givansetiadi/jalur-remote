@@ -2,14 +2,19 @@
 
 namespace App\Models;
 
+use App\Support\Markdown;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * Satu poin penting di sebuah step roadmap: judul (text) + penjelasan (body).
+ * learning_path_id terisi bila poin ini khusus untuk satu profesi.
+ */
 class RoadmapActivity extends Model
 {
     public $timestamps = false;
 
-    protected $fillable = ['roadmap_step_id', 'learning_path_id', 'text', 'sort_order'];
+    protected $fillable = ['roadmap_step_id', 'learning_path_id', 'text', 'body', 'sort_order'];
 
     public function step(): BelongsTo
     {
@@ -21,12 +26,8 @@ class RoadmapActivity extends Model
         return $this->belongsTo(LearningPath::class, 'learning_path_id');
     }
 
-    /**
-     * Kunci progres di browser pengunjung. Berbasis teks (bukan id) supaya progres tetap ada
-     * walau admin menyimpan ulang daftar aktivitas; hanya teks yang diubah yang progresnya mulai ulang.
-     */
-    public function getKeyCodeAttribute(): string
+    public function getBodyHtmlAttribute(): string
     {
-        return substr(md5($this->roadmap_step_id.'|'.$this->learning_path_id.'|'.trim($this->text)), 0, 12);
+        return Markdown::render($this->body);
     }
 }

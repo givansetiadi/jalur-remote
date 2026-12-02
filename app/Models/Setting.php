@@ -11,7 +11,7 @@ class Setting extends Model
         'site_name' => 'Jalur Remote',
         'tagline' => 'Panduan menjadi remote worker',
         'hero_title' => 'Panduan menjadi remote worker, dari nol sampai bekerja.',
-        'hero_subtitle' => 'Tujuh langkah berurutan, dari mengenali potensi diri sampai punya karier remote yang stabil. Centang yang sudah kamu kerjakan, lewati yang sudah kamu kuasai. Gratis dan tanpa daftar.',
+        'hero_subtitle' => 'Tujuh langkah berurutan, dari mengenali potensi diri sampai punya karier remote yang stabil. Setiap langkah berisi hal yang perlu kamu tahu, contoh nyata, dan sumber belajar gratis.',
         'lynk_url' => 'https://lynk.id/',
         'threads_url' => 'https://www.threads.net/',
         'instagram_url' => '',

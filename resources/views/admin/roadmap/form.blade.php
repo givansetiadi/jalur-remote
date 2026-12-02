@@ -38,9 +38,9 @@
                 <textarea id="description" name="description" style="min-height:80px;font-family:inherit">{{ old('description', $step->description) }}</textarea>
             </div>
             <div class="field">
-                <label for="general">Aktivitas untuk semua profesi (satu per baris)</label>
-                <textarea id="general" name="general" style="min-height:200px">{{ old('general', $general) }}</textarea>
-                <div class="hint">Setiap baris menjadi satu checklist. Mengubah teks sebuah baris akan mengulang progres pengunjung untuk baris itu saja.</div>
+                <label for="general">Poin penting (untuk semua profesi)</label>
+                <textarea id="general" name="general" class="tall">{{ old('general', $general) }}</textarea>
+                <div class="md-help">Setiap baris yang diawali <code>## </code> menjadi <b>satu poin</b> (judulnya). Tulis penjelasan di bawahnya. Di dalam penjelasan boleh pakai <code>**tebal**</code>, <code>- daftar</code>, dan <code>[teks](https://link)</code>.</div>
             </div>
             <div class="field">
                 <label for="materials">Materi & resource</label>
@@ -55,12 +55,12 @@
                 <button class="btn" style="justify-content:center">Simpan</button>
             </div>
             <div class="card">
-                <h2 style="margin:0">Aktivitas khusus profesi</h2>
-                <div class="hint" style="font-size:.8rem;color:var(--muted)">Hanya muncul bila pengunjung memilih profesi tersebut. Kosongkan bila tidak perlu.</div>
+                <h2 style="margin:0">Poin khusus profesi</h2>
+                <div class="hint" style="font-size:.8rem;color:var(--muted)">Tampil sebagai tab profesi di step ini. Format sama: <code>## Judul</code> lalu penjelasan. Kosongkan bila tidak perlu.</div>
                 @foreach ($paths as $p)
                     <div class="field">
                         <label for="path-{{ $p->id }}">{{ $p->title }}</label>
-                        <textarea id="path-{{ $p->id }}" name="path[{{ $p->id }}]" style="min-height:90px">{{ old('path.'.$p->id, $perPath[$p->id] ?? '') }}</textarea>
+                        <textarea id="path-{{ $p->id }}" name="path[{{ $p->id }}]" style="min-height:110px">{{ old('path.'.$p->id, $perPath[$p->id] ?? '') }}</textarea>
                     </div>
                 @endforeach
             </div>
