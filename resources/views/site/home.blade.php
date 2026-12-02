@@ -56,12 +56,17 @@
                             @if ($step->products->isNotEmpty())
                                 <div class="lapak">
                                     @foreach ($step->products as $product)
-                                        <div class="lapak-item">
-                                            <a href="{{ route('products.show', $product) }}" class="lapak-name">{{ $product->name }}</a>
-                                            <div class="lapak-buy">
-                                                @include('partials.price')
-                                                <a href="{{ route('products.buy', $product) }}" class="btn btn--sm" target="_blank" rel="noopener">{{ $product->price > 0 ? 'Beli' : 'Ambil' }} ↗</a>
+                                        <div @class(['lapak-card', 'is-paid' => $product->price > 0])>
+                                            <div class="lapak-top">
+                                                <span class="lapak-badge">{{ $product->badge ?: ($product->price > 0 ? 'Premium' : 'Gratis') }}</span>
+                                                <span class="lapak-price">{{ $product->price_label }}@if ($product->compare_price_label) <s>{{ $product->compare_price_label }}</s>@endif</span>
                                             </div>
+                                            <a href="{{ route('products.show', $product) }}" class="lapak-name">{{ $product->name }}</a>
+                                            @if ($product->tagline)<p>{{ $product->tagline }}</p>@endif
+                                            @if ($product->features)
+                                                <ul>@foreach (array_slice($product->features, 0, 4) as $f)<li>{{ $f }}</li>@endforeach</ul>
+                                            @endif
+                                            <a href="{{ route('products.buy', $product) }}" class="btn btn--block" target="_blank" rel="noopener">{{ $product->price > 0 ? 'Beli '.$product->price_label : 'Ambil gratis' }} ↗</a>
                                         </div>
                                     @endforeach
                                 </div>

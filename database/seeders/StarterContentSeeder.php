@@ -31,6 +31,13 @@ class StarterContentSeeder extends Seeder
                 'price' => 0, 'compare_price' => null, 'badge' => 'Gratis', 'is_featured' => false, 'sort_order' => 0,
                 'description' => "Step 01 dari 7 langkah jadi remote worker, dalam bentuk ebook.\n\n## Isinya\n- Cara mengubah pengalaman sehari-hari menjadi skill yang dicari perekrut\n- Tabel level bahasa Inggris dan peluang kerjanya\n- Cek modal teknis sebelum melamar\n- Kerja tetap, freelance, atau sampingan: mana yang cocok\n- Kuis minat dan Kartu Arah Karier\n\n> Gratis. Ambil di lynk.id, file langsung dikirim ke email kamu.",
             ],
+            'ebook-kenali-dirimu-lengkap' => [
+                'name' => 'Ebook Kenali Dirimu: Edisi Lengkap',
+                'tagline' => 'Audit diri 6 lensa untuk menemukan profesi remote yang paling masuk akal kamu kejar.',
+                'features' => ['41 halaman, 4 lembar kerja, 3 asesmen berskor', 'Kuis minat karier RIASEC 24 soal', '8 profil profesi remote + matriks kecocokan', 'Rencana aksi 30 hari'],
+                'price' => 29000, 'compare_price' => null, 'badge' => 'Edisi Lengkap', 'is_featured' => false, 'sort_order' => 1,
+                'description' => "Versi lengkap dari ebook gratis Kenali Dirimu, untuk kamu yang ingin arah karier remote yang benar-benar dipikirkan, bukan tebakan.\n\n## Isinya\n- **Peta medan**: 4 bentuk kerja remote, mitos vs fakta, apa yang dicari perusahaan, dan tantangan nyatanya\n- **Audit diri 6 lensa**: pengalaman, skill, minat (kuis RIASEC), kecocokan dengan kerja remote, bahasa Inggris (standar CEFR), serta modal teknis, waktu, dan keuangan\n- **Sintesis**: 8 profil profesi remote, matriks kecocokan, 2 studi kasus, Kartu Arah Karier, dan rencana 30 hari\n\n## Disusun dari data\nMengacu pada EF English Proficiency Index 2025, standar CEFR dari Council of Europe, model minat karier Holland (RIASEC), riset tentang skill kerja remote, dan contoh syarat dari lowongan nyata. Semua sumber dicantumkan di halaman referensi.\n\n> Format PDF A5, nyaman dibaca di HP dan bisa dicetak. File langsung dikirim ke email setelah pembayaran di lynk.id.",
+            ],
             'checklist-cv-remote' => [
                 'name' => 'Checklist CV Remote (Gratis)',
                 'tagline' => 'Cek CV kamu dalam 10 menit sebelum kirim lamaran ke perusahaan remote.',

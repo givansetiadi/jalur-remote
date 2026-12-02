@@ -59,6 +59,13 @@ class SiteTest extends TestCase
         // Produk tampil sebagai lapak di step yang ditentukan.
         $step5 = substr($html, strpos($html, 'id="step-5"'), strpos($html, 'id="step-6"') - strpos($html, 'id="step-5"'));
         $this->assertStringContainsString('Starter Kit Lamaran Remote', $step5);
+
+        // Step 1: ebook gratis dan edisi lengkap Rp29.000 berdampingan.
+        $step1 = substr($html, strpos($html, 'id="step-1"'), strpos($html, 'id="step-2"') - strpos($html, 'id="step-1"'));
+        $this->assertStringContainsString('Ebook Kenali Dirimu (Gratis)', $step1);
+        $this->assertStringContainsString('Ebook Kenali Dirimu: Edisi Lengkap', $step1);
+        $this->assertStringContainsString('Beli Rp29.000', $step1);
+        $this->assertStringContainsString('Ambil gratis', $step1);
     }
 
     public function test_admin_can_edit_roadmap_step(): void

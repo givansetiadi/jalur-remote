@@ -33,7 +33,7 @@ class RoadmapSeeder extends Seeder
         }
 
         // Tempelkan produk awal ke step yang relevan (hanya bila belum diatur admin).
-        foreach (['ebook-kenali-dirimu' => 1, 'checklist-cv-remote' => 5, 'starter-kit-cv-remote' => 5, 'bank-jawaban-interview' => 5, 'database-loker-remote' => 6] as $slug => $n) {
+        foreach (['ebook-kenali-dirimu' => 1, 'ebook-kenali-dirimu-lengkap' => 1, 'checklist-cv-remote' => 5, 'starter-kit-cv-remote' => 5, 'bank-jawaban-interview' => 5, 'database-loker-remote' => 6] as $slug => $n) {
             Product::where('slug', $slug)->whereNull('roadmap_step')->update(['roadmap_step' => $n]);
         }
     }
