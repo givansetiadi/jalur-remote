@@ -13,8 +13,17 @@
     <section class="hero">
         <div class="wrap">
             <p class="label">{{ $site['tagline'] }}</p>
-            <h1>{{ $site['hero_title'] }}</h1>
+            @php
+                // Dua kata terakhir judul diberi warna.
+                $words = preg_split('/\s+/', trim($site['hero_title']));
+                $tail = count($words) > 2 ? array_splice($words, -2) : [];
+            @endphp
+            <h1>{{ implode(' ', $words) }}@if ($tail) <span class="hl">{{ implode(' ', $tail) }}</span>@endif</h1>
             <p class="lead">{{ $site['hero_subtitle'] }}</p>
+            <div class="hero-cta">
+                <a href="#step-1" class="btn">Mulai dari Step 01 ↓</a>
+                <a href="{{ route('vacancies.index') }}" class="btn btn--ghost">Lihat loker remote</a>
+            </div>
 
             <nav class="metro" aria-label="Peta 7 step">
                 @foreach ($steps as $step)
