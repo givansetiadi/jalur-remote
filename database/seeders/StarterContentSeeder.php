@@ -353,13 +353,13 @@ Banyak yang mengira kerja remote hanya untuk programmer atau orang yang jago bah
 
 ## Langkah yang disarankan
 1. **Pilih satu profesi dulu.** Fokus lebih cepat membuahkan hasil.
-2. **Ikuti jalur belajarnya** (ada di menu Jalur Belajar).
+2. **Ikuti langkah belajarnya** (ada di menu Profesi).
 3. **Buat portofolio kecil**, bahkan dari proyek latihan.
 4. **Siapkan CV yang ramah ATS.**
 5. **Lamar 5 loker per minggu yang benar-benar cocok**, masing-masing dengan cover letter yang disesuaikan.
 
 ## Berapa lama sampai dapat kerja?
-Rata-rata 1–3 bulan kalau konsisten. Yang membedakan bukan bakat, tapi ketekunan memperbaiki lamaran setiap kali ditolak.
+Tidak ada angka pasti. Bergantung pada profesi, kesiapan portofolio, dan seberapa rutin kamu melamar. Yang paling membedakan biasanya bukan bakat, tapi ketekunan memperbaiki lamaran setiap kali ditolak.
 MD,
             ],
             'cv-ats-friendly-untuk-loker-remote' => [
@@ -407,6 +407,319 @@ Selain daftar loker di situs ini, berikut tempat lain yang layak kamu pantau.
 1. Buat **alert** dengan kata kunci posisi incaranmu
 2. Lamar di hari pertama loker tayang
 3. Tetap waspada: situs besar pun kadang disusupi loker palsu
+MD,
+            ],
+            'pertanyaan-interview-kerja-remote' => [
+                'title' => 'Pertanyaan Interview Kerja Remote dan Cara Menjawabnya',
+                'category' => 'interview',
+                'excerpt' => 'Pertanyaan yang hampir selalu muncul di interview kerja remote, plus kerangka jawaban yang rapi.',
+                'body' => <<<'MD'
+Interview kerja remote mirip interview biasa, tapi ada satu hal yang selalu dicari: **apakah kamu bisa dipercaya bekerja tanpa diawasi**. Hampir semua pertanyaan mengarah ke sana.
+
+## 1. "Kenapa kamu ingin kerja remote?"
+Hindari jawaban yang hanya soal dirimu ("biar tidak macet", "biar bisa santai"). Arahkan ke cara kerjamu.
+
+> Contoh: *"Saya paling produktif saat bisa mengatur fokus sendiri. Saya terbiasa mencatat target harian dan melaporkan progres tanpa harus ditanya."*
+
+## 2. "Bagaimana kamu mengatur waktu tanpa atasan di sebelahmu?"
+Sebutkan sistem yang nyata, bukan sifat. Misalnya: daftar tugas harian, jam kerja tetap, dan laporan singkat di akhir hari.
+
+## 3. "Ceritakan saat kamu menghadapi masalah sulit"
+Pakai kerangka **STAR**:
+- **Situation**: situasinya apa
+- **Task**: tugasmu apa
+- **Action**: apa yang kamu lakukan
+- **Result**: hasilnya apa
+
+Pengalaman organisasi, jualan online, atau proyek kuliah boleh dipakai. Yang dinilai cara berpikirmu.
+
+## 4. "Tools apa yang biasa kamu pakai?"
+Sebutkan yang memang pernah kamu pakai: Google Docs dan Sheets, Zoom atau Google Meet, Trello atau Notion, Slack. Jangan mengaku mahir kalau baru sekali coba.
+
+## 5. "Kamu ada pertanyaan untuk kami?"
+Selalu siapkan 2 pertanyaan. Contoh:
+- Bagaimana tim berkomunikasi sehari-hari?
+- Seperti apa ukuran sukses di 3 bulan pertama?
+
+## Cek teknis sebelum mulai
+- Tes kamera dan mikrofon 15 menit sebelumnya
+- Pastikan internet stabil, siapkan hotspot cadangan
+- Latar belakang rapi dan cahaya dari depan
+- Cek zona waktu jadwalnya dua kali
+MD,
+            ],
+            'interview-bahasa-inggris-untuk-pemula' => [
+                'title' => 'Interview Bahasa Inggris untuk Pemula: Persiapan 7 Hari',
+                'category' => 'interview',
+                'excerpt' => 'Belum lancar bahasa Inggris tapi dapat panggilan interview? Ini persiapan seminggu yang realistis.',
+                'body' => <<<'MD'
+Kamu tidak perlu terdengar seperti penutur asli. Yang dinilai: **jelas, sopan, dan bisa dimengerti**. Persiapan seminggu sudah cukup untuk membuat perbedaan besar.
+
+## Hari 1–2: Siapkan cerita perkenalan
+Tulis perkenalan 60 detik: siapa kamu, pengalaman yang relevan, dan kenapa tertarik dengan posisinya. Baca keras-keras sampai hafal alurnya, bukan hafal kata per kata.
+
+## Hari 3–4: Latih 5 pertanyaan umum
+- *Tell me about yourself.*
+- *Why do you want this job?*
+- *Why do you want to work remotely?*
+- *What is your biggest strength?*
+- *Do you have any questions for us?*
+
+Rekam jawabanmu di HP, lalu dengarkan ulang. Perbaiki bagian yang terlalu panjang.
+
+## Hari 5: Kalimat penyelamat
+Hafalkan kalimat untuk situasi canggung:
+- *"Sorry, could you repeat the question?"*
+- *"Let me think for a moment."*
+- *"What I mean is..."*
+- *"Could you clarify what you mean by...?"*
+
+Meminta pertanyaan diulang itu wajar dan jauh lebih baik daripada menjawab hal yang salah.
+
+## Hari 6: Simulasi
+Minta teman berperan sebagai pewawancara lewat video call. Kalau tidak ada, latihan dengan merekam diri sendiri.
+
+## Hari 7: Istirahat dan cek teknis
+Jangan belajar materi baru. Cek kamera, mikrofon, internet, dan zona waktu jadwal interview.
+
+## Sumber latihan gratis
+- [British Council LearnEnglish](https://learnenglish.britishcouncil.org)
+- [EF SET](https://www.efset.org) untuk mengukur levelmu
+MD,
+            ],
+            'mulai-freelance-dari-nol' => [
+                'title' => 'Mulai Freelance dari Nol: Dapat Klien Pertama',
+                'category' => 'freelance',
+                'excerpt' => 'Klien pertama adalah yang paling sulit. Ini cara realistis untuk mendapatkannya tanpa portofolio panjang.',
+                'body' => <<<'MD'
+Freelance berarti kamu menjual jasa per proyek, bukan bekerja sebagai karyawan tetap. Tantangan terbesarnya di awal: belum ada yang mengenalmu.
+
+## 1. Pilih satu jasa yang spesifik
+"Bisa desain, nulis, dan edit video" terdengar ragu-ragu. Lebih kuat: *"Desain feed Instagram untuk UMKM kuliner."* Spesifik membuat klien langsung paham.
+
+## 2. Buat 3 contoh karya
+Belum punya klien? Buat proyek latihan. Desain ulang feed brand yang kamu suka, tulis 3 artikel contoh, atau buat 1 video pendek. Tandai sebagai **proyek latihan**, jangan diaku sebagai pekerjaan klien.
+
+## 3. Mulai dari lingkaran terdekat
+Klien pertama sering datang dari orang yang sudah mengenalmu: teman yang punya usaha, UMKM di sekitar rumah, atau komunitas. Tawarkan dengan jelas apa yang kamu kerjakan dan berapa biayanya.
+
+## 4. Baru masuk ke platform
+Setelah punya contoh karya, buat profil di:
+- [Projects.co.id](https://projects.co.id) untuk klien Indonesia
+- [Upwork](https://www.upwork.com) atau [Fiverr](https://www.fiverr.com) untuk klien luar negeri
+
+Di platform, kirim proposal yang **membahas masalah klien**, bukan daftar kemampuanmu.
+
+## 5. Selalu pakai kesepakatan tertulis
+Sebelum mulai, tulis: lingkup kerja, jumlah revisi, tenggat, harga, dan cara pembayaran. Untuk proyek baru dengan klien baru, minta uang muka.
+
+## Yang perlu diingat
+Penghasilan freelance tidak tetap. Sisihkan sebagian setiap kali dibayar untuk bulan yang sepi.
+MD,
+            ],
+            'cara-menentukan-tarif-freelance' => [
+                'title' => 'Cara Menentukan Tarif Freelance Pertamamu',
+                'category' => 'freelance',
+                'excerpt' => 'Takut kemahalan, tapi juga tidak mau dibayar murah. Ini cara menghitung tarif yang masuk akal.',
+                'body' => <<<'MD'
+Salah satu pertanyaan yang paling sering muncul: "Aku harus pasang harga berapa?" Tidak ada angka yang benar untuk semua orang, tapi ada cara menghitungnya.
+
+## 1. Hitung kebutuhan bulananmu
+Jumlahkan kebutuhan hidup, internet, listrik, dan tabungan. Misalnya kebutuhanmu **X rupiah per bulan**.
+
+## 2. Hitung jam kerja yang benar-benar dibayar
+Freelancer tidak dibayar untuk semua jam kerjanya. Sebagian waktu habis untuk mencari klien, membalas pesan, dan revisi. Anggap hanya sekitar setengah jam kerjamu yang ditagihkan.
+
+## 3. Dapatkan tarif per jam
+**Tarif per jam = kebutuhan bulanan ÷ jam yang ditagihkan per bulan.**
+
+Contoh hitungan (ilustrasi): kebutuhan Rp4 juta, jam yang ditagihkan 80 jam per bulan, berarti tarif minimal sekitar Rp50 ribu per jam.
+
+## 4. Ubah jadi harga per proyek
+Klien biasanya lebih suka harga per proyek. Perkirakan berapa jam yang dibutuhkan, kalikan tarif per jam, lalu tambahkan cadangan untuk revisi.
+
+## 5. Cek harga pasar
+Lihat profil freelancer lain dengan jasa sejenis di platform yang kamu pakai. Posisikan dirimu di kisaran bawah-tengah saat masih baru, lalu naikkan setelah punya ulasan.
+
+## Kesalahan yang sering terjadi
+- **Revisi tanpa batas.** Tulis jumlah revisi di kesepakatan.
+- **Tidak minta uang muka.** Untuk klien baru, minta sebagian di depan.
+- **Tidak pernah menaikkan harga.** Tinjau tarifmu setiap beberapa bulan.
+MD,
+            ],
+            'tools-wajib-kerja-remote' => [
+                'title' => 'Tools Wajib untuk Kerja Remote (Semuanya Ada Versi Gratis)',
+                'category' => 'skill',
+                'excerpt' => 'Aplikasi yang hampir pasti kamu pakai di kerja remote, dan cara belajarnya sebelum diterima.',
+                'body' => <<<'MD'
+Perusahaan remote bekerja lewat aplikasi. Kalau kamu sudah terbiasa sebelum diterima, kamu terlihat jauh lebih siap saat interview.
+
+## Dokumen dan data
+- **Google Docs, Sheets, Drive**: menulis, mengolah data, dan berbagi file. Pelajari berbagi akses, komentar, dan riwayat versi.
+- **Microsoft Word dan Excel**: masih banyak dipakai, terutama untuk laporan.
+
+## Komunikasi
+- **Slack**: chat kerja per kanal. Biasakan menulis pesan yang lengkap dalam satu kali kirim.
+- **Zoom atau Google Meet**: meeting video. Pelajari berbagi layar dan merekam.
+- **Email**: tetap penting untuk komunikasi resmi.
+
+## Mengatur pekerjaan
+- **Trello**: papan tugas sederhana dengan kartu.
+- **Notion**: catatan, dokumentasi, dan daftar tugas dalam satu tempat.
+- **Google Calendar**: jadwal dan zona waktu.
+
+## Rekam layar
+- **Loom**: merekam layar sambil menjelaskan. Sangat berguna untuk menjelaskan sesuatu tanpa meeting.
+
+## Cara belajar paling cepat
+Pakai tools ini untuk proyek pribadimu. Contoh: catat rencana belajar di Notion, buat anggaran bulanan di Google Sheets, lalu rekam penjelasannya dengan Loom. Hasilnya bisa sekalian jadi portofolio kecil.
+
+> Saat menulis CV, sebutkan tools yang memang sudah kamu pakai di bagian **Skills**.
+MD,
+            ],
+            'belajar-bahasa-inggris-gratis-untuk-kerja-remote' => [
+                'title' => 'Belajar Bahasa Inggris Gratis untuk Kerja Remote',
+                'category' => 'skill',
+                'excerpt' => 'Fokus ke bahasa Inggris tertulis dulu. Ini sumber gratis dan rutinitas 20 menit sehari.',
+                'body' => <<<'MD'
+Di banyak posisi remote, kamu lebih sering **menulis** daripada berbicara: chat, email, dan laporan. Jadi mulailah dari menulis.
+
+## Ukur levelmu dulu
+Ikuti tes gratis di [EF SET](https://www.efset.org). Hasilnya memakai skala CEFR (A1 sampai C2) yang bisa kamu cantumkan di CV.
+
+## Sumber belajar gratis
+- [British Council LearnEnglish](https://learnenglish.britishcouncil.org): materi tata bahasa, menulis, dan mendengar
+- [Duolingo](https://www.duolingo.com): latihan kosakata harian
+- YouTube: cari video tentang *business English* atau *email writing*
+
+## Rutinitas 20 menit sehari
+1. **5 menit**: baca satu artikel pendek berbahasa Inggris di bidang profesimu
+2. **10 menit**: tulis satu balasan email latihan (keluhan pelanggan, minta tenggat tambahan, laporan progres)
+3. **5 menit**: catat 5 kosakata baru beserta contoh kalimatnya
+
+## Kalimat kerja yang sering dipakai
+- *"Thanks for the update."*
+- *"I'll get back to you by end of day."*
+- *"Could you share more details about...?"*
+- *"Just a quick reminder about..."*
+
+## Tidak harus sempurna
+Banyak orang diterima kerja remote dengan bahasa Inggris yang belum sempurna. Yang penting pesanmu jelas dan sopan.
+MD,
+            ],
+            'ditolak-berkali-kali-wajar' => [
+                'title' => 'Ditolak Berkali-kali Itu Wajar. Ini Cara Membacanya',
+                'category' => 'cerita',
+                'excerpt' => 'Penolakan bukan vonis. Kadang itu petunjuk bagian lamaran mana yang perlu diperbaiki.',
+                'body' => <<<'MD'
+Kalau kamu sudah melamar puluhan kali dan belum ada kabar, kamu tidak sendirian. Loker remote dilamar orang dari banyak kota, bahkan banyak negara. Persaingannya memang ketat.
+
+Penolakan memang tidak enak. Tapi pola penolakan bisa memberi tahu bagian mana yang perlu diperbaiki.
+
+## Tidak ada balasan sama sekali
+Biasanya masalah di **CV**. Mungkin tidak terbaca sistem ATS, atau tidak memakai kata kunci dari deskripsi loker. Coba format satu kolom dan sesuaikan isinya untuk setiap loker.
+
+## Sering lolos berkas, gagal di tes
+Skill teknisnya perlu dipertajam. Lihat lagi langkah belajar di halaman profesimu dan tambah latihan.
+
+## Sering sampai interview, lalu berhenti
+Cara bercerita yang perlu dilatih. Siapkan contoh pengalaman dengan kerangka STAR dan latih dengan rekaman.
+
+## Jaga dirimu juga
+- Batasi waktu mencari loker, misalnya 1–2 jam sehari
+- Catat lamaran di satu tabel supaya tidak terasa berantakan
+- Rayakan kemajuan kecil: lolos berkas, dapat balasan, selesai satu portofolio
+- Ceritakan ke orang yang kamu percaya
+
+Ditolak bukan berarti kamu tidak mampu. Seringnya, kamu hanya belum ketemu loker yang pas, atau lamaranmu belum menunjukkan kemampuanmu yang sebenarnya.
+MD,
+            ],
+            'sisi-kerja-remote-yang-jarang-dibahas' => [
+                'title' => 'Sisi Kerja Remote yang Jarang Dibahas',
+                'category' => 'cerita',
+                'excerpt' => 'Kerja dari rumah tidak selalu santai. Kenali tantangannya supaya kamu lebih siap.',
+                'body' => <<<'MD'
+Media sosial sering menampilkan kerja remote sebagai laptop di pinggir pantai. Kenyataannya lebih biasa, dan ada tantangan yang perlu kamu tahu sebelum memulainya.
+
+## Batas kerja dan istirahat jadi kabur
+Kantor ada di rumah, jadi pekerjaan mudah terbawa sampai malam. **Tetapkan jam kerja** dan matikan notifikasi kerja di luar jam itu.
+
+## Bisa terasa sepi
+Tidak ada obrolan di pantry atau makan siang bareng. Jadwalkan waktu bertemu teman, ikut komunitas, atau sesekali kerja dari kafe atau coworking space.
+
+## Zona waktu
+Kalau timmu di negara lain, meeting bisa jatuh di malam hari. Tanyakan soal ini sejak interview supaya tidak kaget.
+
+## Semua harus tertulis
+Kamu tidak bisa menoleh ke meja sebelah untuk bertanya. Biasakan menulis pertanyaan dan laporan dengan jelas dan lengkap.
+
+## Fasilitas kamu urus sendiri
+Internet, listrik, kursi yang nyaman, dan laptop biasanya jadi tanggunganmu. Hitung ini saat membandingkan tawaran gaji.
+
+## Tapi tetap layak dikejar
+Tidak ada waktu terbuang di perjalanan, waktu lebih fleksibel, dan kesempatan bekerja untuk perusahaan dari mana saja. Asal kamu tahu tantangannya dari awal, kamu bisa mengaturnya.
+MD,
+            ],
+            'cara-menulis-cover-letter-kerja-remote' => [
+                'title' => 'Cara Menulis Cover Letter untuk Kerja Remote',
+                'category' => 'cv',
+                'excerpt' => 'Cover letter singkat yang dibaca sampai habis: 3 paragraf, langsung ke inti.',
+                'body' => <<<'MD'
+Cover letter adalah surat pengantar lamaran. Untuk loker remote, cover letter yang baik itu **singkat dan spesifik**. Rekruter membaca banyak surat setiap hari.
+
+## Struktur 3 paragraf
+**1. Pembuka.** Sebut posisi yang kamu lamar dan satu alasan kamu cocok.
+
+**2. Bukti.** Satu atau dua pengalaman yang relevan dengan tugas di deskripsi loker. Pakai angka kalau ada.
+
+**3. Penutup.** Tunjukkan kesiapan kerja remote (jam kerja, tools, komunikasi) dan ajak lanjut ke interview.
+
+## Contoh singkat (ilustrasi)
+> *Dear Hiring Team,*
+>
+> *I'm applying for the Customer Support position. I enjoy solving customer problems through clear, friendly writing.*
+>
+> *At my previous role in an online shop, I handled customer chats every day and kept a simple log of common issues to speed up replies.*
+>
+> *I'm comfortable working remotely with Google Workspace and Slack, and I can work during your team's hours. I'd love to discuss how I can help your customers.*
+
+## Yang perlu dihindari
+- Menyalin isi CV kalimat per kalimat
+- Surat yang sama untuk semua loker
+- Lebih dari satu halaman
+- Salah menulis nama perusahaan (sering terjadi saat menyalin)
+
+> Template cover letter per profesi ada di **Starter Kit Lamaran Remote**.
+MD,
+            ],
+            'data-yang-tidak-boleh-dikirim-saat-melamar' => [
+                'title' => 'Data yang Tidak Boleh Kamu Kirim Saat Melamar Kerja',
+                'category' => 'keamanan',
+                'excerpt' => 'Melamar kerja tidak butuh PIN, OTP, atau foto KTP sambil selfie. Kenali batasnya.',
+                'body' => <<<'MD'
+Penipu sering menyamar sebagai rekruter untuk mengambil data pribadimu. Data itu bisa dipakai untuk pinjaman online atas namamu atau membobol rekeningmu.
+
+## Jangan pernah kirim
+- **Kode OTP** dalam bentuk apa pun
+- **PIN atau password** rekening, e-wallet, dan email
+- **Foto KTP sambil selfie** sebelum ada kontrak kerja yang jelas
+- **Foto kartu ATM** atau nomor kartu kredit
+- **Akses login** akun media sosial pribadimu
+
+## Yang wajar diminta saat melamar
+- CV dan portofolio
+- Nama, email, nomor telepon
+- Link LinkedIn atau contoh karya
+
+## Kapan data identitas boleh diberikan?
+Biasanya **setelah kamu menerima tawaran kerja resmi**: ada surat penawaran atau kontrak, email dari domain perusahaan, dan kamu sudah mengecek perusahaannya. Data seperti NPWP atau nomor rekening untuk gaji diminta di tahap ini.
+
+## Kalau terlanjur mengirim
+1. Ganti password akun terkait dan aktifkan verifikasi dua langkah
+2. Hubungi bank atau penyedia e-wallet
+3. Laporkan nomor pelaku ke [cekrekening.id](https://cekrekening.id) atau [patrolisiber.id](https://patrolisiber.id)
+
+> Ragu dengan sebuah loker? Pakai alat **Cek Loker Palsu** di situs ini.
 MD,
             ],
         ];

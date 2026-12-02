@@ -79,6 +79,14 @@ class SiteTest extends TestCase
         $this->get(route('products.index'))->assertSee('Data digenerate 2 Desember 2026');
     }
 
+    public function test_every_guide_category_has_articles(): void
+    {
+        foreach (array_keys(\App\Support\Options::POST_CATEGORIES) as $category) {
+            $this->assertGreaterThanOrEqual(2, Post::published()->where('category', $category)->count(), "Kategori {$category} masih kosong");
+            $this->get(route('posts.index', ['kategori' => $category]))->assertOk()->assertDontSee('Belum ada tulisan');
+        }
+    }
+
     public function test_vacancies_page_lists_data_packs(): void
     {
         // Contoh paket masih draft: belum tampil.
