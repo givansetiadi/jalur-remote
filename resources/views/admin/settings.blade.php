@@ -1,0 +1,47 @@
+@extends('layouts.admin')
+@section('title', 'Pengaturan')
+
+@section('content')
+    <div class="main-head"><h1>Pengaturan situs</h1></div>
+
+    @php
+        $fields = [
+            'Identitas' => [
+                ['site_name', 'Nama situs', 'text', 'Jalur Remote'],
+                ['tagline', 'Tagline', 'text', 'Teman belajar & cari kerja remote'],
+            ],
+            'Beranda' => [
+                ['hero_title', 'Judul besar', 'text', 'Kata "dari mana saja" otomatis diberi sorotan'],
+                ['hero_subtitle', 'Kalimat pembuka', 'textarea', ''],
+            ],
+            'Lapak & sosial media' => [
+                ['lynk_url', 'Link toko lynk.id', 'url', 'https://lynk.id/namakamu'],
+                ['threads_url', 'Threads', 'url', 'https://www.threads.net/@namakamu'],
+                ['instagram_url', 'Instagram', 'url', 'https://instagram.com/namakamu'],
+                ['whatsapp_url', 'Saluran WhatsApp', 'url', 'https://whatsapp.com/channel/...'],
+                ['contact_email', 'Email kontak', 'email', 'halo@domainkamu.com'],
+            ],
+        ];
+    @endphp
+
+    <form method="post" action="{{ route('admin.settings.update') }}" style="display:grid;gap:16px;max-width:760px">
+        @csrf @method('put')
+        @foreach ($fields as $group => $items)
+            <div class="card" style="display:grid;gap:14px">
+                <h2 style="margin:0">{{ $group }}</h2>
+                @foreach ($items as [$key, $label, $type, $placeholder])
+                    <div class="field">
+                        <label for="{{ $key }}">{{ $label }}</label>
+                        @if ($type === 'textarea')
+                            <textarea id="{{ $key }}" name="{{ $key }}" style="min-height:80px;font-family:inherit">{{ old($key, $values[$key] ?? '') }}</textarea>
+                        @else
+                            <input type="{{ $type }}" id="{{ $key }}" name="{{ $key }}" value="{{ old($key, $values[$key] ?? '') }}" placeholder="{{ $placeholder }}">
+                        @endif
+                        @error($key)<div class="error">{{ $message }}</div>@enderror
+                    </div>
+                @endforeach
+            </div>
+        @endforeach
+        <div><button class="btn">Simpan pengaturan</button></div>
+    </form>
+@endsection

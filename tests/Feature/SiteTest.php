@@ -1,0 +1,171 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\LearningPath;
+use App\Models\Post;
+use App\Models\Product;
+use App\Models\Setting;
+use App\Models\Subscriber;
+use App\Models\User;
+use App\Models\Vacancy;
+use Database\Seeders\DemoVacancySeeder;
+use Database\Seeders\StarterContentSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class SiteTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed([StarterContentSeeder::class, DemoVacancySeeder::class]);
+    }
+
+    public function test_public_pages_render(): void
+    {
+        $urls = [
+            route('home'), route('vacancies.index'), route('vacancies.index', ['kategori' => 'developer', 'tanpa_inggris' => 1]),
+            route('posts.index'), route('posts.index', ['kategori' => 'cv']), route('paths.index'), route('products.index'),
+            route('scam-check'), route('sitemap'),
+            route('vacancies.show', Vacancy::first()), route('posts.show', Post::first()),
+            route('paths.show', LearningPath::first()), route('products.show', Product::first()),
+        ];
+
+        foreach ($urls as $url) {
+            $this->get($url)->assertOk();
+        }
+    }
+
+    public function test_home_shows_content(): void
+    {
+        $this->get('/')
+            ->assertSee('Starter Kit Lamaran Remote')
+            ->assertSee('Customer Support Remote')
+            ->assertSee('Cara Membedakan Loker WFH Asli dan Penipuan');
+    }
+
+    public function test_closed_and_draft_vacancies_are_hidden(): void
+    {
+        $closed = Vacancy::first();
+        $closed->update(['deadline' => now()->subDay()]);
+        $draft = Vacancy::skip(1)->first();
+        $draft->update(['is_published' => false]);
+
+        $this->get(route('vacancies.index'))->assertDontSee($closed->title)->assertDontSee($draft->title);
+        $this->get(route('vacancies.show', $closed))->assertOk()->assertSee('sudah ditutup');
+        $this->get(route('vacancies.show', $draft))->assertNotFound();
+    }
+
+    public function test_scheduled_post_is_hidden(): void
+    {
+        $post = Post::first();
+        $post->update(['published_at' => now()->addDay()]);
+
+        $this->get(route('posts.index'))->assertDontSee($post->title);
+        $this->get(route('posts.show', $post))->assertNotFound();
+    }
+
+    public function test_buy_and_apply_redirect_and_count_clicks(): void
+    {
+        $product = Product::where('slug', 'starter-kit-cv-remote')->first();
+        $product->update(['lynk_url' => 'https://lynk.id/contoh/starter-kit']);
+        $this->get(route('products.buy', $product))->assertRedirect('https://lynk.id/contoh/starter-kit');
+        $this->assertSame(1, $product->fresh()->clicks);
+
+        // Tanpa link produk, jatuh ke link toko di pengaturan.
+        Setting::store(['lynk_url' => 'https://lynk.id/contoh']);
+        $this->get(route('products.buy', Product::where('slug', 'bank-jawaban-interview')->first()))->assertRedirect('https://lynk.id/contoh');
+
+        $vacancy = Vacancy::first();
+        $this->get(route('vacancies.apply', $vacancy))->assertRedirect($vacancy->apply_url);
+        $this->assertSame(1, $vacancy->fresh()->clicks);
+    }
+
+    public function test_subscribe(): void
+    {
+        $this->post(route('subscribe'), ['email' => 'Teman@Contoh.com', 'interest' => 'mulai'])->assertRedirect();
+        $this->post(route('subscribe'), ['email' => 'teman@contoh.com', 'name' => 'Teman'])->assertRedirect();
+
+        $this->assertSame(1, Subscriber::count());
+        $this->assertSame('Teman', Subscriber::first()->name);
+        $this->post(route('subscribe'), ['email' => 'bukan-email'])->assertSessionHasErrors('email');
+    }
+
+    public function test_markdown_strips_unsafe_html(): void
+    {
+        $post = Post::first();
+        $post->update(['body' => "Halo <script>alert(1)</script>\n\n[klik](javascript:alert(1))"]);
+
+        $this->get(route('posts.show', $post))->assertDontSee('<script>alert(1)</script>', false)->assertDontSee('javascript:alert', false);
+    }
+
+    public function test_admin_requires_login(): void
+    {
+        $this->get(route('admin.dashboard'))->assertRedirect(route('admin.login'));
+        $this->get(route('admin.login'))->assertOk();
+    }
+
+    public function test_admin_login_and_pages(): void
+    {
+        $user = User::factory()->create(['password' => 'rahasia123']);
+        $this->post(route('admin.login'), ['email' => $user->email, 'password' => 'salah'])->assertSessionHasErrors('email');
+        $this->post(route('admin.login'), ['email' => $user->email, 'password' => 'rahasia123'])->assertRedirect(route('admin.dashboard'));
+
+        $pages = [
+            route('admin.dashboard'), route('admin.vacancies.index'), route('admin.vacancies.create'),
+            route('admin.vacancies.create', ['dari' => Vacancy::first()->slug]), route('admin.vacancies.edit', Vacancy::first()),
+            route('admin.posts.index'), route('admin.posts.create'), route('admin.posts.edit', Post::first()),
+            route('admin.products.index'), route('admin.products.create'), route('admin.products.edit', Product::first()),
+            route('admin.paths.index'), route('admin.paths.create'), route('admin.paths.edit', LearningPath::first()),
+            route('admin.settings.edit'), route('admin.subscribers.index'), route('admin.subscribers.export'),
+        ];
+        foreach ($pages as $url) {
+            $this->get($url)->assertOk();
+        }
+    }
+
+    public function test_admin_crud(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        $this->post(route('admin.vacancies.store'), [
+            'title' => 'Customer Support Malam', 'company' => 'PT Uji', 'category' => 'customer-support', 'job_type' => 'full-time',
+            'scope' => 'indonesia', 'level' => 'pemula', 'description' => 'Membalas chat.', 'apply_url' => 'https://uji.com/karir',
+            'is_published' => 1, 'is_verified' => 1,
+        ])->assertRedirect();
+        $vacancy = Vacancy::where('company', 'PT Uji')->first();
+        $this->assertSame('customer-support-malam', $vacancy->slug);
+        $this->assertTrue($vacancy->is_verified);
+        $this->get(route('vacancies.index'))->assertSee('Customer Support Malam');
+
+        $this->post(route('admin.vacancies.store'), [
+            'title' => 'X', 'company' => 'Y', 'category' => 'customer-support', 'job_type' => 'full-time', 'scope' => 'indonesia',
+            'level' => 'pemula', 'description' => 'Z', 'apply_url' => 'javascript:alert(1)',
+        ])->assertSessionHasErrors('apply_url');
+
+        $this->post(route('admin.posts.store'), ['title' => 'Tips Baru', 'category' => 'cv', 'body' => '## Halo', 'is_published' => 1])->assertRedirect();
+        $this->get(route('posts.show', 'tips-baru'))->assertOk()->assertSee('<h2>Halo</h2>', false);
+
+        $this->post(route('admin.products.store'), [
+            'name' => 'Paket Baru', 'price' => 25000, 'features_text' => "- Satu\nDua\n\n", 'is_published' => 1, 'is_featured' => 1,
+        ])->assertRedirect();
+        $product = Product::where('name', 'Paket Baru')->first();
+        $this->assertSame(['Satu', 'Dua'], $product->features);
+        $this->assertSame(1, Product::where('is_featured', true)->count());
+
+        $this->post(route('admin.paths.store'), [
+            'title' => 'Penerjemah', 'icon' => '🌐', 'summary' => 'Menerjemahkan.', 'difficulty' => 'pemula',
+            'steps' => "## Satu\nIsi\n\n## Dua\nIsi", 'is_published' => 1,
+        ])->assertRedirect();
+        $this->assertCount(2, LearningPath::where('title', 'Penerjemah')->first()->step_list);
+
+        $this->put(route('admin.settings.update'), ['site_name' => 'Nama Baru', 'lynk_url' => 'https://lynk.id/baru'])->assertRedirect();
+        $this->get('/')->assertSee('Nama Baru');
+
+        $this->delete(route('admin.vacancies.destroy', $vacancy))->assertRedirect();
+        $this->assertNull(Vacancy::find($vacancy->id));
+    }
+}
