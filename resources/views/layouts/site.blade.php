@@ -23,7 +23,10 @@
     <meta property="og:url" content="{{ url()->current() }}">
     @hasSection('og_image')<meta property="og:image" content="@yield('og_image')">@endif
     <link rel="canonical" href="{{ url()->current() }}">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23151515'/><circle cx='16' cy='16' r='6' fill='%232a3aa3'/></svg>">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32.png') }}">
+    <link rel="icon" type="image/png" sizes="512x512" href="{{ asset('icon-512.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -33,7 +36,7 @@
 <body>
     <header class="header">
         <div class="wrap">
-            <a href="{{ route('home') }}" class="logo"><span class="logo-dot" aria-hidden="true"></span>{{ $site['site_name'] }}</a>
+            <a href="{{ route('home') }}" class="logo"><img src="{{ asset('images/logo.png') }}" alt="{{ $site['site_name'] }}" width="640" height="127"></a>
             <nav class="nav" aria-label="Menu utama">
                 @foreach ($nav as [$pattern, $route, $label])
                     <a href="{{ route($route) }}" @class(['is-active' => request()->routeIs($pattern)])>{{ $label }}</a>
@@ -60,7 +63,7 @@
         <div class="wrap">
             <div class="footer-grid">
                 <div>
-                    <a href="{{ route('home') }}" class="logo" style="margin-bottom:10px"><span class="logo-dot" aria-hidden="true"></span>{{ $site['site_name'] }}</a>
+                    <a href="{{ route('home') }}" class="logo" style="margin-bottom:10px"><img src="{{ asset('images/logo.png') }}" alt="{{ $site['site_name'] }}" width="640" height="127"></a>
                     <p>{{ $site['tagline'] }}. Kami tidak memungut biaya apa pun dari pelamar, dan tidak menayangkan loker yang memungut biaya.</p>
                 </div>
                 <div>

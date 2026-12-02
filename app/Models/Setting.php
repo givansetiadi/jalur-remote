@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Cache;
 class Setting extends Model
 {
     public const DEFAULTS = [
-        'site_name' => 'Jalur Remote',
+        'site_name' => 'Remote Kerja',
         'tagline' => 'Panduan menjadi remote worker',
         'hero_title' => '7 langkah jadi remote worker.',
         'hero_subtitle' => 'Aku akan menemani dan membimbingmu dari nol sampai bisa kerja remote dari mana aja.',
