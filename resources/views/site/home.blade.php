@@ -37,13 +37,21 @@
                     <div class="bar"><span id="bar-total"></span></div>
                     <p class="mono"><b id="done-total">0</b> dari <b id="all-total">{{ $totalGeneral }}</b> aktivitas · <b id="pct-total">0%</b></p>
                 </div>
-                <ol class="index">
-                    @foreach ($steps as $step)
-                        <li><a href="#step-{{ $step->number }}" data-index="{{ $step->number }}"><span class="mono">{{ $step->code }}</span>{{ $step->label }}<i class="mono" data-index-count="{{ $step->number }}"></i></a></li>
-                    @endforeach
-                </ol>
                 <p class="panel-note">Progres tersimpan di browser ini. <button type="button" class="linkish" id="reset">Mulai ulang</button></p>
             </div>
+        </div>
+
+        {{-- Peta rute ringkas, gaya peta KRL/MRT --}}
+        <div class="wrap">
+            <nav class="metro" aria-label="Peta 7 step">
+                @foreach ($steps as $step)
+                    <a href="#step-{{ $step->number }}" class="station" style="{{ $step->style_vars }}" data-index="{{ $step->number }}">
+                        <span class="station-dot mono">{{ $step->code }}</span>
+                        <span class="station-name">{{ $step->label }}</span>
+                        <i class="mono" data-index-count="{{ $step->number }}"></i>
+                    </a>
+                @endforeach
+            </nav>
         </div>
     </section>
 
@@ -52,12 +60,12 @@
         <div class="wrap">
             <ol class="road">
                 @foreach ($steps as $step)
-                    <li class="rstep" id="step-{{ $step->number }}" data-step="{{ $step->number }}">
-                        <div class="rstep-node mono" aria-hidden="true">{{ $step->code }}</div>
+                    <li class="rstep" id="step-{{ $step->number }}" data-step="{{ $step->number }}" style="{{ $step->style_vars }}">
+                        <div class="rstep-node" aria-hidden="true"><span class="mono">{{ $step->code }}</span></div>
                         <div class="rstep-body">
-                            <p class="label">Step {{ $step->code }} · {{ $step->label }}</p>
+                            <p class="rstep-tag"><span class="mono">Step {{ $step->code }}</span>{{ $step->label }}</p>
                             <h2>{{ $step->title }}</h2>
-                            <p class="rstep-goal"><b>Tujuan.</b> {{ $step->goal }}</p>
+                            <p class="rstep-goal"><b>Tujuan</b>{{ $step->goal }}</p>
                             @if ($step->description)<p class="rstep-desc">{{ $step->description }}</p>@endif
 
                             <div class="acts-head">
@@ -247,6 +255,30 @@
 
     function visible(li) { return !li.dataset.path || li.dataset.path === state.profession; }
 
+    // Notifikasi kecil saat sebuah step baru saja selesai (bukan saat halaman dimuat).
+    var ready = false, toastTimer;
+    var toast = document.createElement('div');
+    toast.className = 'toast'; toast.setAttribute('role', 'status');
+    document.body.appendChild(toast);
+    function celebrate(el) {
+        var next = document.getElementById('step-' + (+el.dataset.step + 1));
+        toast.style.cssText = el.getAttribute('style') || '';
+        toast.innerHTML = '';
+        var b = document.createElement('b');
+        b.textContent = 'Step 0' + el.dataset.step + ' selesai';
+        toast.appendChild(b);
+        if (next) {
+            var a = document.createElement('a');
+            a.href = '#' + next.id; a.textContent = 'Lanjut ke step 0' + next.dataset.step + ' →';
+            toast.appendChild(a);
+        } else {
+            toast.appendChild(document.createTextNode(' Semua step tuntas. Selamat!'));
+        }
+        toast.classList.add('is-on');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove('is-on'); }, 5000);
+    }
+
     function render() {
         select.value = PATHS[state.profession] ? state.profession : '';
         var total = 0, totalDone = 0, perStep = {};
@@ -267,6 +299,8 @@
         document.querySelectorAll('.rstep').forEach(function (el) {
             var c = perStep[el.dataset.step] || [0, 0];
             var complete = c[1] > 0 && c[0] === c[1];
+            if (complete && !el.classList.contains('is-complete') && ready) celebrate(el);
+            el.style.setProperty('--p', c[1] ? Math.round(c[0] / c[1] * 100) : 0);
             el.classList.toggle('is-complete', complete);
             el.querySelector('[data-step-count]').textContent = c[0] + '/' + c[1] + ' selesai';
             var idx = document.querySelector('[data-index-count="' + el.dataset.step + '"]');
@@ -365,6 +399,7 @@
     readyRender();
 
     render();
+    ready = true;
 })();
 </script>
 @endpush
