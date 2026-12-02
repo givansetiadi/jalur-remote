@@ -56,7 +56,7 @@ $signs = [
 
         @if ($posts->isNotEmpty())
             <h2 style="margin-top:40px">Bacaan terkait</h2>
-            <div class="posts">@each('partials.post-card', $posts, 'post')</div>
+            <div class="post-grid">@each('partials.post-card', $posts, 'post')</div>
         @endif
 
         <p style="margin-top:32px">Lebih aman memilih dari <a href="{{ route('vacancies.index') }}">loker yang sudah kami cek</a>.</p>

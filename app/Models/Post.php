@@ -36,6 +36,22 @@ class Post extends Model
         return Options::label(Options::POST_CATEGORIES, $this->category);
     }
 
+    /** Warna kategori untuk label dan kartu: --c (warna), --t (warna muda). */
+    public function getCategoryVarsAttribute(): string
+    {
+        [$c, $t] = match ($this->category) {
+            'cv' => ['#138a8a', '#ddf1f1'],
+            'interview' => ['#7a4bb5', '#efe8f8'],
+            'freelance' => ['#e0562c', '#fdeae3'],
+            'skill' => ['#2e9e5b', '#e3f4ea'],
+            'keamanan' => ['#c0392b', '#fbe4e1'],
+            'cerita' => ['#d23b6e', '#fbe5ed'],
+            default => ['#3a4bc0', '#e6e9fa'],
+        };
+
+        return "--c:{$c};--t:{$t}";
+    }
+
     public function getBodyHtmlAttribute(): string
     {
         return Markdown::render($this->body);
