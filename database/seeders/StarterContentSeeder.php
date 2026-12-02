@@ -74,6 +74,7 @@ class StarterContentSeeder extends Seeder
             ],
             'database-loker-remote' => [
                 'name' => 'Database Loker Remote (Excel)',
+                'data_date' => '2026-12-02',
                 'tagline' => 'Daftar perusahaan yang rutin membuka posisi remote, lengkap dengan link karier resminya.',
                 'features' => [
                     'Ratusan perusahaan remote-friendly, lokal & luar negeri',

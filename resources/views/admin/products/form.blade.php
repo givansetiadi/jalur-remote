@@ -66,6 +66,11 @@
                     <input type="text" id="badge" name="badge" value="{{ old('badge', $product->badge) }}" maxlength="30" placeholder="Terlaris / Baru / Gratis">
                 </div>
                 <div class="field">
+                    <label for="data_date">Tanggal data digenerate</label>
+                    <input type="date" id="data_date" name="data_date" value="{{ old('data_date', $product->data_date?->format('Y-m-d')) }}">
+                    <div class="hint" style="font-size:.8rem;color:var(--muted)">Untuk produk berisi data (mis. database loker). Kosongkan bila tidak perlu.</div>
+                </div>
+                <div class="field">
                     <label for="roadmap_step">Tampil di roadmap</label>
                     <select id="roadmap_step" name="roadmap_step">
                         <option value="">— Tidak ditempel —</option>

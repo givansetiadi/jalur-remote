@@ -425,6 +425,9 @@ h1 em, h2 em { font-style: normal; }
 .lapak-name { font-weight: 700; font-size: 1.02rem; line-height: 1.3; color: inherit; text-decoration: none; }
 .lapak-name:hover { color: inherit; text-decoration: underline; }
 .lapak-card p { margin: 0; font-size: .88rem; color: var(--ink-2); }
+.data-date { display: inline-flex; align-items: center; gap: 6px; width: fit-content; margin: 0; font-size: .78rem; font-weight: 600; color: var(--ink-2); }
+.data-date::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #2fb96b; box-shadow: 0 0 0 3px rgba(47, 185, 107, .22); }
+.lapak-card.is-paid .data-date { color: rgba(255, 255, 255, .72); }
 .lapak-card.is-paid p { color: #c9c7c0; }
 .lapak-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: .84rem; }
 .lapak-card li { position: relative; padding-left: 18px; }

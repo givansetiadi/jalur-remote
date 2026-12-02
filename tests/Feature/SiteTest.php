@@ -71,6 +71,12 @@ class SiteTest extends TestCase
         $step2 = substr($html, strpos($html, 'id="step-2"'), strpos($html, 'id="step-3"') - strpos($html, 'id="step-2"'));
         $this->assertStringContainsString('Tabel 8 Profesi Remote (Gratis)', $step2);
         $this->assertStringContainsString('Ebook Peta Profesi Remote', $step2);
+
+        // Step 6: database loker menampilkan tanggal data digenerate.
+        $step6 = substr($html, strpos($html, 'id="step-6"'), strpos($html, 'id="step-7"') - strpos($html, 'id="step-6"'));
+        $this->assertStringContainsString('Data digenerate 2 Desember 2026', $step6);
+        $this->get(route('products.show', 'database-loker-remote'))->assertSee('Data digenerate 2 Desember 2026');
+        $this->get(route('products.index'))->assertSee('Data digenerate 2 Desember 2026');
     }
 
     public function test_admin_can_edit_roadmap_step(): void

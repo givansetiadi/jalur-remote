@@ -59,6 +59,7 @@ class ProductController extends Controller
             'price' => ['required', 'integer', 'min:0'],
             'compare_price' => ['nullable', 'integer', 'min:0'],
             'badge' => ['nullable', 'string', 'max:30'],
+            'data_date' => ['nullable', 'date'],
             'lynk_url' => ['nullable', 'url:http,https', 'max:255'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'roadmap_step' => ['nullable', 'integer', 'between:1,20'],

@@ -12,6 +12,7 @@
             <p class="crumbs"><a href="{{ route('products.index') }}">Starter kit</a>@if ($product->roadmap_step) / <a href="{{ route('home') }}#step-{{ $product->roadmap_step }}">untuk Step {{ str_pad($product->roadmap_step, 2, '0', STR_PAD_LEFT) }}</a>@endif</p>
             <h1>{{ $product->name }}</h1>
             @if ($product->tagline)<p class="lead">{{ $product->tagline }}</p>@endif
+            @if ($product->data_date)<p class="data-date">Data digenerate {{ $product->data_date->translatedFormat('j F Y') }}</p>@endif
         </div>
     </section>
 

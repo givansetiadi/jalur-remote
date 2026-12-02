@@ -71,6 +71,7 @@
                                                 <span class="lapak-price">{{ $product->price_label }}@if ($product->compare_price_label) <s>{{ $product->compare_price_label }}</s>@endif</span>
                                             </div>
                                             <a href="{{ route('products.show', $product) }}" class="lapak-name">{{ $product->name }}</a>
+                                            @if ($product->data_date)<span class="data-date">Data digenerate {{ $product->data_date->translatedFormat('j F Y') }}</span>@endif
                                             @if ($product->tagline)<p>{{ $product->tagline }}</p>@endif
                                             @if ($product->features)
                                                 <ul>@foreach (array_slice($product->features, 0, 4) as $f)<li>{{ $f }}</li>@endforeach</ul>

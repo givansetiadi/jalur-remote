@@ -8,6 +8,7 @@
             @if ($product->badge)<span class="badge">{{ $product->badge }}</span>@endif
         </div>
         <h3><a href="{{ route('products.show', $product) }}">{{ $product->name }}</a></h3>
+        @if ($product->data_date)<span class="data-date">Data digenerate {{ $product->data_date->translatedFormat('j F Y') }}</span>@endif
         @if ($product->tagline)<p>{{ $product->tagline }}</p>@endif
         @if ($product->features)
             <ul class="list">@foreach (array_slice($product->features, 0, 4) as $feature)<li>{{ $feature }}</li>@endforeach</ul>

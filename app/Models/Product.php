@@ -13,7 +13,7 @@ class Product extends Model
     use HasSlug;
 
     protected $fillable = [
-        'name', 'slug', 'tagline', 'description', 'features', 'price', 'compare_price', 'badge',
+        'name', 'slug', 'tagline', 'description', 'features', 'price', 'compare_price', 'badge', 'data_date',
         'image', 'lynk_url', 'is_featured', 'is_published', 'sort_order', 'roadmap_step',
     ];
 
@@ -21,6 +21,7 @@ class Product extends Model
     {
         return [
             'features' => 'array',
+            'data_date' => 'date',
             'is_featured' => 'boolean',
             'is_published' => 'boolean',
         ];
