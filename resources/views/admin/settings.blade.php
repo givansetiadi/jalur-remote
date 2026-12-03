@@ -13,6 +13,7 @@
             'Beranda' => [
                 ['hero_title', 'Judul besar', 'text', 'Kata "dari mana saja" otomatis diberi sorotan'],
                 ['hero_subtitle', 'Kalimat pembuka', 'textarea', ''],
+                ['hero_quote', 'Kutipan di bawah kalimat pembuka', 'text', 'Kosongkan untuk menyembunyikan'],
             ],
             'Lapak & sosial media' => [
                 ['lynk_url', 'Link toko lynk.id', 'url', 'https://lynk.id/namakamu'],

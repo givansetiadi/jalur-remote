@@ -5,7 +5,7 @@
     $links = [
         2 => [route('paths.index'), 'Lihat daftar profesi'],
         5 => [route('posts.index', ['kategori' => 'cv']), 'Baca panduan CV'],
-        6 => [route('vacancies.index'), 'Lihat loker remote'],
+        6 => [route('vacancies.index'), 'Lihat tempat cari kerja'],
     ];
 @endphp
 
@@ -19,10 +19,17 @@
                 $tail = count($words) > 2 ? array_splice($words, -2) : [];
             @endphp
             <h1>{{ implode(' ', $words) }}@if ($tail) <span class="hl">{{ implode(' ', $tail) }}</span>@endif</h1>
-            <p class="lead">{{ $site['hero_subtitle'] }}</p>
-            <div class="hero-cta">
-                <a href="#step-1" class="btn">Mulai dari Step 01 ↓</a>
-                <a href="{{ route('vacancies.index') }}" class="btn btn--ghost">Lihat loker remote</a>
+            <div class="hero-row">
+                <div>
+                    <p class="lead">{{ $site['hero_subtitle'] }}</p>
+                    @if (filled($site['hero_quote'] ?? null))
+                        <p class="hero-quote">{{ $site['hero_quote'] }}</p>
+                    @endif
+                    <div class="hero-cta">
+                        <a href="#step-1" class="btn">Mulai dari Step 01 ↓</a>
+                        <a href="{{ route('vacancies.index') }}" class="btn btn--ghost">Lihat tempat cari kerja</a>
+                    </div>
+                </div>
             </div>
 
             <nav class="metro" aria-label="Peta 7 step">

@@ -4,18 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use App\Models\Vacancy;
-use App\Support\Options;
-use Illuminate\Http\Request;
+use App\Support\JobSources;
 
 class VacancyController extends Controller
 {
+    /** Halaman /loker: kartu sumber cari kerja (portal, papan loker remote, freelance). */
     public function index()
     {
-        // Paket data loker dari lapak: produk yang punya tanggal data, terbaru dulu.
-        $dataPacks = Product::published()->whereNotNull('data_date')
-            ->reorder()->orderByDesc('data_date')->orderBy('sort_order')->take(8)->get();
-
-        return view('site.vacancies.index', compact('dataPacks'));
+        return view('site.vacancies.index', ['groups' => JobSources::GROUPS]);
     }
 
     public function show(Vacancy $vacancy)

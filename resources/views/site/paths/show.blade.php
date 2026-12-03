@@ -59,11 +59,7 @@
                     </li>
                 </ol>
 
-                @if ($vacancies->isNotEmpty())
-                    <h2 class="pd-h" style="margin-top:48px">Loker ramah pemula</h2>
-                    <div class="jobs">@each('partials.vacancy-card', $vacancies, 'vacancy')</div>
-                    <p style="margin-top:12px"><a href="{{ route('vacancies.index') }}" class="pd-link">Lihat semua loker remote →</a></p>
-                @endif
+                <p style="margin-top:40px"><a href="{{ route('vacancies.index') }}" class="pd-link">Siap melamar? Lihat tempat cari kerja →</a></p>
             </div>
 
             <aside class="side">

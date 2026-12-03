@@ -20,6 +20,7 @@ class SettingController extends Controller
             'tagline' => ['nullable', 'string', 'max:120'],
             'hero_title' => ['nullable', 'string', 'max:120'],
             'hero_subtitle' => ['nullable', 'string', 'max:300'],
+            'hero_quote' => ['nullable', 'string', 'max:200'],
             'lynk_url' => ['nullable', 'url:http,https', 'max:255'],
             'threads_url' => ['nullable', 'url:http,https', 'max:255'],
             'instagram_url' => ['nullable', 'url:http,https', 'max:255'],

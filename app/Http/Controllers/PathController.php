@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\LearningPath;
-use App\Models\Vacancy;
 
 class PathController extends Controller
 {
@@ -25,7 +24,6 @@ class PathController extends Controller
             'path' => $learningPath->load('product'),
             'colorVars' => LearningPath::colorVars((int) $order->search($learningPath->id)),
             'others' => $others,
-            'vacancies' => Vacancy::open()->where('level', 'pemula')->latest('published_at')->take(3)->get(),
         ]);
     }
 }

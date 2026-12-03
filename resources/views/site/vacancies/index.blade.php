@@ -1,48 +1,64 @@
 @extends('layouts.site')
 
-@section('title', 'Loker Remote')
-@section('description', 'Loker remote dan WFH yang dicek ke sumber resmi: customer support, virtual assistant, penulis, desainer, marketing, developer.')
+@section('title', 'Tempat Cari Kerja')
+@section('description', 'Daftar tempat cari kerja remote dan luar negeri yang tepercaya: LinkedIn, JobStreet, Glints, Upwork, Fiverr, We Work Remotely, dan lainnya.')
 
 @section('content')
     <section class="page-head">
         <div class="wrap">
             <p class="crumbs"><a href="{{ route('home') }}">Roadmap</a> / Step 06</p>
-            <h1>Loker remote</h1>
-            <p class="lead">Rangkuman loker dari beberapa sumber, yang sudah kita rangkum dan update. Silakan dicek, barangkali ada jodohnya temen-temen semuanya.</p>
+            <h1>Tempat cari kerja</h1>
+            <p class="lead">Situs-situs tepercaya untuk cari loker remote, proyek freelance, dan kerja ke luar negeri. Pilih yang sesuai tujuanmu, lalu lamar langsung di situs aslinya.</p>
+            <nav class="src-jump" aria-label="Lompat ke kelompok">
+                @foreach ($groups as $key => $group)
+                    <a href="#{{ $key }}">{{ $group['title'] }}</a>
+                @endforeach
+            </nav>
         </div>
     </section>
 
-    @if ($dataPacks->isNotEmpty())
-        <section class="packs">
-            <div class="wrap">
-                <div class="packs-head">
-                    <div>
-                        <h2>Data loker per bidang</h2>
-                        <p>Rangkuman loker remote dalam satu file Excel, diperbarui tiap beberapa hari sekali.</p>
-                    </div>
-                    <a href="{{ route('products.index') }}" class="packs-all">Semua di lapak →</a>
+    <div class="wrap src-page">
+        @foreach ($groups as $key => $group)
+            <section class="src-group" id="{{ $key }}" style="--c:{{ $group['color'][0] }};--t:{{ $group['color'][1] }}">
+                <div class="src-head">
+                    <h2>{{ $group['title'] }}</h2>
+                    <p>{{ $group['intro'] }}</p>
                 </div>
-                <div class="packs-row">
-                    @foreach ($dataPacks as $pack)
-                        {{-- Harga sengaja tidak ditampilkan: pengunjung melihatnya di lynk.id. --}}
-                        <a href="{{ route('products.buy', $pack) }}" @class(['pack', 'is-new' => $loop->first]) target="_blank" rel="noopener">
-                            <div class="pack-top">
-                                <span class="pack-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span>
-                                @if ($pack->badge)<span class="pack-badge">{{ $pack->badge }}</span>@endif
+                <div class="src-grid">
+                    @foreach ($group['items'] as $item)
+                        <a href="{{ $item['url'] }}" class="src-card" target="_blank" rel="noopener nofollow">
+                            <div class="src-top">
+                                <span class="src-mark" aria-hidden="true">{{ mb_substr($item['name'], 0, 1) }}</span>
+                                <div>
+                                    <h3>{{ $item['name'] }}</h3>
+                                    <span class="src-host">{{ preg_replace('#^https?://(www\.)?#', '', rtrim($item['url'], '/')) }}</span>
+                                </div>
                             </div>
-                            <div>
-                                <h3>{{ $pack->name }}</h3>
-                                <span class="data-date">Update {{ $pack->data_date->translatedFormat('j F Y') }}</span>
+                            <p>{{ $item['desc'] }}</p>
+                            <div class="src-tags">
+                                @foreach ($item['tags'] as $tag)<span>{{ $tag }}</span>@endforeach
                             </div>
-                            @if ($pack->tagline)<p class="pack-sum">{{ $pack->tagline }}</p>@endif
-                            <span class="pack-buy">Lihat di lynk.id ↗</span>
+                            <span class="src-go">Buka situs ↗</span>
                         </a>
                     @endforeach
                 </div>
+            </section>
+        @endforeach
+
+        <section class="src-tips">
+            <div>
+                <h2>Sebelum melamar</h2>
+                <ul>
+                    <li>Perusahaan asli <b>tidak pernah</b> meminta biaya pendaftaran, pelatihan, atau deposit.</li>
+                    <li>Lamar lewat situs aslinya. Hati-hati kalau diajak pindah ke WhatsApp atau Telegram sebelum ada kontrak.</li>
+                    <li>Untuk kerja ke luar negeri, pastikan agennya terdaftar resmi dan berangkat dengan visa kerja, bukan visa turis.</li>
+                </ul>
+            </div>
+            <div class="src-tips-cta">
+                <a href="{{ route('scam-check') }}" class="btn">Cek loker palsu</a>
+                <a href="{{ route('posts.show', 'tempat-cari-kerja-remote-upwork-dan-lainnya') }}" class="btn btn--ghost">Panduan lengkap Upwork, Fiverr, dll.</a>
+                <a href="{{ route('review-cv') }}" class="btn btn--ghost">Siapkan CV dulu</a>
             </div>
         </section>
-    @else
-        <section class="wrap" style="padding-bottom:clamp(56px,8vw,88px)"><p class="empty">Data loker bulan ini sedang disiapkan. Cek lagi nanti ya.</p></section>
-    @endif
-
+    </div>
 @endsection

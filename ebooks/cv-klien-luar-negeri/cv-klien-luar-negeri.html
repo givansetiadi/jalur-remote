@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>CV yang Dilirik Klien Luar Negeri · Remote Kerja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_shared/ebook.css">
+<style>
+/* Step 05 · biru, aksen kuning untuk sorotan */
+:root { --c: #3a4bc0; --c-dark: #2a3aa3; --t: #e7e9f8; --on: #ffffff; --hl: #fdf0c4; --lt: #8f9cff; }
+.foot span:first-child { letter-spacing: .02em; }
+.grp { display: flex; align-items: center; gap: 2mm; font-family: var(--mono); font-size: 6.8pt; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--c-dark); margin: 2.8mm 0 1mm; }
+.grp::after { content: ""; flex: 1; height: 1.4px; background: var(--ink); }
+
+/* Sebelum / sesudah */
+.ba { display: grid; grid-template-columns: 1fr; margin: 1.2mm 0 1.8mm; border: 1px solid var(--line); border-radius: 2.4mm; overflow: hidden; background: #fff; }
+.ba div { padding: 1.7mm 3mm; font-size: 7.8pt; line-height: 1.4; }
+.ba div:first-child { background: #fbe6ee; color: #5a2a3a; }
+.ba div:last-child { font-weight: 500; }
+.ba div::before { display: block; font-family: var(--mono); font-size: 5.8pt; text-transform: uppercase; letter-spacing: .07em; margin-bottom: .3mm; }
+.ba div:first-child::before { content: "Sebelum"; color: #a22652; }
+.ba div:last-child::before { content: "Sesudah"; color: var(--g); }
+.ba div i { font-style: normal; background: var(--hl); padding: 0 .4mm; }
+
+/* Rumus */
+.formula { display: flex; align-items: stretch; gap: 1.2mm; margin: 2mm 0 2.6mm; }
+.formula div { flex: 1; text-align: center; padding: 2.2mm 1.4mm; border-radius: 2mm; background: var(--t); font-size: 7.2pt; line-height: 1.3; }
+.formula div b { display: block; font-size: 9.2pt; color: var(--c-dark); }
+.formula span { align-self: center; font-weight: 800; color: var(--muted); }
+
+/* Contoh CV */
+.cv { background: #fff; border: 1px solid var(--line); border-radius: 2mm; padding: 3.6mm 4.2mm; font-size: 6.35pt; line-height: 1.36; box-shadow: 1.2mm 1.2mm 0 var(--t); }
+.cv .nm { font-size: 11.5pt; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+.cv .ti { font-size: 7.4pt; font-weight: 600; color: var(--c-dark); margin: .4mm 0 .3mm; }
+.cv .ct { color: var(--ink-2); margin-bottom: 1.2mm; }
+.cv .sec { font-weight: 700; font-size: 6.5pt; text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid var(--ink); margin: 1.8mm 0 .7mm; padding-bottom: .3mm; display: flex; justify-content: space-between; align-items: end; }
+.cv .row { display: flex; justify-content: space-between; gap: 2mm; font-weight: 700; margin-top: .9mm; }
+.cv .row span { font-weight: 400; color: var(--muted); white-space: nowrap; }
+.cv .co { color: var(--ink-2); font-style: italic; }
+.cv ul { margin: .3mm 0 0; padding-left: 3.2mm; }
+.cv li { margin-bottom: .15mm; }
+.cv p { margin: 0; }
+.ann { font-family: var(--mono); font-size: 5.6pt; color: var(--c-dark); background: var(--hl); border-radius: 1mm; padding: .1mm 1.2mm; white-space: nowrap; font-weight: 500; text-transform: none; letter-spacing: 0; }
+.cvnote { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm 3mm; margin-top: 3mm; font-size: 7pt; line-height: 1.38; color: var(--ink-2); }
+.cvnote div { border-top: 1.4px solid var(--ink); padding-top: 1.2mm; }
+.cvnote b { display: block; font-family: var(--mono); font-size: 6pt; text-transform: uppercase; letter-spacing: .05em; color: var(--c-dark); }
+
+/* Anatomi */
+.anat { display: grid; grid-template-columns: 52mm 1fr; gap: 4mm; align-items: start; margin-top: 2mm; }
+.paper { background: #fff; border: 1px solid var(--line); border-radius: 1.6mm; padding: 3mm; box-shadow: 1.2mm 1.2mm 0 var(--t); }
+.paper div { border-radius: .8mm; margin-bottom: 1.4mm; display: flex; align-items: center; gap: 1.4mm; padding: 0 1.4mm; font-family: var(--mono); font-size: 5.8pt; font-weight: 600; color: var(--c-dark); background: var(--t); }
+.paper div i { font-style: normal; width: 3.6mm; height: 3.6mm; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; font-size: 5.4pt; flex: none; }
+.paper .bar { height: 1.1mm; background: #ecebe6; padding: 0; margin: 0 0 1mm; }
+.legend { list-style: none; padding: 0; margin: 0; }
+.legend li { display: grid; grid-template-columns: 5mm 1fr; gap: 1.6mm; padding: 1.1mm 0; border-bottom: 1px solid var(--line); font-size: 7.6pt; line-height: 1.36; }
+.legend li i { font-style: normal; width: 4.2mm; height: 4.2mm; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; font-family: var(--mono); font-size: 6pt; font-weight: 600; margin-top: .2mm; }
+.legend li b { display: block; font-size: 8.2pt; }
+
+/* Tabel padat */
+table.t2 { font-size: 7.3pt; }
+table.t2 td:first-child { font-weight: 700; white-space: nowrap; }
+table.t2 td { padding-top: 1.2mm; padding-bottom: 1.2mm; }
+.yes { color: var(--g); font-weight: 700; } .no { color: #c0392b; font-weight: 700; } .mid { color: #b07800; font-weight: 700; }
+
+/* Daftar kata */
+.pairs { list-style: none; padding: 0; margin: 0 0 2mm; }
+.pairs li { display: grid; grid-template-columns: 1fr 4mm 1fr; gap: 1.4mm; align-items: baseline; padding: .9mm 0; border-bottom: 1px dashed var(--line); font-size: 7.5pt; }
+.pairs li s { color: #a22652; text-decoration-thickness: 1px; }
+.pairs li span { color: var(--muted); text-align: center; }
+.pairs li b { font-weight: 600; }
+.wz { width: 100%; }
+.mini { font-size: 7.2pt; line-height: 1.4; }
+.chk { list-style: none; padding: 0; margin: 0; }
+.chk li { display: flex; gap: 2.4mm; align-items: flex-start; padding: 1.15mm 0; border-bottom: 1px solid var(--line); font-size: 7.8pt; line-height: 1.36; }
+.chk li::before { content: ""; flex: none; width: 3.3mm; height: 3.3mm; border: 1.3px solid var(--ink); border-radius: .8mm; margin-top: .2mm; background: #fff; }
+.tpl { background: #fff; border: 1px solid var(--line); border-left: 1.1mm solid var(--c); border-radius: 2mm; padding: 2.6mm 3.2mm; font-size: 7.4pt; line-height: 1.45; margin: 1.4mm 0 2.2mm; }
+.tpl p { margin: 0 0 1.4mm; } .tpl p:last-child { margin: 0; }
+.tpl u { text-decoration: none; background: var(--hl); padding: 0 .5mm; border-radius: .5mm; }
+</style>
+</head>
+<body>
+
+<!-- 1 · SAMPUL -->
+<section class="page dark cover">
+    <div class="dots"></div>
+    <div class="metro" style="top:24mm">
+        <i style="left:0;width:16.6%;background:var(--o)"></i><i style="left:16.6%;width:16.7%;background:var(--y)"></i><i style="left:33.3%;width:16.7%;background:var(--g)"></i><i style="left:50%;width:16.6%;background:var(--tl)"></i><i style="left:66.6%;width:16.7%;background:var(--b)"></i><i style="left:83.3%;width:16.7%;background:var(--p)"></i>
+        <b style="left:0;border-color:var(--o);background:var(--o)"></b><b style="left:16.6%;border-color:var(--y);background:var(--y)"></b><b style="left:33.3%;border-color:var(--g);background:var(--g)"></b><b style="left:50%;border-color:var(--tl);background:var(--tl)"></b><b style="left:66.6%;border-color:#5468e0;background:#5468e0"></b><b style="left:83.3%;border-color:var(--p)"></b><b style="left:100%;border-color:var(--m)"></b>
+    </div>
+    <div class="cover-in" style="top:50mm">
+        <div class="over" style="color:var(--lt)">Seri Remote Kerja · Step 05 · Edisi 2026</div>
+        <h1>CV yang<br>Dilirik Klien<br><span style="color:var(--lt)">Luar Negeri.</span></h1>
+        <p class="sub">Contoh penulisan dan format CV yang dipakai pelamar kerja remote internasional. Dari cara perekrut membaca CV, aturan tiap negara, sampai 6 contoh CV bahasa Inggris yang siap kamu tiru.</p>
+        <div class="feats">
+            <div><b style="color:var(--lt)">6</b>contoh CV lengkap bahasa Inggris</div>
+            <div><b style="color:var(--lt)">30+</b>contoh kalimat sebelum &amp; sesudah</div>
+            <div><b style="color:var(--lt)">5</b>wilayah: aturan CV &amp; jam kerja</div>
+            <div><b style="color:var(--lt)">+</b>profil Upwork &amp; template proposal</div>
+        </div>
+    </div>
+    <div class="cover-foot">
+        <div><div class="brand">Remote Kerja</div><div style="margin-top:1.4mm">oleh Queenova Tech · IG @queenovatech</div></div>
+        <div style="text-align:right">Ebook berbayar<br>Edisi 1 · 2026</div>
+    </div>
+</section>
+
+<!-- 2 · HAK CIPTA -->
+<section class="page">
+    <div style="position:absolute;left:15mm;right:13mm;bottom:17mm">
+        <p style="font-weight:800;font-size:12pt;margin-bottom:1mm">CV yang Dilirik Klien Luar Negeri</p>
+        <p class="muted" style="margin-bottom:5mm">Seri Remote Kerja · Step 05 dari 7 · Edisi 1, 2026</p>
+        <p class="small">© 2026 Queenova Tech. Hak cipta dilindungi undang-undang.</p>
+        <p class="small">Ebook ini adalah produk berbayar untuk penggunaan pribadi pembeli. Dilarang memperbanyak, membagikan, menjual ulang, atau mengunggah sebagian maupun seluruh isi ebook ini dalam bentuk apa pun tanpa izin tertulis dari Queenova Tech, sesuai Undang-Undang Nomor 28 Tahun 2014 tentang Hak Cipta.</p>
+        <p class="small">Semua contoh CV adalah ilustrasi. Nama, kontak, perusahaan, dan angka di dalamnya fiktif. Pakai sebagai pola, lalu isi dengan pengalamanmu sendiri. Jangan menulis pengalaman, angka, atau keahlian yang tidak benar: perekrut bisa mengeceknya, dan kebohongan di CV adalah alasan pembatalan kontrak.</p>
+        <p class="small">Data survei dan aturan platform yang dikutip berlaku saat ebook ini disusun dan bisa berubah. Sumbernya tercantum di halaman Sumber.</p>
+        <p class="small" style="margin-top:4mm"><b>Instagram</b> @queenovatech<br><b>WhatsApp</b> 0819-4746-4105</p>
+    </div>
+</section>
+
+<!-- 3 · CARA PAKAI + ISI -->
+<section class="page">
+    <div class="rail"></div>
+    <div class="run"><span>CV yang Dilirik Klien Luar Negeri</span><span>Mulai</span></div>
+    <div class="kicker"><b>Mulai</b></div>
+    <h2>CV-mu bersaing<br>dengan pelamar sedunia</h2>
+    <p class="lead">Lowongan remote dibuka untuk banyak negara sekaligus. CV-mu dibaca berdampingan dengan CV dari Filipina, India, Brasil, dan Eropa Timur. Yang menang bukan yang paling berpengalaman, tapi yang paling <em>mudah dipahami</em>.</p>
+    <h3>Cara memakai ebook ini</h3>
+    <ol class="num">
+        <li><strong>Baca Bagian 1</strong> untuk paham cara perekrut luar negeri membaca CV.</li>
+        <li><strong>Tulis ulang CV-mu bagian per bagian</strong> dengan rumus dan contoh di Bagian 2.</li>
+        <li><strong>Pilih contoh CV</strong> di Bagian 3 yang paling mirip profesimu, lalu tiru polanya.</li>
+        <li><strong>Mau freelance?</strong> Bagian 4 membahas profil Upwork dan proposal.</li>
+        <li><strong>Cek sebelum kirim</strong> dengan checklist di akhir ebook.</li>
+    </ol>
+    <h3>Isi</h3>
+    <ul class="toc">
+        <li class="h"><b>Bagian 1 · Cara mereka membaca CV</b></li>
+        <li><b>Yang dilihat perekrut dalam 30 detik pertama</b><span data-to="p-scan"></span></li>
+        <li><b>CV, resume, atau profil? Beda negara, beda aturan</b><span data-to="p-negara"></span></li>
+        <li class="h"><b>Bagian 2 · Menulis tiap bagian</b></li>
+        <li><b>Anatomi CV satu kolom</b><span data-to="p-anatomi"></span></li>
+        <li><b>Header, summary, pengalaman, skill, pendidikan</b><span data-to="p-header"></span></li>
+        <li><b>Menerjemahkan pengalaman Indonesia</b><span data-to="p-terjemah"></span></li>
+        <li class="h"><b>Bagian 3 · Enam contoh CV lengkap</b><span data-to="p-cv1"></span></li>
+        <li class="h"><b>Bagian 4 · Klien freelance &amp; pengiriman</b><span data-to="p-upwork"></span></li>
+    </ul>
+    <div class="foot"><span>© Queenova Tech · IG @queenovatech · WA 0819-4746-4105</span><span class="pg"></span></div>
+</section>
+
+<!-- 4 · PEMBATAS BAGIAN 1 -->
+<section class="page part">
+    <div class="num">01</div>
+    <div class="in">
+        <div class="over">Bagian 1</div>
+        <h2>Cara mereka<br>membaca CV</h2>
+        <p>Sebelum menulis, pahami dulu siapa yang membaca, berapa lama, dan apa yang mereka cari.</p>
+        <ul>
+            <li><span>Yang dilihat dalam 30 detik pertama</span><span>→</span></li>
+            <li><span>Kenapa CV "bagus" sering gagal</span><span>→</span></li>
+            <li><span>Aturan CV per negara &amp; jam kerja</span><span>→</span></li>
+        </ul>
+    </div>
+</section>
+
+<!-- 5 · 30 DETIK PERTAMA -->
+<section class="page" id="p-scan">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 1</span><span>Cara mereka membaca</span></div>
+    <div class="kicker"><b>1.1</b> Pembacaan pertama</div>
+    <h2>Kamu punya<br>sekitar 30 detik</h2>
+    <p>Perekrut tidak membaca CV dari atas ke bawah. Mereka memindai dulu, lalu memutuskan apakah layak dibaca lebih jauh.</p>
+    <div class="box box--data"><span class="tag">Apa kata survei</span>
+        <ul class="dot" style="margin:0">
+            <li>Survei Jobseeker terhadap 1.013 profesional HR: kebanyakan hanya butuh <strong>sekitar 30 detik</strong> untuk memutuskan apakah CV layak dibaca lebih lanjut, dan <strong>96,6%</strong> mengatakan format memengaruhi keputusan mereka.<sup class="r">1</sup></li>
+            <li>Survei Novorésumé: hampir <strong>80%</strong> profesional HR langsung menuju bagian <strong>pengalaman kerja</strong>.<sup class="r">2</sup></li>
+        </ul>
+    </div>
+    <h3>Urutan yang biasanya dilihat</h3>
+    <ol class="num">
+        <li><strong>Nama dan judul profesi</strong> di bagian paling atas. Apakah orang ini cocok dengan posisinya?</li>
+        <li><strong>Posisi dan perusahaan terakhir</strong>, beserta tanggalnya.</li>
+        <li><strong>Kata kunci</strong> dari lowongan: nama tools, skill, dan bidang.</li>
+        <li><strong>Angka dan hasil</strong> di poin pengalaman.</li>
+        <li><strong>Lokasi dan zona waktu</strong>. Untuk kerja remote, ini menentukan jam kerja bersama.</li>
+    </ol>
+    <div class="box box--tip"><span class="tag">Artinya untuk CV-mu</span>Semua yang penting harus terlihat di <strong>sepertiga atas halaman pertama</strong>. Jangan simpan pencapaian terbaikmu di halaman kedua.</div>
+    <div class="foot"><span>© Queenova Tech · IG @queenovatech · WA 0819-4746-4105</span><span class="pg"></span></div>
+</section>
+
+<!-- 6 · KENAPA CV GAGAL -->
+<section class="page">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 1</span><span>Cara mereka membaca</span></div>
+    <div class="kicker"><b>1.2</b> Kesalahan umum</div>
+    <h2>Kenapa CV "bagus"<br>sering gagal</h2>
+    <p>CV yang menang di lowongan lokal sering kalah di lowongan internasional. Lima penyebab yang paling sering:</p>
+    <div class="grid2">
+        <div class="cell"><h4><span class="ic" style="background:var(--o)">1</span>Desain berlebihan</h4><p>Dua kolom, ikon, foto, dan grafik "skill 80%". Cantik di mata, tapi sistem ATS bisa membaca tabel dan kolom secara berantakan.<sup class="r">3</sup></p></div>
+        <div class="cell"><h4><span class="ic" style="background:var(--y)">2</span>Daftar tugas</h4><p>"Responsible for…" menjelaskan pekerjaan, bukan hasil. Perekrut ingin tahu apa yang berubah karena kamu.</p></div>
+        <div class="cell"><h4><span class="ic" style="background:var(--g)">3</span>Data pribadi</h4><p>Tanggal lahir, agama, status menikah, tinggi badan. Untuk perusahaan AS, Inggris, dan Australia, ini justru membuat perekrut tidak nyaman.<sup class="r">4</sup></p></div>
+        <div class="cell"><h4><span class="ic" style="background:var(--tl)">4</span>Istilah lokal</h4><p>"Staf TU", "SPG", "honorer", "S1". Perekrut luar tidak tahu artinya. Terjemahkan ke istilah internasional.</p></div>
+        <div class="cell"><h4><span class="ic" style="background:var(--b)">5</span>Tidak ada sinyal remote</h4><p>Tidak menyebut zona waktu, tools kolaborasi, atau pengalaman kerja mandiri. Perekrut ragu kamu siap bekerja jarak jauh.<sup class="r">5</sup></p></div>
+        <div class="cell"><h4><span class="ic" style="background:var(--p)">6</span>Satu CV untuk semua</h4><p>CV yang sama dikirim ke 50 lowongan. Kata kunci tidak cocok, dan judul profesinya terlalu umum.</p></div>
+    </div>
+    <div class="quote" style="margin-top:4mm">Tujuan CV bukan menceritakan seluruh hidupmu. Tujuannya membuat orang yang tepat ingin menghubungimu.</div>
+    <div class="foot"><span>© Queenova Tech · IG @queenovatech · WA 0819-4746-4105</span><span class="pg"></span></div>
+</section>
+
+<!-- 7 · ATURAN PER NEGARA -->
+<section class="page" id="p-negara">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 1</span><span>Aturan per negara</span></div>
+    <div class="kicker"><b>1.3</b> Beda negara, beda aturan</div>
+    <h2 style="font-size:15.5pt">CV, resume, atau Lebenslauf?</h2>
+    <p class="mini">Ringkasan kebiasaan umum. Selalu dahulukan instruksi di lowongan kalau berbeda.</p>
+    <table class="t2">
+        <tr><th>Tujuan</th><th>Nama &amp; panjang</th><th>Foto</th><th>Data pribadi*</th></tr>
+        <tr><td>Amerika &amp; Kanada</td><td>"Resume", 1 halaman (2 kalau pengalaman panjang)</td><td><span class="no">Jangan</span></td><td><span class="no">Jangan</span></td></tr>
+        <tr><td>Inggris &amp; Irlandia</td><td>"CV", umumnya 2 halaman</td><td><span class="no">Jangan</span></td><td><span class="no">Jangan</span></td></tr>
+        <tr><td>Australia &amp; NZ</td><td>"Resume" atau "CV", 2–3 halaman umum</td><td><span class="no">Jangan</span></td><td><span class="no">Jangan</span></td></tr>
+        <tr><td>Jerman, Spanyol, dll.</td><td>CV, sering lebih lengkap</td><td><span class="mid">Sering diharapkan</span></td><td><span class="mid">Kadang diminta</span></td></tr>
+        <tr><td>Perusahaan remote global</td><td>Ikuti gaya AS: 1–2 halaman</td><td><span class="no">Jangan</span></td><td><span class="no">Jangan</span></td></tr>
+    </table>
+    <p class="src">* Tanggal lahir, usia, status menikah, agama, kewarganegaraan. Sumber: panduan CV internasional.<sup class="r">4</sup></p>
+    <div class="box box--tip"><span class="tag">Aturan aman</span>Tidak tahu negaranya? Pakai format <strong>perusahaan remote global</strong>: satu kolom, tanpa foto, tanpa data pribadi, bahasa Inggris, 1–2 halaman. Format ini aman untuk hampir semua lowongan remote.</div>
+    <h3>Ejaan: pilih satu dan konsisten</h3>
+    <table class="t2">
+        <tr><th>Lowongan dari</th><th>Ejaan</th><th>Contoh</th></tr>
+        <tr><td>AS, Kanada, global</td><td>Amerika</td><td>organized, optimize, center, color</td></tr>
+        <tr><td>Inggris, Australia</td><td>Inggris</td><td>organised, optimise, centre, colour</td></tr>
+    </table>
+    <div class="foot"><span>© Queenova Tech · IG @queenovatech · WA 0819-4746-4105</span><span class="pg"></span></div>
+</section>
+
+<!-- 8 · ZONA WAKTU -->
+<section class="page">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 1</span><span>Zona waktu</span></div>
+    <div class="kicker"><b>1.4</b> Jam kerja bersama</div>
+    <h2>Jam 9 pagi mereka,<br>jam berapa di WIB?</h2>
+    <p>Perekrut remote selalu bertanya: berapa jam kamu bisa online bersamaan dengan tim? Hafalkan tabel ini dan tulis jawabannya di CV.</p>
+    <table class="t2">
+        <tr><th>Wilayah klien</th><th>Zona</th><th>09.00 mereka =</th><th>Saat musim panas*</th></tr>
+        <tr><td>Singapura, Malaysia</td><td>UTC+8</td><td><b>08.00 WIB</b></td><td>tidak berubah</td></tr>
+        <tr><td>Australia (Sydney)</td><td>UTC+10</td><td><b>06.00 WIB</b></td><td>05.00 WIB</td></tr>
+        <tr><td>Eropa Tengah (Berlin)</td><td>UTC+1</td><td><b>15.00 WIB</b></td><td>14.00 WIB</td></tr>
+        <tr><td>Inggris (London)</td><td>UTC+0</td><td><b>16.00 WIB</b></td><td>15.00 WIB</td></tr>
+        <tr><td>AS Timur (New York)</td><td>UTC−5</td><td><b>21.00 WIB</b></td><td>20.00 WIB</td></tr>
+        <tr><td>AS Barat (California)</td><td>UTC−8</td><td><b>00.00 WIB</b></td><td>23.00 WIB</td></tr>
+    </table>
+    <p class="src">* Australia, Eropa, Inggris, dan AS memakai jam musim panas (daylight saving time) di sebagian tahun. Indonesia tidak. Cek ulang di timeanddate.com sebelum interview.</p>
+    <h3>Cara menuliskannya di CV</h3>
+    <div class="box box--ex"><span class="tag">Contoh baris di header</span><span lang="en">Jakarta, Indonesia (GMT+7) · Available 9 AM–1 PM US Eastern</span></div>
+    <div class="box box--ex"><span class="tag">Contoh di summary</span><span lang="en">Comfortable working early mornings to overlap 4 hours with Australian teams.</span></div>
+    <div class="box box--tip"><span class="tag">Strategi</span>Klien Australia, Singapura, dan Eropa paling ramah untuk pemula di Indonesia: jam kerjanya masih bisa disesuaikan tanpa harus begadang setiap hari.</div>
+    <div class="foot"><span>© Queenova Tech · IG @queenovatech · WA 0819-4746-4105</span><span class="pg"></span></div>
+</section>
+
+<!-- 9 · PEMBATAS BAGIAN 2 -->
+<section class="page part">
+    <div class="num">02</div>
+    <div class="in">
+        <div class="over">Bagian 2</div>
+        <h2>Menulis<br>tiap bagian</h2>
+        <p>Rumus, contoh sebelum dan sesudah, dan kalimat siap pakai untuk setiap bagian CV.</p>
+        <ul>
+            <li><span>Anatomi CV satu kolom</span><span>→</span></li>
+            <li><span>Header &amp; summary</span><span>→</span></li>
+            <li><span>Pengalaman, skill, pendidikan</span><span>→</span></li>
+            <li><span>Menerjemahkan istilah Indonesia</span><span>→</span></li>
+        </ul>
+    </div>
+</section>
+
+<!-- 10 · ANATOMI -->
+<section class="page" id="p-anatomi">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 2</span><span>Anatomi CV</span></div>
+    <div class="kicker"><b>2.1</b> Kerangka</div>
+    <h2>Anatomi CV<br>satu kolom</h2>
+    <p>Satu kolom, urutan standar, judul bagian standar. Membosankan? Justru itu yang membuatnya mudah dibaca manusia dan mesin.</p>
+    <div class="anat">
+        <div class="paper">
+            <div style="height:9mm"><i>1</i>HEADER</div>
+            <div style="height:7mm"><i>2</i>SUMMARY</div>
+            <div style="height:6mm"><i>3</i>SKILLS</div>
+            <div style="height:30mm;align-items:flex-start;padding-top:1.4mm"><i>4</i>EXPERIENCE</div>
+            <div style="height:6mm"><i>5</i>EDUCATION</div>
+            <div style="height:6mm;margin:0"><i>6</i>EXTRAS</div>
+        </div>
+        <ul class="legend">
+            <li><i>1</i><div><b>Header</b>Nama, judul profesi, kota + zona waktu, email, nomor, LinkedIn, portofolio.</div></li>
+            <li><i>2</i><div><b>Summary</b>2–3 kalimat: siapa kamu, keahlian utama, bukti terbaik.</div></li>
+            <li><i>3</i><div><b>Skills</b>Dikelompokkan, berisi kata kunci dari lowongan. Tanpa grafik.</div></li>
+            <li><i>4</i><div><b>Experience</b>Bagian terpenting. Terbaru di atas, 3–5 poin hasil per posisi.</div></li>
+            <li><i>5</i><div><b>Education</b>Gelar, kampus, tahun. Fresh graduate boleh menaruhnya di atas Experience.</div></li>
+            <li><i>6</i><div><b>Extras</b>Sertifikat, proyek, bahasa, kegiatan sukarela. Pilih yang relevan.</div></li>
+        </ul>
+    </div>
+    <div class="box box--warn" style="margin-top:3.4mm"><span class="tag">Hindari</span>Tabel, kotak teks, dua kolom, header/footer Word untuk data kontak, dan PDF hasil desain gambar. Banyak sistem melewatkan header/footer dan tidak bisa membaca PDF berbentuk gambar.<sup class="r">3</sup></div>
+    <div class="box box--tip"><span class="tag">Font &amp; ukuran</span>Arial, Calibri, atau Inter ukuran 10–11. Nama 16–20. Margin 1,5–2 cm. Buat di Google Docs atau Word, lalu simpan sebagai PDF.</div>
+    <div class="foot"><span>© Queenova Tech · IG @queenovatech · WA 0819-4746-4105</span><span class="pg"></span></div>
+</section>
+
+<!-- 11 · HEADER -->
+<section class="page" id="p-header">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 2</span><span>Header</span></div>
+    <div class="kicker"><b>2.2</b> Header</div>
+    <h2>Header: tiga baris<br>yang menentukan</h2>
+    <div class="box box--ex"><span class="tag">Pola</span>
+        <div lang="en" style="font-size:8.2pt;line-height:1.5"><b style="font-size:11pt">Rina Putri Lestari</b><br><b style="color:var(--c-dark)">Customer Support Specialist · SaaS &amp; E-commerce</b><br>Bandung, Indonesia (GMT+7) · rina.lestari@email.com · +62 812-0000-1234<br>linkedin.com/in/rinalestari · rinalestari.notion.site</div>
+    </div>
+    <h3>Judul profesi: senjata yang paling diremehkan</h3>
+    <p>Baris di bawah nama adalah hal kedua yang dibaca. Samakan dengan judul posisi di lowongan, lalu tambahkan spesialisasimu.</p>
+    <div class="ba"><div>Fresh Graduate · Hardworking &amp; Fast Learner</div><div>Virtual Assistant · Calendar, Inbox &amp; Data Management</div></div>
+    <div class="ba"><div>Graphic Designer / Video Editor / Content Creator / Admin</div><div>Graphic Designer · Social Media &amp; Brand Assets</div></div>
+    <h3>Detail kecil yang sering salah</h3>
+    <ul class="dot">
+        <li><strong>Nomor telepon</strong> pakai kode negara: +62 812-…, bukan 0812-…</li>
+        <li><strong>Email</strong> berisi nama, bukan nama panggilan lucu.</li>
+        <li><strong>LinkedIn</strong> pakai URL pendek (atur di pengaturan profil LinkedIn).</li>
+        <li><strong>Alamat lengkap tidak perlu</strong>. Kota dan negara sudah cukup.</li>
+        <li><strong>Jangan taruh kontak di header/footer dokumen</strong> Word. Tulis di badan halaman.</li>
+    </ul>
+    <div class="foot"><span>© Queenova Tech · IG @queenovatech · WA 0819-4746-4105</span><span class="pg"></span></div>
+</section>
+
+<!-- 12 · SUMMARY -->
+<section class="page">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 2</span><span>Summary</span></div>
+    <div class="kicker"><b>2.3</b> Summary</div>
+    <h2>Summary: iklan<br>tiga kalimat</h2>
+    <p>Summary menjawab satu pertanyaan perekrut: "Kenapa saya harus membaca CV ini sampai habis?"</p>
+    <div class="formula">
+        <div><b>Siapa</b>judul + lama pengalaman</div><span>+</span>
+        <div><b>Keahlian</b>2–3 yang paling dicari</div><span>+</span>
+        <div><b>Bukti</b>satu hasil dengan angka</div><span>+</span>
+        <div><b>Remote</b>zona waktu / tools</div>
+    </div>
+    <div class="ba"><div lang="en">I am a hardworking and passionate person who loves to learn new things.</div><div lang="en">Customer support specialist with <i>3 years</i> of experience in e-commerce chat and email support. Handled <i>60+ tickets a day</i> while keeping a <i>4.8/5</i> satisfaction score. Comfortable with Zendesk, Slack, and working async across time zones (GMT+7).</div></div>
+    <h3>Tiga contoh siap tiru</h3>
+    <div class="box box--ex" lang="en"><span class="tag">Fresh graduate · Virtual Assistant</span>Detail-oriented business administration graduate with 2 years of part-time admin experience. Organized schedules and records for a 12-person student organization using Google Workspace and Trello. Available for US and Australian business hours.</div>
+    <div class="box box--ex" lang="en"><span class="tag">Pindah karier · dari bank ke Customer Support</span>Former bank teller with 4 years of front-line customer service, now focused on remote support. Resolved 80+ customer requests a day with zero cash errors for 18 months.</div>
+    <div class="box box--ex" lang="en"><span class="tag">Berpengalaman · Content Writer</span>SEO content writer with 5 years of experience writing for B2B SaaS brands. My articles reached the first page of Google for 40+ target keywords. Works independently with Notion, Ahrefs, and Google Docs.</div>
+    <div class="foot"><span>© Queenova Tech · IG @queenovatech · WA 0819-4746-4105</span><span class="pg"></span></div>
+</section>
+
+<!-- 13 · PENGALAMAN: RUMUS -->
+<section class="page">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 2</span><span>Pengalaman</span></div>
+    <div class="kicker"><b>2.4</b> Pengalaman kerja</div>
+    <h2>Ubah tugas<br>menjadi hasil</h2>
+    <p>Pakai rumus X-Y-Z yang dipopulerkan Laszlo Bock, mantan kepala SDM Google: <em>apa yang kamu capai, diukur dengan apa, dengan cara apa</em>.</p>
+    <div class="formula">
+        <div><b>Kata kerja</b>Reduced, Built, Grew</div><span>+</span>
+        <div><b>Hasil</b>apa yang berubah</div><span>+</span>
+        <div><b>Angka</b>berapa banyak</div><span>+</span>
+        <div><b>Cara</b>dengan apa</div>
+    </div>
+    <div class="ba"><div lang="en">Responsible for answering customer chats.</div><div lang="en">Answered <i>70+ customer chats daily</i> on Shopee and WhatsApp, keeping average reply time <i>under 3 minutes</i>.</div></div>
+    <div class="ba"><div lang="en">Made content for Instagram.</div><div lang="en">Grew a local bakery's Instagram from <i>900 to 4,200 followers</i> in 6 months with a weekly Reels calendar.</div></div>
+    <div class="ba"><div lang="en">Did data entry.</div><div lang="en">Entered and cleaned <i>3,000+ product records</i> in Google Sheets, cutting duplicate listings by <i>35%</i>.</div></div>
+    <div class="box box--tip"><span class="tag">Tidak punya angka pasti?</span>Pakai perkiraan jujur: <em>about</em>, <em>around</em>, <em>up to</em>. Hitung ulang dari ingatanmu: berapa chat per hari, berapa klien, berapa lama. Angka kecil yang jujur lebih baik daripada tanpa angka.</div>
+    <div class="foot"><span>© Queenova Tech · IG @queenovatech · WA 0819-4746-4105</span><span class="pg"></span></div>
+</section>
+
+<!-- 14 · PENGALAMAN: SINYAL REMOTE -->
+<section class="page">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 2</span><span>Sinyal remote</span></div>
+    <div class="kicker"><b>2.5</b> Siap kerja remote</div>
+    <h2>Buktikan kamu bisa<br>kerja tanpa diawasi</h2>
+    <p>Daftar tools di bagian Skills saja tidak cukup. Tunjukkan di poin pengalaman <strong>bagaimana</strong> kamu memakainya untuk bekerja dengan tim jarak jauh.<sup class="r">5</sup></p>
+    <table class="t2">
+        <tr><th>Yang dicari klien</th><th>Contoh kalimat</th></tr>
+        <tr><td>Komunikasi tertulis</td><td lang="en">Wrote weekly progress updates in Slack for a manager in another city.</td></tr>
+        <tr><td>Kerja mandiri</td><td lang="en">Managed 4 freelance clients at once, delivering 100% of projects on deadline.</td></tr>
+        <tr><td>Dokumentasi</td><td lang="en">Created 25 step-by-step guides in Notion so new admins could onboard alone.</td></tr>
+        <tr><td>Zona waktu</td><td lang="en">Worked 6 AM–2 PM WIB to overlap with an Australian team.</td></tr>
+        <tr><td>Rapat online</td><td lang="en">Led bi-weekly Zoom check-ins with 5 suppliers across Java and Bali.</td></tr>
+        <tr><td>Video async</td><td lang="en">Recorded Loom walkthroughs to explain design changes to clients.</td></tr>
+    </table>
+    <div class="box box--data"><span class="tag">Belum pernah kerja remote?</span>Tidak apa-apa. Kerja kelompok kuliah lewat Google Docs, mengurus toko online sendiri, freelance kecil, atau koordinasi organisasi lewat WhatsApp dan Zoom juga bukti kerja mandiri dan komunikasi jarak jauh. Tulis dengan jujur dan spesifik.</div>
+    <div class="box box--tip"><span class="tag">Cermin bahasa lowongan</span>Kalau lowongan menulis "distributed team", pakai "distributed team". Kalau menulis "async communication", pakai frasa yang sama persis.<sup class="r">5</sup></div>
+    <div class="foot"><span>© Queenova Tech · IG @queenovatech · WA 0819-4746-4105</span><span class="pg"></span></div>
+</section>
+
+<!-- 15 · SKILLS & PENDIDIKAN -->
+<section class="page">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 2</span><span>Skills &amp; pendidikan</span></div>
+    <div class="kicker"><b>2.6</b> Skills, bahasa, pendidikan</div>
+    <h2>Skills yang bisa<br>dibaca sekilas</h2>
+    <p>Kelompokkan, pakai nama resmi tools, dan buang grafik persentase. "Photoshop 80%" tidak menjelaskan apa pun.</p>
+    <div class="ba"><div lang="en">Skills: Microsoft Office ●●●●○ · Teamwork ●●●●● · Communication ●●●●○ · Canva ●●●○○</div><div lang="en"><b>Support tools:</b> Zendesk, Freshdesk, Gorgias · <b>Collaboration:</b> Slack, Notion, Google Workspace · <b>Data:</b> Google Sheets (VLOOKUP, pivot tables)</div></div>
+    <h3>Menulis kemampuan bahasa Inggris</h3>
+    <p class="mini">Jujur, dan pakai skala yang dikenal internasional. Jangan menulis "English: Good".</p>
+    <table class="t2">
+        <tr><th>Skala LinkedIn</th><th>Kira-kira setara</th><th>Artinya</th></tr>
+        <tr><td>Full professional</td><td>CEFR C1–C2</td><td>Lancar untuk rapat dan presentasi</td></tr>
+        <tr><td>Professional working</td><td>CEFR B2</td><td>Nyaman untuk pekerjaan sehari-hari</td></tr>
+        <tr><td>Limited working</td><td>CEFR B1</td><td>Lancar tertulis, lisan masih terbatas</td></tr>
+    </table>
+    <p class="mini">Punya skor tes? Tulis saja: <em lang="en">English: Professional working proficiency (EF SET C1, 2026)</em>. EF SET bisa diambil gratis secara online.</p>
+    <h3>Pendidikan</h3>
+    <div class="box box--ex" lang="en"><span class="tag">Pola</span><b>Bachelor of Economics, Management</b> — Universitas Padjadjaran, 2024<br>GPA 3.52/4.00 · Thesis: Customer retention in Indonesian e-commerce</div>
+    <ul class="dot mini">
+        <li>Tulis IPK hanya kalau ≥ 3,00 dan kamu lulus kurang dari 3 tahun lalu.</li>
+        <li>Sudah bekerja lebih dari 2 tahun? Pindahkan Education ke bawah Experience.</li>
+    </ul>
+    <div class="foot"><span>© Queenova Tech · IG @queenovatech · WA 0819-4746-4105</span><span class="pg"></span></div>
+</section>
+
+<!-- 16 · TERJEMAH ISTILAH -->
+<section class="page" id="p-terjemah">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 2</span><span>Menerjemahkan istilah</span></div>
+    <div class="kicker"><b>2.7</b> Kamus CV</div>
+    <h2>Menerjemahkan<br>pengalaman Indonesia</h2>
+    <p class="mini">Perekrut luar tidak mengenal istilah lokal. Pakai padanan yang dipakai di negara mereka.</p>
+    <div class="grp">Pendidikan</div>
+    <ul class="pairs">
+        <li><s>SMA</s><span>→</span><b>Senior High School Diploma</b></li>
+        <li><s>SMK</s><span>→</span><b>Vocational High School Diploma</b></li>
+        <li><s>D3</s><span>→</span><b>Diploma III (3-year Associate Degree)</b></li>
+        <li><s>S1 / Sarjana</s><span>→</span><b>Bachelor's Degree</b></li>
+        <li><s>IPK 3,52 dari 4</s><span>→</span><b>GPA 3.52/4.00</b></li>
+    </ul>
+    <div class="grp">Jabatan</div>
+    <ul class="pairs">
+        <li><s>Staf admin / Staf TU</s><span>→</span><b>Administrative Assistant</b></li>
+        <li><s>CS / Admin olshop</s><span>→</span><b>Customer Service Representative</b></li>
+        <li><s>SPG / SPB</s><span>→</span><b>Sales Promoter / Retail Sales Associate</b></li>
+        <li><s>Teller bank</s><span>→</span><b>Bank Teller</b></li>
+        <li><s>Guru honorer</s><span>→</span><b>Teacher (Contract)</b></li>
+        <li><s>Jualan online sendiri</s><span>→</span><b>Founder &amp; Operator, Online Store</b></li>
+        <li><s>Magang / PKL</s><span>→</span><b>Intern</b></li>
+        <li><s>Freelance serabutan</s><span>→</span><b>Freelance [bidang], Self-employed</b></li>
+    </ul>
+    <div class="grp">Lain-lain</div>
+    <ul class="pairs">
+        <li><s>Rp5.000.000</s><span>→</span><b>IDR 5 million (≈ USD 300)</b></li>
+        <li><s>Organisasi kampus (BEM, UKM)</s><span>→</span><b>Student Association / Club</b></li>
+        <li><s>KKN</s><span>→</span><b>Community Service Program</b></li>
+    </ul>
+    <p class="src">Kurs rupiah berubah. Hitung ulang dengan kurs terbaru saat menulis CV.</p>
+    <div class="foot"><span>© Queenova Tech · IG @queenovatech · WA 0819-4746-4105</span><span class="pg"></span></div>
+</section>
+
+<!-- 17 · BAHASA INGGRIS YANG SERING SALAH -->
+<section class="page">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 2</span><span>Bahasa Inggris</span></div>
+    <div class="kicker"><b>2.8</b> Bahasa</div>
+    <h2>Kalimat yang<br>sering keliru</h2>
+    <p class="mini">Kesalahan kecil membuat CV terasa diterjemahkan mesin. Ini yang paling sering muncul di CV pelamar Indonesia.</p>
+    <ul class="pairs">
+        <li><s>I am graduated from…</s><span>→</span><b>I graduated from…</b></li>
+        <li><s>Fresh graduate</s><span>→</span><b>Recent graduate</b></li>
+        <li><s>Handphone</s><span>→</span><b>Phone / Mobile</b></li>
+        <li><s>I have experiences in…</s><span>→</span><b>I have experience in…</b></li>
+        <li><s>Make a report</s><span>→</span><b>Prepared weekly reports</b></li>
+        <li><s>Become an admin</s><span>→</span><b>Worked as an administrator</b></li>
+        <li><s>Can operate computer</s><span>→</span><b>Proficient in Google Workspace</b></li>
+        <li><s>Discuss about the project</s><span>→</span><b>Discuss the project</b></li>
+        <li><s>Until now</s><span>→</span><b>Present</b></li>
+    </ul>
+    <h3>Kata kerja pembuka yang kuat</h3>
+    <div class="grid2 mini">
+        <div class="cell" lang="en"><h4>Melayani</h4><p>Resolved, Assisted, Handled, Supported, Responded</p></div>
+        <div class="cell" lang="en"><h4>Mengatur</h4><p>Organized, Coordinated, Scheduled, Managed, Streamlined</p></div>
+        <div class="cell" lang="en"><h4>Membuat</h4><p>Created, Designed, Wrote, Built, Produced</p></div>
+        <div class="cell" lang="en"><h4>Meningkatkan</h4><p>Increased, Grew, Improved, Reduced, Saved</p></div>
+    </div>
+    <div class="box box--tip" style="margin-top:2.6mm"><span class="tag">Waktu kalimat</span>Pekerjaan sekarang: kata kerja bentuk sekarang (<em lang="en">manage, write</em>). Pekerjaan lama: bentuk lampau (<em lang="en">managed, wrote</em>). Tanpa "I" di awal poin.</div>
+    <div class="foot"><span>© Queenova Tech · IG @queenovatech · WA 0819-4746-4105</span><span class="pg"></span></div>
+</section>
+
+<!-- 18 · PEMBATAS BAGIAN 3 -->
+<section class="page part">
+    <div class="num">03</div>
+    <div class="in">
+        <div class="over">Bagian 3</div>
+        <h2>Enam contoh<br>CV lengkap</h2>
+        <p>Semua dalam bahasa Inggris, satu kolom, siap ditiru. Kotak kuning menjelaskan kenapa bagian itu bekerja.</p>
+        <ul>
+            <li><span>Customer Support · pindah karier</span><span>01</span></li>
+            <li><span>Virtual Assistant · fresh graduate</span><span>02</span></li>
+            <li><span>Content Writer · berpengalaman</span><span>03</span></li>
+            <li><span>Graphic Designer · freelance</span><span>04</span></li>
+            <li><span>Social Media Specialist</span><span>05</span></li>
+            <li><span>Junior Web Developer</span><span>06</span></li>
+        </ul>
+    </div>
+</section>
+
+<!-- 19 · CV 1 CUSTOMER SUPPORT -->
+<section class="page" id="p-cv1">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 3 · Contoh 01</span><span>Customer Support</span></div>
+    <div class="kicker"><b>01</b> Pindah karier dari bank</div>
+    <h2 style="font-size:14pt;margin-bottom:2.4mm">Customer Support Specialist</h2>
+    <div class="cv" lang="en">
+        <div class="nm">Dewi Anggraini</div>
+        <div class="ti">Customer Support Specialist · Chat &amp; Email</div>
+        <div class="ct">Surabaya, Indonesia (GMT+7) · dewi.anggraini@email.com · +62 812-0000-2201 · linkedin.com/in/dewianggraini</div>
+        <div class="sec">Summary <span class="ann">bank → CS: tunjukkan skill yang terbawa</span></div>
+        <p>Customer-focused professional with 4 years of front-line banking service, now moving into remote support. Resolved 80+ customer requests a day with a 98% accuracy rate. Calm under pressure, clear in writing, and available for Australian and Singapore business hours.</p>
+        <div class="sec">Skills</div>
+        <p><b>Support:</b> Ticket handling, complaint resolution, FAQ writing · <b>Tools:</b> Zendesk (online training), Google Workspace, Slack, Trello · <b>Languages:</b> Indonesian (native), English (professional working, EF SET B2)</p>
+        <div class="sec">Experience</div>
+        <div class="row">Customer Service Representative<span>Mar 2023 – Present</span></div>
+        <div class="co">PT Bank Contoh Nusantara, Surabaya</div>
+        <ul>
+            <li>Handle 80+ walk-in and phone requests a day, from account issues to card blocking.</li>
+            <li>Kept a 4.7/5 customer satisfaction score for 6 straight quarters.</li>
+            <li>Wrote 15 FAQ answers now used by the whole branch team to reply faster.</li>
+        </ul>
+        <div class="row">Bank Teller<span>Jan 2021 – Feb 2023</span></div>
+        <div class="co">PT Bank Contoh Nusantara, Surabaya</div>
+        <ul>
+            <li>Processed 120+ transactions a day with zero cash discrepancies for 18 months.</li>
+            <li>Trained 3 new tellers on service standards and the transaction system.</li>
+        </ul>
+        <div class="sec">Remote support training <span class="ann">menutup celah pengalaman</span></div>
+        <ul>
+            <li>Customer Service Fundamentals, online course with final project (2026)</li>
+            <li>Practice project: built a 30-article help center for a mock e-commerce store in Notion</li>
+        </ul>
+        <div class="sec">Education</div>
+        <div class="row">Bachelor of Economics, Accounting<span>2020</span></div>
+        <div class="co">Universitas Contoh Surabaya · GPA 3.41/4.00</div>
+    </div>
+    <div class="cvnote">
+        <div><b>Kenapa berhasil</b>Pengalaman bank tidak dibuang. Diterjemahkan jadi bahasa customer support: volume, kepuasan, akurasi.</div>
+        <div><b>Tiru ini</b>Tambahkan bagian "training" atau "project" untuk membuktikan kamu sudah mulai belajar bidang barunya.</div>
+    </div>
+    <div class="foot"><span>© Queenova Tech · IG @queenovatech · WA 0819-4746-4105</span><span class="pg"></span></div>
+</section>
+
+<!-- 20 · CV 2 VIRTUAL ASSISTANT -->
+<section class="page">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 3 · Contoh 02</span><span>Virtual Assistant</span></div>
+    <div class="kicker"><b>02</b> Fresh graduate</div>
+    <h2 style="font-size:14pt;margin-bottom:2.4mm">Virtual Assistant</h2>
+    <div class="cv" lang="en">
+        <div class="nm">Fajar Nugroho</div>
+        <div class="ti">Virtual Assistant · Inbox, Calendar &amp; Data</div>
+        <div class="ct">Yogyakarta, Indonesia (GMT+7) · fajar.nugroho@email.com · +62 813-0000-4410 · fajarnugroho.notion.site</div>
+        <div class="sec">Summary</div>
+        <p>Organized business administration graduate with 2 years of part-time admin work. Keeps schedules, files, and spreadsheets tidy for busy people. Fast typist (65 WPM), comfortable with Google Workspace, and available 6 AM–2 PM WIB for Australian clients.</p>
+        <div class="sec">Skills</div>
+        <p><b>Admin:</b> Inbox management, calendar scheduling, data entry, travel research · <b>Tools:</b> Google Workspace, Microsoft Excel, Trello, Canva, Calendly · <b>English:</b> Professional working proficiency</p>
+        <div class="sec">Education <span class="ann">fresh grad: pendidikan di atas</span></div>
+        <div class="row">Bachelor of Business Administration<span>2025</span></div>
+        <div class="co">Universitas Contoh Yogyakarta · GPA 3.64/4.00</div>
+        <div class="sec">Experience</div>
+        <div class="row">Part-time Administrative Assistant<span>Aug 2023 – Jul 2025</span></div>
+        <div class="co">Faculty of Economics, Universitas Contoh Yogyakarta</div>
+        <ul>
+            <li>Scheduled 40+ meetings a month for 6 lecturers using a shared Google Calendar.</li>
+            <li>Digitized 2,500 student records into Google Sheets, making files searchable in seconds.</li>
+            <li>Answered 30+ student emails a day with ready-to-use reply templates.</li>
+        </ul>
+        <div class="row">Secretary, Student Entrepreneurship Club<span>2022 – 2024</span></div>
+        <div class="co">Universitas Contoh Yogyakarta</div>
+        <ul>
+            <li>Ran the club's Trello board and weekly online meetings for 25 members.</li>
+            <li>Organized a 3-day online bazaar with 18 student sellers and 1,200 visitors.</li>
+        </ul>
+        <div class="sec">Sample work <span class="ann">bukti nyata walau belum punya klien</span></div>
+        <ul>
+            <li>VA portfolio (Notion): inbox cleanup demo, weekly calendar template, travel itinerary sample</li>
+        </ul>
+    </div>
+    <div class="cvnote">
+        <div><b>Kenapa berhasil</b>Pengalaman kampus ditulis dengan angka dan tools yang sama dengan pekerjaan VA sungguhan.</div>
+        <div><b>Tiru ini</b>Buat portofolio Notion berisi 3 contoh kerja. Klien VA ingin melihat kerapianmu, bukan hanya membacanya.</div>
+    </div>
+    <div class="foot"><span>© Queenova Tech · IG @queenovatech · WA 0819-4746-4105</span><span class="pg"></span></div>
+</section>
+
+<!-- 21 · CV 3 CONTENT WRITER -->
+<section class="page">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 3 · Contoh 03</span><span>Content Writer</span></div>
+    <div class="kicker"><b>03</b> Berpengalaman</div>
+    <h2 style="font-size:14pt;margin-bottom:2.4mm">SEO Content Writer</h2>
+    <div class="cv" lang="en">
+        <div class="nm">Maya Sari Hutapea</div>
+        <div class="ti">SEO Content Writer · B2B SaaS &amp; Fintech</div>
+        <div class="ct">Medan, Indonesia (GMT+7) · maya.hutapea@email.com · +62 811-0000-7788 · mayahutapea.com/portfolio</div>
+        <div class="sec">Summary</div>
+        <p>SEO content writer with 5 years of experience creating long-form content for SaaS and fintech brands in the US and Southeast Asia. My articles ranked on Google's first page for 40+ target keywords. Works independently from brief to publish with Notion, Ahrefs, and WordPress.</p>
+        <div class="sec">Skills</div>
+        <p><b>Writing:</b> Blog posts, landing pages, case studies, email newsletters · <b>SEO:</b> Keyword research, on-page SEO, content briefs · <b>Tools:</b> Ahrefs, Google Search Console, WordPress, Grammarly, Notion · <b>English:</b> Full professional (C1)</p>
+        <div class="sec">Experience</div>
+        <div class="row">Freelance Content Writer<span>Jun 2022 – Present</span></div>
+        <div class="co">Self-employed · clients in the US, Singapore, and Indonesia <span class="ann">freelance = pengalaman sungguhan</span></div>
+        <ul>
+            <li>Write 8–10 long-form articles a month for 4 retained B2B SaaS clients.</li>
+            <li>Grew organic traffic for a US accounting software blog from 6,000 to 21,000 monthly visits in 10 months.</li>
+            <li>Built a content brief template that cut client revision rounds from 3 to 1.</li>
+        </ul>
+        <div class="row">Content Writer<span>Feb 2020 – May 2022</span></div>
+        <div class="co">PT Contoh Fintech Indonesia, Jakarta (remote from Medan)</div>
+        <ul>
+            <li>Published 150+ articles on personal finance, reaching 1.2 million readers in total.</li>
+            <li>Worked async with editors in Jakarta through Google Docs comments and Slack.</li>
+        </ul>
+        <div class="sec">Education</div>
+        <div class="row">Bachelor of Arts, English Literature<span>2019</span></div>
+        <div class="co">Universitas Contoh Sumatera Utara</div>
+        <div class="sec">Certifications</div>
+        <p>HubSpot Content Marketing Certification (2025) · Google Analytics Certification (2025)</p>
+    </div>
+    <div class="cvnote">
+        <div><b>Kenapa berhasil</b>Setiap poin menunjukkan dampak tulisan pada bisnis klien: trafik, peringkat, revisi.</div>
+        <div><b>Tiru ini</b>Sebut negara klien. "Clients in the US" langsung menjawab keraguan soal standar kerja internasional.</div>
+    </div>
+    <div class="foot"><span>© Queenova Tech · IG @queenovatech · WA 0819-4746-4105</span><span class="pg"></span></div>
+</section>
+
+<!-- 22 · CV 4 GRAPHIC DESIGNER -->
+<section class="page">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 3 · Contoh 04</span><span>Graphic Designer</span></div>
+    <div class="kicker"><b>04</b> Freelance, portofolio kuat</div>
+    <h2 style="font-size:14pt;margin-bottom:2.4mm">Graphic Designer</h2>
+    <div class="cv" lang="en">
+        <div class="nm">Bayu Pratama</div>
+        <div class="ti">Graphic Designer · Brand Identity &amp; Social Media</div>
+        <div class="ct">Denpasar, Indonesia (GMT+8) · bayu.pratama@email.com · +62 819-0000-3321 · behance.net/bayupratama <span class="ann">link portofolio di header</span></div>
+        <div class="sec">Summary</div>
+        <p>Graphic designer with 3 years of experience creating brand identities and social media assets for hospitality and lifestyle brands. Delivered 60+ projects for clients in Australia, the Netherlands, and Indonesia. Strong in Figma and Adobe Illustrator, with fast turnaround and clear design rationale.</p>
+        <div class="sec">Skills</div>
+        <p><b>Design:</b> Logo &amp; brand identity, social media templates, packaging, presentation decks · <b>Tools:</b> Figma, Adobe Illustrator, Photoshop, InDesign, Canva Pro · <b>Collaboration:</b> Slack, Loom, Trello</p>
+        <div class="sec">Experience</div>
+        <div class="row">Freelance Graphic Designer<span>Jan 2023 – Present</span></div>
+        <div class="co">Self-employed · Upwork Top Rated, 4.9/5 from 37 reviews</div>
+        <ul>
+            <li>Designed brand identities for 14 cafés and villas in Bali and Australia.</li>
+            <li>Created a 120-template Instagram kit that cut a client's weekly posting time by 5 hours.</li>
+            <li>Explained design choices to clients through short Loom videos, reducing revision rounds.</li>
+        </ul>
+        <div class="row">Junior Graphic Designer<span>Mar 2021 – Dec 2022</span></div>
+        <div class="co">Contoh Creative Studio, Denpasar</div>
+        <ul>
+            <li>Produced 40+ social media designs a week for 6 hospitality clients.</li>
+            <li>Designed menu and signage for a resort chain with 5 locations.</li>
+        </ul>
+        <div class="sec">Selected projects <span class="ann">2–3 proyek terbaik + link</span></div>
+        <ul>
+            <li>Rebrand of a Bali surf school: logo, website visuals, merchandise (behance.net/…/surf)</li>
+            <li>Packaging for a Melbourne coffee roaster: 4 bag designs, now sold in 30 cafés</li>
+        </ul>
+        <div class="sec">Education</div>
+        <div class="row">Diploma III (Associate Degree), Visual Communication Design<span>2021</span></div>
+        <div class="co">Politeknik Contoh Bali</div>
+    </div>
+    <div class="cvnote">
+        <div><b>Kenapa berhasil</b>Desainer dinilai dari karya. Link portofolio ada di header, dan proyek terbaik disebut dengan hasilnya.</div>
+        <div><b>Tiru ini</b>CV desainer tetap satu kolom dan polos. Tunjukkan kreativitas di portofolio, bukan di tata letak CV.</div>
+    </div>
+    <div class="foot"><span>© Queenova Tech · IG @queenovatech · WA 0819-4746-4105</span><span class="pg"></span></div>
+</section>
+
+<!-- 23 · CV 5 SOCIAL MEDIA -->
+<section class="page">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 3 · Contoh 05</span><span>Social Media Specialist</span></div>
+    <div class="kicker"><b>05</b> Dari UMKM ke klien luar</div>
+    <h2 style="font-size:14pt;margin-bottom:2.4mm">Social Media Specialist</h2>
+    <div class="cv" lang="en">
+        <div class="nm">Nadia Putri Ramadhani</div>
+        <div class="ti">Social Media Specialist · Instagram, TikTok &amp; Community</div>
+        <div class="ct">Makassar, Indonesia (GMT+8) · nadia.ramadhani@email.com · +62 821-0000-5590 · linkedin.com/in/nadiaramadhani</div>
+        <div class="sec">Summary</div>
+        <p>Social media specialist with 3 years of experience growing small business accounts on Instagram and TikTok. Grew a client's TikTok from zero to 48,000 followers in 8 months with a weekly content system. Data-driven, organized, and used to working with clients in different time zones.</p>
+        <div class="sec">Skills</div>
+        <p><b>Social:</b> Content calendars, short-form video, community management, paid boosts · <b>Analytics:</b> Meta Business Suite, TikTok Analytics, Google Sheets dashboards · <b>Tools:</b> CapCut, Canva, Later, Notion</p>
+        <div class="sec">Experience</div>
+        <div class="row">Social Media Manager (Contract)<span>Apr 2024 – Present</span></div>
+        <div class="co">Contoh Skincare, Singapore · remote</div>
+        <ul>
+            <li>Plan and publish 20 posts a month across Instagram and TikTok for the SEA market.</li>
+            <li>Raised average engagement rate from 1.8% to 4.6% by testing hooks and posting times.</li>
+            <li>Send a monthly performance report with 3 clear next steps to the marketing lead.</li>
+        </ul>
+        <div class="row">Founder &amp; Social Media Lead <span>Jan 2022 – Mar 2024</span></div>
+        <div class="co">Kue Contoh Makassar (family home bakery) <span class="ann">usaha keluarga = studi kasus</span></div>
+        <ul>
+            <li>Grew Instagram from 900 to 12,000 followers; 60% of orders came from Instagram DMs.</li>
+            <li>Built a TikTok account from zero to 48,000 followers in 8 months.</li>
+        </ul>
+        <div class="sec">Education &amp; certifications</div>
+        <div class="row">Bachelor of Communication Science<span>2021</span></div>
+        <div class="co">Universitas Contoh Makassar</div>
+        <p style="margin-top:.6mm">Meta Certified Digital Marketing Associate (2025)</p>
+    </div>
+    <div class="cvnote">
+        <div><b>Kenapa berhasil</b>Usaha keluarga ditulis sebagai pekerjaan sungguhan, lengkap dengan angka pertumbuhan.</div>
+        <div><b>Tiru ini</b>Selalu tulis angka sebelum dan sesudah: dari berapa menjadi berapa, dalam berapa bulan.</div>
+    </div>
+    <div class="foot"><span>© Queenova Tech · IG @queenovatech · WA 0819-4746-4105</span><span class="pg"></span></div>
+</section>
+
+<!-- 24 · CV 6 WEB DEVELOPER -->
+<section class="page">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 3 · Contoh 06</span><span>Junior Web Developer</span></div>
+    <div class="kicker"><b>06</b> Lulusan bootcamp</div>
+    <h2 style="font-size:14pt;margin-bottom:2.4mm">Junior Web Developer</h2>
+    <div class="cv" lang="en">
+        <div class="nm">Rizky Aditya</div>
+        <div class="ti">Junior Front-End Developer · React &amp; TypeScript</div>
+        <div class="ct">Semarang, Indonesia (GMT+7) · rizky.aditya@email.com · +62 857-0000-1203 · github.com/rizkyaditya · rizkyaditya.dev</div>
+        <div class="sec">Summary</div>
+        <p>Front-end developer focused on React and TypeScript, with 1 year of freelance experience and 6 shipped projects. Writes clean, tested code and clear pull request descriptions. Comfortable with async work through GitHub, Slack, and Linear.</p>
+        <div class="sec">Technical skills <span class="ann">dikelompokkan, nama resmi</span></div>
+        <p><b>Languages:</b> JavaScript, TypeScript, HTML, CSS · <b>Frameworks:</b> React, Next.js, Tailwind CSS · <b>Tools:</b> Git, GitHub Actions, Vercel, Figma · <b>Testing:</b> Jest, Playwright</p>
+        <div class="sec">Projects <span class="ann">proyek di atas pengalaman</span></div>
+        <div class="row">Booking dashboard for a Lombok dive shop<span>2025</span></div>
+        <ul>
+            <li>Built a Next.js dashboard that replaced a paper booking book; staff now confirm bookings in 1 minute.</li>
+            <li>Live: dive-demo.vercel.app · Code: github.com/rizkyaditya/dive-booking</li>
+        </ul>
+        <div class="row">Open-source contribution<span>2025</span></div>
+        <ul>
+            <li>Merged 4 pull requests to a React component library (accessibility fixes and docs).</li>
+        </ul>
+        <div class="sec">Experience</div>
+        <div class="row">Freelance Web Developer<span>Jul 2025 – Present</span></div>
+        <div class="co">Self-employed · 5 clients in Indonesia and Malaysia</div>
+        <ul>
+            <li>Built 5 marketing websites with Next.js, all scoring 95+ on Google Lighthouse performance.</li>
+            <li>Cut a client's page load time from 6.2s to 1.4s by optimizing images and fonts.</li>
+        </ul>
+        <div class="sec">Education</div>
+        <div class="row">Full-Stack Web Development Bootcamp (16 weeks)<span>2025</span></div>
+        <div class="row">Bachelor of Engineering, Electrical Engineering<span>2023</span></div>
+        <div class="co">Universitas Contoh Semarang</div>
+    </div>
+    <div class="cvnote">
+        <div><b>Kenapa berhasil</b>Developer junior dinilai dari kode. GitHub dan demo yang bisa diklik lebih kuat dari kata-kata.</div>
+        <div><b>Tiru ini</b>Setiap proyek: masalah apa, dibuat dengan apa, hasilnya apa, plus link demo dan kode.</div>
+    </div>
+    <div class="foot"><span>© Queenova Tech · IG @queenovatech · WA 0819-4746-4105</span><span class="pg"></span></div>
+</section>
+
+<!-- 25 · PEMBATAS BAGIAN 4 -->
+<section class="page part">
+    <div class="num">04</div>
+    <div class="in">
+        <div class="over">Bagian 4</div>
+        <h2>Klien freelance<br>&amp; pengiriman</h2>
+        <p>Klien Upwork jarang membaca CV. Mereka membaca profil dan proposalmu. Ini cara menulisnya, plus cara mengirim CV dengan benar.</p>
+        <ul>
+            <li><span>Judul &amp; overview profil Upwork</span><span>→</span></li>
+            <li><span>Template proposal singkat</span><span>→</span></li>
+            <li><span>Email lamaran &amp; nama file</span><span>→</span></li>
+            <li><span>Checklist sebelum kirim</span><span>→</span></li>
+        </ul>
+    </div>
+</section>
+
+<!-- 26 · PROFIL UPWORK -->
+<section class="page" id="p-upwork">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 4</span><span>Profil freelance</span></div>
+    <div class="kicker"><b>4.1</b> Upwork &amp; marketplace</div>
+    <h2>Profil: CV versi<br>etalase toko</h2>
+    <p>Upwork menyebut judul dan overview sebagai hal pertama yang dinilai klien. Hanya beberapa kalimat awal overview yang tampil di hasil pencarian.<sup class="r">6</sup></p>
+    <h3>Judul profil (maksimal 70 karakter)</h3>
+    <div class="ba"><div lang="en">Hardworking Freelancer | Admin | Design | Writing | Anything</div><div lang="en">Virtual Assistant for Real Estate Agents | Inbox, CRM &amp; Scheduling</div></div>
+    <div class="ba"><div lang="en">Graphic Designer</div><div lang="en">Brand Identity Designer for Cafés &amp; Hospitality | Logo + Social Kit</div></div>
+    <h3>Overview: dua kalimat pertama adalah iklannya</h3>
+    <div class="tpl" lang="en">
+        <p><u>Do you spend hours every week answering emails and fixing your calendar?</u> I help busy real estate agents get that time back.</p>
+        <p>I'm a virtual assistant with 2 years of admin experience. I manage inboxes, update CRMs (HubSpot, Follow Up Boss), and book showings, so you can focus on clients.</p>
+        <p><b>What you get:</b> replies within 2 hours during your business day, a daily end-of-day summary, and organized files you can find in seconds.</p>
+        <p>Based in Indonesia (GMT+7). Available 6 AM–2 PM WIB, which overlaps with Australian mornings. Message me with your biggest admin headache.</p>
+    </div>
+    <ul class="dot mini">
+        <li><strong>Mulai dari masalah klien</strong>, bukan "Hi, my name is…".</li>
+        <li><strong>Portofolio wajib diisi.</strong> Upwork menyebut klien melihat contoh kerja sebelum memutuskan siapa yang diwawancarai.<sup class="r">6</sup></li>
+    </ul>
+    <div class="foot"><span>© Queenova Tech · IG @queenovatech · WA 0819-4746-4105</span><span class="pg"></span></div>
+</section>
+
+<!-- 27 · PROPOSAL -->
+<section class="page">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 4</span><span>Proposal</span></div>
+    <div class="kicker"><b>4.2</b> Proposal</div>
+    <h2>Proposal lima<br>baris yang dibalas</h2>
+    <p>Klien membaca puluhan proposal untuk satu proyek. Yang dibalas biasanya yang pendek, spesifik, dan jelas sudah membaca deskripsi proyeknya.</p>
+    <div class="formula">
+        <div><b>1</b>Ulangi masalahnya</div><span>→</span>
+        <div><b>2</b>Bukti serupa</div><span>→</span>
+        <div><b>3</b>Rencana singkat</div><span>→</span>
+        <div><b>4</b>Ajakan</div>
+    </div>
+    <div class="tpl" lang="en">
+        <p>Hi <u>Sarah</u>,</p>
+        <p>You need <u>someone to answer customer emails for your Shopify store within 24 hours, especially during US mornings</u>.</p>
+        <p>I've done this for <u>a Singapore skincare brand</u>: <u>40–60 emails a day in Gorgias, with a 4.8/5 satisfaction score</u>. Here's a sample reply I wrote: <u>[link]</u></p>
+        <p>For your store, I'd start by <u>reading your last 50 tickets and drafting 10 reply templates</u> in the first week.</p>
+        <p>I'm available <u>8 PM–2 AM WIB (8 AM–2 PM US Eastern)</u>. Happy to do a quick paid test task first.</p>
+        <p>Dewi</p>
+    </div>
+    <p class="src">Bagian berwarna kuning: ganti sesuai proyek. Jangan kirim proposal yang sama ke semua klien.</p>
+    <div class="box box--warn"><span class="tag">Tanda bahaya dari "klien"</span>Diminta pindah ke Telegram atau WhatsApp sebelum kontrak dimulai, diminta membayar biaya pelatihan atau alat, atau dibayar di luar platform. Tolak. Itu pola penipuan.</div>
+    <div class="foot"><span>© Queenova Tech · IG @queenovatech · WA 0819-4746-4105</span><span class="pg"></span></div>
+</section>
+
+<!-- 28 · PENGIRIMAN -->
+<section class="page">
+    <div class="rail"></div>
+    <div class="run"><span>Bagian 4</span><span>Pengiriman</span></div>
+    <div class="kicker"><b>4.3</b> Mengirim lamaran</div>
+    <h2>Detail kecil<br>saat mengirim</h2>
+    <h3>Nama file</h3>
+    <div class="ba"><div>CV terbaru FIX banget (2).pdf</div><div>Dewi-Anggraini-Customer-Support-Resume.pdf</div></div>
+    <h3>PDF atau Word?</h3>
+    <p>Ikuti instruksi lowongan. Kalau tidak disebut, kirim <strong>PDF yang dibuat dari Google Docs atau Word</strong> (teksnya bisa diblok dan disalin), bukan hasil ekspor gambar dari aplikasi desain. Sumber-sumber ATS sendiri tidak sepakat mana yang lebih baik, jadi instruksi lowongan selalu menang.<sup class="r">3</sup></p>
+    <h3>Email lamaran singkat</h3>
+    <div class="tpl" lang="en">
+        <p><b>Subject:</b> Application: <u>Customer Support Specialist</u> – <u>Dewi Anggraini</u></p>
+        <p>Hi <u>Hiring Team</u>,</p>
+        <p>I'd like to apply for the <u>Customer Support Specialist</u> role I saw on <u>We Work Remotely</u>. I bring <u>4 years of front-line customer service</u> and I'm available during <u>Australian business hours</u>.</p>
+        <p>My resume is attached. I'd be glad to talk at a time that suits you.</p>
+        <p>Best regards,<br><u>Dewi Anggraini</u> · <u>linkedin.com/in/dewianggraini</u></p>
+    </div>
+    <h3>LinkedIn harus sama dengan CV</h3>
+    <p class="mini">Perekrut hampir selalu membuka LinkedIn setelah membaca CV. Samakan judul profesi, tanggal kerja, dan nama perusahaan. Perbedaan kecil membuat mereka ragu.</p>
+    <div class="foot"><span>© Queenova Tech · IG @queenovatech · WA 0819-4746-4105</span><span class="pg"></span></div>
+</section>
+
+<!-- 29 · CHECKLIST -->
+<section class="page">
+    <div class="rail"></div>
+    <div class="run"><span>Penutup</span><span>Checklist</span></div>
+    <div class="kicker"><b>Cek akhir</b> 15 poin</div>
+    <h2>Sebelum klik<br>"Submit"</h2>
+    <ul class="chk">
+        <li>Judul profesi di bawah nama sama dengan posisi di lowongan.</li>
+        <li>Kota, negara, dan zona waktu (GMT+7/8/9) tertulis di header.</li>
+        <li>Nomor telepon pakai +62. Email profesional.</li>
+        <li>Tanpa foto, tanggal lahir, agama, dan status (kecuali diminta).</li>
+        <li>Satu kolom, tanpa tabel, kotak teks, ikon, dan grafik skill.</li>
+        <li>Summary 2–3 kalimat, ada satu angka atau hasil.</li>
+        <li>Setiap poin pengalaman diawali kata kerja, tanpa "Responsible for".</li>
+        <li>Sebagian besar poin punya angka yang jujur.</li>
+        <li>Ada bukti siap kerja remote: tools, kerja mandiri, zona waktu.</li>
+        <li>Istilah lokal sudah diterjemahkan (S1, SMK, staf TU, dll.).</li>
+        <li>Ejaan konsisten: Amerika atau Inggris.</li>
+        <li>Kata kunci dari lowongan muncul, hanya yang benar-benar kamu kuasai.</li>
+        <li>Semua link bisa diklik dan sudah dites dari PDF.</li>
+        <li>Nama file rapi: Nama-Posisi-Resume.pdf.</li>
+        <li>Sudah dibaca ulang dan dicek dengan Grammarly atau teman.</li>
+    </ul>
+    <div class="box box--tip" style="margin-top:3mm"><span class="tag">Mau CV-mu dicek?</span>Layanan <strong>Review CV</strong> Remote Kerja: CV-mu dibaca dan dikoreksi manual. Hubungi WhatsApp <strong>0819-4746-4105</strong>.</div>
+    <div class="foot"><span>© Queenova Tech · IG @queenovatech · WA 0819-4746-4105</span><span class="pg"></span></div>
+</section>
+
+<!-- 30 · SUMBER -->
+<section class="page">
+    <div class="rail"></div>
+    <div class="run"><span>Penutup</span><span>Sumber</span></div>
+    <div class="kicker"><b>Sumber</b></div>
+    <h2 style="font-size:15pt">Riset di balik ebook ini</h2>
+    <ol class="refs">
+        <li>Jobseeker. HR trends and hiring statistics (survei 1.013 profesional HR).<a href="https://www.jobseeker.com/en/resume/articles/2025-hr-trends-hiring-statistics">jobseeker.com/en/resume/articles/2025-hr-trends-hiring-statistics</a></li>
+        <li>Novorésumé. The Hiring Landscape: survei profesional HR.<a href="https://novoresume.com/career-blog/hr-survey">novoresume.com/career-blog/hr-survey</a></li>
+        <li>Workable. How an ATS reads resumes; Jobscan. ATS resume formatting mistakes.<a href="https://resources.workable.com/blog/how-ATS-reads-resumes/">resources.workable.com/blog/how-ATS-reads-resumes</a><a href="https://www.jobscan.co/blog/resume-mistakes/">jobscan.co/blog/resume-mistakes</a></li>
+        <li>TopCV. How do CVs differ from country to country?; Robert Half Australia. Should I put my photo on my resume?<a href="https://topcv.co.uk/career-advice/international-cv-differences">topcv.co.uk/career-advice/international-cv-differences</a><a href="https://www.roberthalf.com/au/en/insights/career-development/should-i-put-my-photo-my-resume-our-advice-no">roberthalf.com/au/en/insights/career-development/should-i-put-my-photo-my-resume-our-advice-no</a></li>
+        <li>We Work Remotely. The perfect remote resume in 2026; What great remote work experience looks like.<a href="https://weworkremotely.com/blog/the-perfect-remote-resume-in-2026-key-trends-ats-keywords-and-formatting-tips">weworkremotely.com/blog/the-perfect-remote-resume-in-2026…</a><a href="https://weworkremotely.com/blog/what-great-remote-work-experience-actually-looks-like">weworkremotely.com/blog/what-great-remote-work-experience…</a></li>
+        <li>Upwork. Why a great title and overview matter; Freelancer profile tips; Portfolio guide.<a href="https://www.upwork.com/resources/upwork-profiles-why-a-great-title-and-overview-can-make-a-difference">upwork.com/resources/upwork-profiles-why-a-great-title-and-overview…</a><a href="https://www.upwork.com/resources/portfolio-guide">upwork.com/resources/portfolio-guide</a></li>
+    </ol>
+    <p class="small muted" style="margin-top:3mm">Sebagian besar survei di atas diterbitkan oleh perusahaan layanan karier dan sebagian besar respondennya dari Amerika Serikat. Angkanya dipakai sebagai gambaran umum, bukan aturan pasti untuk setiap perekrut.</p>
+    <div class="foot"><span>© Queenova Tech · IG @queenovatech · WA 0819-4746-4105</span><span class="pg"></span></div>
+</section>
+
+<!-- 31 · SAMPUL BELAKANG -->
+<section class="page dark">
+    <div class="dots"></div>
+    <div class="cover-in" style="top:28mm">
+        <div class="over" style="color:var(--lt)">Terima kasih sudah membaca</div>
+        <h1 style="font-size:26pt;font-weight:800;letter-spacing:-.04em;line-height:1;margin:4mm 0">Sekarang giliran<br><span style="color:var(--lt)">CV-mu dilirik.</span></h1>
+        <p style="font-size:10pt;color:#d6d3cb;max-width:105mm">Kirim kabar kalau kamu dapat panggilan interview atau klien pertama. Kami ikut senang.</p>
+        <div class="contact">
+            <div><span>Instagram</span><b><a href="https://instagram.com/queenovatech">@queenovatech</a></b></div>
+            <div><span>WhatsApp</span><b><a href="https://wa.me/6281947464105">0819-4746-4105</a></b></div>
+        </div>
+    </div>
+    <div class="cover-foot" style="display:block">
+        <div class="brand" style="margin-bottom:3mm">Remote Kerja</div>
+        <div style="font-size:7pt;line-height:1.6">© 2026 Queenova Tech. Hak cipta dilindungi undang-undang.<br>Dilarang memperbanyak, membagikan, atau menjual ulang tanpa izin tertulis.</div>
+    </div>
+</section>
+
+<script>
+// Nomor halaman dan daftar isi otomatis.
+(function () {
+    function run() {
+        var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+        pages.forEach(function (pg, i) { var s = pg.querySelector('.pg'); if (s) s.textContent = i + 1; });
+        document.querySelectorAll('[data-to]').forEach(function (s) {
+            var t = document.getElementById(s.getAttribute('data-to'));
+            if (t) s.textContent = pages.indexOf(t) + 1;
+        });
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(run); else window.addEventListener('load', run);
+})();
+</script>
+<script src="../_shared/overflow-check.js"></script>
+</body>
+</html>

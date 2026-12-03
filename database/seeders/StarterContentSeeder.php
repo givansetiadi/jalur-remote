@@ -29,6 +29,7 @@ class StarterContentSeeder extends Seeder
                 'tagline' => 'Panduan 30 menit menemukan modal dan arah kerja remote yang paling cocok untukmu.',
                 'features' => ['16 halaman, nyaman dibaca di HP', 'Lembar kerja daftar pengalaman', 'Kuis minat: profesi remote yang cocok', 'Kartu Arah Karier untuk diisi'],
                 'price' => 0, 'compare_price' => null, 'badge' => 'Gratis', 'is_featured' => false, 'sort_order' => 0,
+                'lynk_url' => 'https://lynk.id/ivansetiadi/q1zq4g9162p8',
                 'description' => "Step 01 dari 7 langkah jadi remote worker, dalam bentuk ebook.\n\n## Isinya\n- Cara mengubah pengalaman sehari-hari menjadi skill yang dicari perekrut\n- Tabel level bahasa Inggris dan peluang kerjanya\n- Cek modal teknis sebelum melamar\n- Kerja tetap, freelance, atau sampingan: mana yang cocok\n- Kuis minat dan Kartu Arah Karier\n\n> Gratis. Ambil di lynk.id, file langsung dikirim ke email kamu.",
             ],
             'ebook-kenali-dirimu-lengkap' => [
@@ -36,6 +37,7 @@ class StarterContentSeeder extends Seeder
                 'tagline' => 'Audit diri 6 lensa untuk menemukan profesi remote yang paling masuk akal kamu kejar.',
                 'features' => ['41 halaman, 4 lembar kerja, 3 asesmen berskor', 'Kuis minat karier RIASEC 24 soal', '8 profil profesi remote + matriks kecocokan', 'Rencana aksi 30 hari'],
                 'price' => 29000, 'compare_price' => null, 'badge' => 'Edisi Lengkap', 'is_featured' => false, 'sort_order' => 1,
+                'lynk_url' => 'https://lynk.id/ivansetiadi/e50ypoj02wg5',
                 'description' => "Versi lengkap dari ebook gratis Kenali Dirimu, untuk kamu yang ingin arah karier remote yang benar-benar dipikirkan, bukan tebakan.\n\n## Isinya\n- **Peta medan**: 4 bentuk kerja remote, mitos vs fakta, apa yang dicari perusahaan, dan tantangan nyatanya\n- **Audit diri 6 lensa**: pengalaman, skill, minat (kuis RIASEC), kecocokan dengan kerja remote, bahasa Inggris (standar CEFR), serta modal teknis, waktu, dan keuangan\n- **Sintesis**: 8 profil profesi remote, matriks kecocokan, 2 studi kasus, Kartu Arah Karier, dan rencana 30 hari\n\n## Disusun dari data\nMengacu pada EF English Proficiency Index 2025, standar CEFR dari Council of Europe, model minat karier Holland (RIASEC), riset tentang skill kerja remote, dan contoh syarat dari lowongan nyata. Semua sumber dicantumkan di halaman referensi.\n\n> Format PDF A5, nyaman dibaca di HP dan bisa dicetak. File langsung dikirim ke email setelah pembayaran di lynk.id.",
             ],
             'tabel-profesi-remote' => [
@@ -43,6 +45,7 @@ class StarterContentSeeder extends Seeder
                 'tagline' => 'Bandingkan 8 profesi remote dalam satu tabel, lengkap dengan kata kunci lowongannya.',
                 'features' => ['Perbandingan 8 profesi dalam 1 tabel', 'Level bahasa Inggris & lama belajar', 'Cocok untukmu jika…', 'Kata kunci untuk mencari lowongan'],
                 'price' => 0, 'compare_price' => null, 'badge' => 'Gratis', 'is_featured' => false, 'sort_order' => 2,
+                'lynk_url' => 'https://lynk.id/ivansetiadi/kxpd96p2qvg7',
                 'description' => "Gambaran cepat 8 profesi remote untuk Step 02: customer support, virtual assistant, content writer, social media specialist, graphic designer, digital marketer, data analyst, dan web developer.\n\n> Gratis. Ambil di lynk.id, file langsung dikirim ke email kamu.",
             ],
             'peta-profesi-remote' => [
@@ -50,6 +53,7 @@ class StarterContentSeeder extends Seeder
                 'tagline' => '8 profesi remote dibedah lengkap supaya kamu memilih dengan data, bukan ikut-ikutan.',
                 'features' => ['39 halaman, 3 halaman per profesi', 'Contoh hari kerja, skill & tools dari lowongan', 'Jenjang karier & data gaji pasar', 'Matriks keputusan + riset 10 lowongan'],
                 'price' => 29000, 'compare_price' => null, 'badge' => 'Edisi Lengkap', 'is_featured' => false, 'sort_order' => 3,
+                'lynk_url' => 'https://lynk.id/ivansetiadi/8nmj984jwjm6',
                 'description' => "Ebook Step 02 dari seri Remote Kerja. Setiap profesi dibahas dalam tiga halaman dengan susunan yang sama, supaya mudah dibandingkan.\n\n## Setiap profil berisi\n- Contoh satu hari kerja dan tugas utama\n- Skill dan tools yang paling sering diminta lowongan\n- Kata kunci untuk mencari lowongan\n- Jenjang karier, plus-minus, dan cocok untuk siapa\n- Data gaji pasar Indonesia dari JobStreet (bila tersedia)\n- Langkah pertama yang bisa dilakukan minggu ini\n\n## Untuk memutuskan\nMatriks keputusan berbobot, lembar riset 10 lowongan, cara riset gaji sendiri, dan Kartu Keputusan Profesi.\n\n## Disusun dari data\nO*NET, Stack Overflow Developer Survey 2025, LinkedIn Skills on the Rise 2026, analisis lowongan data analyst, dan halaman gaji JobStreet Indonesia. Semua sumber dicantumkan.\n\n> Format PDF A5. File langsung dikirim ke email setelah pembayaran di lynk.id.",
             ],
             'checklist-cv-remote' => [
@@ -57,6 +61,7 @@ class StarterContentSeeder extends Seeder
                 'tagline' => 'Cek CV kamu dalam 10 menit sebelum kirim lamaran ke perusahaan remote.',
                 'features' => ['20 poin cek CV ramah ATS', 'Rumus & contoh kalimat pencapaian per profesi', '60 kata kerja bahasa Inggris untuk CV', 'PDF 10 halaman, siap cetak'],
                 'price' => 0, 'compare_price' => null, 'badge' => 'Gratis', 'is_featured' => false, 'sort_order' => 1,
+                'lynk_url' => 'https://lynk.id/ivansetiadi/43xlnw6kj80m',
                 'description' => "Mulai dari sini kalau kamu belum yakin CV-mu sudah layak dikirim.\n\n## Untuk siapa?\n- Fresh graduate yang baru menyusun CV pertama\n- Karyawan kantor yang mau pindah ke kerja remote\n\n> Ambil gratis di lynk.id, file langsung dikirim ke email kamu.",
             ],
             'starter-kit-cv-remote' => [
@@ -65,11 +70,13 @@ class StarterContentSeeder extends Seeder
                 'features' => [
                     '10 template CV ATS (Word & Google Docs), versi Indonesia + Inggris',
                     '6 template cover letter bahasa Inggris per profesi',
-                    'Template email lamaran & follow-up',
+                    '8 template email lamaran & follow-up (Inggris + Indonesia)',
                     'Template profil LinkedIn',
-                    'Tracker lamaran (Google Sheets)',
+                    'Tracker lamaran (Excel & Google Sheets)',
+                    'Panduan pemakaian PDF',
                 ],
                 'price' => 49000, 'compare_price' => null, 'badge' => null, 'is_featured' => true, 'sort_order' => 2,
+                'lynk_url' => 'https://lynk.id/ivansetiadi/7y0m31ppz1ky',
                 'description' => "## Kenapa paket ini?\nLoker remote bisa dilamar orang dari banyak kota, bahkan banyak negara, jadi pelamarnya banyak. Banyak perusahaan menyaring lamaran dengan sistem ATS. CV yang formatnya sulit dibaca sistem berisiko salah terbaca atau terlewat.\n\nPaket ini berisi template satu kolom yang aman dibaca ATS, dengan contoh isi untuk posisi remote yang paling sering dibuka: customer support, virtual assistant, penulis konten, social media, dan desainer.\n\n## Cara pakai\n1. Pilih template sesuai profesi\n2. Ganti contoh isi dengan pengalamanmu\n3. Pakai tracker untuk mencatat setiap lamaran\n\n> Bayar sekali, file bisa dipakai selamanya.",
             ],
             'database-loker-remote' => [
@@ -83,7 +90,8 @@ class StarterContentSeeder extends Seeder
                     'Daftar situs loker remote tepercaya',
                     'Format Excel & Google Sheets, bisa difilter',
                 ],
-                'price' => 39000, 'compare_price' => null, 'badge' => 'Baru', 'is_featured' => false, 'sort_order' => 3,
+                // Tidak dijual lagi: halaman /loker sekarang hanya mengarahkan ke sumber loker resmi.
+                'price' => 39000, 'compare_price' => null, 'badge' => 'Baru', 'is_featured' => false, 'sort_order' => 3, 'is_published' => false,
                 'description' => "Berhenti scroll tanpa arah. Simpan daftar ini dan cek halaman karier perusahaan incaranmu setiap minggu.\n\n## Yang tidak ada di file ini\nKami **tidak** menjual email atau nomor pribadi HRD. Semua link mengarah ke halaman karier resmi perusahaan.",
             ],
             'bank-jawaban-interview' => [
@@ -98,6 +106,52 @@ class StarterContentSeeder extends Seeder
                 ],
                 'price' => 35000, 'compare_price' => null, 'badge' => null, 'is_featured' => false, 'sort_order' => 4,
                 'description' => "Interview dengan perusahaan luar negeri lewat video call bisa bikin grogi. Latih jawabanmu dulu supaya tetap tenang.\n\n## Contoh pertanyaan\n- *Why do you want to work remotely?*\n- *How do you manage your time without supervision?*\n- *Tell me about a time you handled an angry customer.*",
+            ],
+            'ebook-cv-klien-luar-negeri' => [
+                'name' => 'Ebook CV yang Dilirik Klien Luar Negeri',
+                'tagline' => 'Contoh penulisan dan format CV bahasa Inggris untuk kerja remote dan klien internasional.',
+                'features' => [
+                    '6 contoh CV lengkap bahasa Inggris (CS, VA, writer, desainer, sosmed, developer)',
+                    'Aturan CV per negara: foto, data pribadi, panjang, ejaan',
+                    '30+ contoh kalimat sebelum & sesudah',
+                    'Kamus istilah Indonesia ke Inggris (S1, SMK, staf TU, dll.)',
+                    'Profil Upwork & template proposal',
+                    'PDF 31 halaman',
+                ],
+                'price' => 39000, 'compare_price' => null, 'badge' => 'Baru', 'is_featured' => false, 'sort_order' => 4,
+                'lynk_url' => 'https://lynk.id/ivansetiadi/p4q3n1nym9nm',
+                'description' => "Lowongan remote dibuka untuk pelamar dari banyak negara. CV-mu dibaca berdampingan dengan CV dari Filipina, India, dan Eropa. Ebook ini menunjukkan format dan cara menulis yang mudah dipahami perekrut dan klien luar negeri.\n\n## Isinya\n- Yang dilihat perekrut dalam 30 detik pertama\n- Aturan CV untuk AS, Inggris, Australia, dan Eropa\n- Tabel jam kerja negara klien dalam WIB\n- Rumus menulis summary dan poin pengalaman\n- 6 contoh CV lengkap yang bisa langsung ditiru\n- Profil Upwork, proposal, dan email lamaran\n\n> Semua contoh berbahasa Inggris, dengan penjelasan dalam bahasa Indonesia.",
+            ],
+            '100-remote-job-websites' => [
+                'name' => 'Ebook 100+ Remote Job Websites',
+                'tagline' => 'Direktori 129 situs tempat mencari kerja remote dan klien luar negeri. Semua dicek masih aktif.',
+                'features' => [
+                    '129 situs dalam 12 kategori, semua bisa diklik',
+                    'Dicek aktif satu per satu: tanpa situs mati atau domain dijual',
+                    '11 platform khusus Indonesia',
+                    'Strategi memilih situs sesuai level pengalaman',
+                    'Tanda bahaya loker palsu & cara cek lokasi yang diterima',
+                    'PDF 29 halaman',
+                ],
+                'price' => 29000, 'compare_price' => null, 'badge' => 'Baru', 'is_featured' => false, 'sort_order' => 5,
+                'lynk_url' => 'https://lynk.id/ivansetiadi/xoym1zl8o0kw',
+                'description' => "Banyak daftar situs kerja remote di internet berisi situs yang sudah tutup, berganti pemilik, atau domainnya dijual. Daftar ini dicek satu per satu pada Desember 2026.\n\n## Isinya\n- Papan loker remote, portal besar, dan startup\n- Situs khusus developer, desainer, penulis, dan penerjemah\n- Marketplace freelance global dan Indonesia\n- Platform melatih AI dan tugas mikro\n- Lowongan PBB, organisasi sosial, dan relawan online\n- Rutinitas mingguan dan checklist sebelum melamar\n\n> Kami tidak menerima bayaran dari situs mana pun yang dicantumkan.",
+            ],
+            '50-jawaban-interview-luar-negeri' => [
+                'name' => 'Ebook 50 Contoh Jawaban Interview Remote Luar Negeri',
+                'tagline' => 'Pertanyaan khas perusahaan luar negeri, dibedah satu per satu: yang dinilai, contoh jawaban, dan jebakannya.',
+                'features' => [
+                    '50 pertanyaan, satu halaman penuh per pertanyaan',
+                    'Struktur jawaban diberi warna: konteks, aksi, hasil, kaitan',
+                    'Gaji dalam USD, status kontraktor, zona waktu, AI, tes take-home',
+                    'Jawaban yang menjatuhkan + pertanyaan lanjutan',
+                    '100 frasa kunci bahasa Inggris + artinya',
+                    'Lembar bank cerita & rencana latihan 7 hari',
+                    'PDF 69 halaman',
+                ],
+                'price' => 39000, 'compare_price' => null, 'badge' => 'Baru', 'is_featured' => false, 'sort_order' => 4,
+                'lynk_url' => 'https://lynk.id/ivansetiadi/re4v673jewqo',
+                'description' => "Interview dengan perusahaan luar negeri punya pertanyaan yang jarang muncul di interview lokal: gaji dalam dolar, status kontraktor, zona waktu, kerja async, dan pemakaian AI. Ebook ini membedah 50 pertanyaan itu satu per satu.\n\n## Di setiap halaman\n- Yang sebenarnya dinilai pewawancara\n- Contoh jawaban bahasa Inggris dengan struktur berwarna\n- Jawaban yang sering diucapkan tapi menjatuhkan\n- Pertanyaan lanjutan yang biasanya menyusul\n- Frasa kunci dan kotak latihan\n\n> Berbeda dari Bank Jawaban Interview Remote: ebook ini lebih sedikit pertanyaan, tapi jauh lebih dalam per pertanyaan.",
             ],
         ];
 
@@ -308,6 +362,107 @@ MD,
     private function posts(): void
     {
         $items = [
+            'tempat-cari-kerja-remote-upwork-dan-lainnya' => [
+                'title' => 'Tempat Cari Kerja Remote: Upwork, Fiverr, dan Alternatifnya',
+                'category' => 'panduan',
+                'excerpt' => 'Peta lengkap tempat mencari klien dan loker remote dari Indonesia: cara kerjanya, potongan biayanya, dan cocok untuk siapa.',
+                'body' => <<<'MD'
+Bingung harus mulai dari mana? Tempat mencari kerja remote ada 3 jenis, dan cara mainnya berbeda:
+
+1. **Marketplace freelance**: kamu dibayar per proyek, platform jadi perantara pembayaran (contoh: Upwork, Fiverr)
+2. **Papan loker remote**: kamu melamar jadi karyawan atau kontrak bulanan di perusahaan (contoh: We Work Remotely)
+3. **Situs loker umum dengan filter remote**: lowongan biasa yang bisa dikerjakan dari rumah (contoh: LinkedIn, Glints)
+
+Pilih yang sesuai tujuanmu. Kalau butuh penghasilan cepat dan fleksibel, mulai dari marketplace. Kalau ingin gaji tetap tiap bulan, fokus ke papan loker.
+
+## Marketplace freelance luar negeri
+
+### Upwork
+[upwork.com](https://www.upwork.com): marketplace freelance terbesar. Klien memasang proyek, kamu mengirim **proposal** untuk melamar.
+
+- **Cocok untuk:** penulis, desainer, developer, virtual assistant, admin data, customer support
+- **Cara kerja:** setiap proposal butuh **Connects** (kredit lamaran). Akun gratis dapat jatah Connects bulanan, sisanya dibeli
+- **Potongan:** biaya layanan untuk freelancer bervariasi per kontrak (Upwork menyebut kisaran 0–15%). Persentasenya ditampilkan sebelum kamu mengirim proposal
+- **Tips:** profil harus lengkap dan spesifik. Lamar proyek kecil dulu untuk mengumpulkan ulasan bintang 5 pertama
+- **Tantangan:** persaingan ketat dan profil baru kadang butuh waktu untuk disetujui
+
+### Fiverr
+[fiverr.com](https://www.fiverr.com): kebalikan Upwork. Kamu **memajang jasa** dalam bentuk paket (disebut *gig*), lalu klien yang datang membeli.
+
+- **Cocok untuk:** jasa yang bisa dipaketkan dengan jelas, misalnya desain logo, edit video pendek, terjemahan, voice over
+- **Potongan:** sekitar 20% dari setiap pesanan
+- **Tips:** buat 3 paket harga (Basic, Standard, Premium), judul gig berisi kata kunci yang dicari pembeli, dan contoh karya di gambar sampul
+- **Tantangan:** gig baru bisa sepi berminggu-minggu sampai dapat ulasan pertama
+
+### Freelancer.com
+[freelancer.com](https://www.freelancer.com): mirip Upwork, pakai sistem bid (penawaran) per proyek. Potongan untuk freelancer umumnya sekitar 10% dari nilai proyek. Banyak proyek kecil, tapi juga banyak penawaran harga sangat murah.
+
+### Contra
+[contra.com](https://contra.com): platform portofolio + freelance yang **tidak memotong komisi dari freelancer**. Cocok untuk desainer, developer, dan kreator yang sudah punya contoh karya rapi.
+
+### Toptal
+[toptal.com](https://www.toptal.com): hanya menerima freelancer berpengalaman lewat seleksi berlapis. Bayarannya tinggi, tapi bukan untuk pemula. Simpan sebagai target jangka panjang.
+
+## Marketplace freelance lokal
+
+Belum percaya diri berbahasa Inggris? Mulai dari klien Indonesia dulu:
+
+- [Projects.co.id](https://projects.co.id): proyek dari klien Indonesia, dari penulisan sampai pemrograman
+- [Fastwork.id](https://fastwork.id): mirip Fiverr, kamu memajang jasa dan klien yang memesan
+
+Pengalaman dan ulasan dari sini tetap berguna sebagai portofolio saat nanti pindah ke klien luar negeri.
+
+## Papan loker remote (karyawan & kontrak)
+
+Di sini kamu melamar seperti kerja biasa: kirim CV, ikut interview, lalu digaji bulanan.
+
+- [We Work Remotely](https://weworkremotely.com): salah satu papan loker remote tertua
+- [Remote OK](https://remoteok.com): banyak posisi startup
+- [Remotive](https://remotive.com): dikurasi, bisa filter lokasi
+- [Wellfound](https://wellfound.com): khusus startup
+- [Himalayas](https://himalayas.app): bisa filter loker berdasarkan negara yang diterima
+
+**Penting:** banyak loker "remote" sebenarnya hanya untuk penduduk negara tertentu (misalnya *US only*). Selalu baca bagian lokasi sebelum melamar, cari tulisan seperti *Worldwide*, *Anywhere*, atau *APAC*.
+
+## Situs loker umum dengan filter remote
+
+- [LinkedIn Jobs](https://www.linkedin.com/jobs): pakai filter **Remote**, lalu aktifkan alert
+- [Glints](https://glints.com/id), [Kalibrr](https://www.kalibrr.com), dan [JobStreet](https://id.jobstreet.com): banyak loker WFH dari perusahaan Indonesia
+
+Selain itu, pantau juga [daftar loker di Remote Kerja](/loker) yang sudah kami cek satu per satu.
+
+## Cara menerima bayaran dari luar negeri
+
+Uang dari platform luar biasanya dalam dolar. Jalur yang umum dipakai freelancer Indonesia:
+
+- **Payoneer**: banyak didukung marketplace, bisa ditarik ke rekening bank Indonesia
+- **PayPal**: praktis, tapi perhatikan kurs konversinya
+- **Wise**: sering lebih murah untuk konversi mata uang
+- **Transfer langsung ke bank**: tersedia di beberapa platform, biasanya kena biaya per penarikan
+
+Bandingkan total biaya (potongan platform + biaya tarik + kurs) sebelum memilih. Potongan kecil di tiap langkah bisa jadi besar kalau dijumlah.
+
+## Strategi untuk pemula
+
+1. **Pilih satu jasa yang spesifik**, bukan "bisa semuanya"
+2. **Siapkan 3 contoh karya** sebelum membuat akun
+3. **Fokus ke 1–2 platform dulu.** Profil yang aktif di satu tempat lebih baik daripada lima profil setengah jadi
+4. **Kirim lamaran sedikit tapi personal.** Sebut masalah klien dan cara kamu menyelesaikannya
+5. **Sabar di 1–3 bulan pertama.** Ulasan pertama adalah yang paling sulit, setelah itu jalannya lebih mudah
+
+## Waspada penipuan
+
+Klien asli di Upwork atau Fiverr **tidak akan** memintamu:
+
+- pindah chat ke Telegram atau WhatsApp sebelum kontrak dimulai
+- membayar biaya pendaftaran, pelatihan, atau alat kerja
+- menerima pembayaran di luar platform
+
+Ragu dengan satu tawaran? Cek dulu lewat [alat cek loker palsu](/cek-loker-palsu).
+
+> Biaya dan aturan tiap platform bisa berubah sewaktu-waktu. Selalu cek halaman biaya resmi masing-masing sebelum mendaftar.
+MD,
+            ],
             'cara-membedakan-loker-wfh-asli-dan-palsu' => [
                 'title' => 'Cara Membedakan Loker WFH Asli dan Penipuan',
                 'category' => 'keamanan',

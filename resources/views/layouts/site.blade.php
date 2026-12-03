@@ -70,7 +70,7 @@
                 </div>
                 <div>
                     <h4>Situs</h4>
-                    <a href="{{ route('vacancies.index') }}">Loker remote</a>
+                    <a href="{{ route('vacancies.index') }}">Tempat cari kerja</a>
                     <a href="{{ route('home') }}">Roadmap 7 step</a>
                     <a href="{{ route('paths.index') }}">Profesi remote</a>
                     <a href="{{ route('posts.index') }}">Panduan</a>

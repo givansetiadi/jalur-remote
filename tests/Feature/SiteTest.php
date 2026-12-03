@@ -41,6 +41,19 @@ class SiteTest extends TestCase
         }
     }
 
+    public function test_vacancy_page_lists_job_sources_and_sells_nothing(): void
+    {
+        $this->get(route('vacancies.index'))->assertOk()
+            ->assertSee(['LinkedIn Jobs', 'JobStreet', 'Upwork', 'We Work Remotely', 'SISKOP2MI'])
+            ->assertSee('https://www.upwork.com', false)
+            ->assertDontSee('Data loker per bidang');
+    }
+
+    public function test_job_data_products_are_not_for_sale(): void
+    {
+        $this->assertFalse(Product::where('slug', 'database-loker-remote')->value('is_published'));
+    }
+
     public function test_home_is_the_seven_step_roadmap(): void
     {
         $this->assertSame(7, RoadmapStep::count());
@@ -48,7 +61,7 @@ class SiteTest extends TestCase
         $response = $this->get('/')->assertOk()
             ->assertSee('Kenali dirimu')->assertSee('Bertahan dan naik level')
             ->assertSee('Cek level bahasa Inggrismu lewat tes gratis EF SET')
-            ->assertSee('Lihat loker remote');
+            ->assertSee('Lihat tempat cari kerja');
 
         // Ringkas: tidak ada formulir, pilihan, atau checklist yang harus diisi pengunjung.
         $html = $response->getContent();
@@ -72,11 +85,10 @@ class SiteTest extends TestCase
         $this->assertStringContainsString('Tabel 8 Profesi Remote (Gratis)', $step2);
         $this->assertStringContainsString('Ebook Peta Profesi Remote', $step2);
 
-        // Step 6: database loker menampilkan tanggal data digenerate.
+        // Step 6: tidak lagi menjual data loker.
         $step6 = substr($html, strpos($html, 'id="step-6"'), strpos($html, 'id="step-7"') - strpos($html, 'id="step-6"'));
-        $this->assertStringContainsString('Data digenerate 2 Desember 2026', $step6);
-        $this->get(route('products.show', 'database-loker-remote'))->assertSee('Data digenerate 2 Desember 2026');
-        $this->get(route('products.index'))->assertSee('Data digenerate 2 Desember 2026');
+        $this->assertStringNotContainsString('Database Loker Remote', $step6);
+        $this->assertStringContainsString('Lihat tempat cari kerja', $step6);
     }
 
     public function test_every_guide_category_has_articles(): void
@@ -85,23 +97,6 @@ class SiteTest extends TestCase
             $this->assertGreaterThanOrEqual(2, Post::published()->where('category', $category)->count(), "Kategori {$category} masih kosong");
             $this->get(route('posts.index', ['kategori' => $category]))->assertOk()->assertDontSee('Belum ada tulisan');
         }
-    }
-
-    public function test_vacancies_page_lists_data_packs(): void
-    {
-        // Contoh paket masih draft: belum tampil.
-        $this->get(route('vacancies.index'))->assertSee('Database Loker Remote (Excel)')->assertDontSee('Loker IT Desember 2026');
-
-        Product::where('slug', 'loker-it-desember-2026')->update(['is_published' => true]);
-        Product::where('slug', 'loker-copywriting-desember-2026')->update(['is_published' => true, 'data_date' => '2026-12-05']);
-
-        $html = $this->get(route('vacancies.index'))->assertSee('Data loker per bidang')->getContent();
-        // Data terbaru tampil lebih dulu.
-        $this->assertLessThan(strpos($html, 'Loker IT Desember 2026'), strpos($html, 'Loker Copywriting Desember 2026'));
-
-        // Tanpa paket data, bagian ini tidak tampil.
-        Product::query()->update(['data_date' => null]);
-        $this->get(route('vacancies.index'))->assertDontSee('Data loker per bidang');
     }
 
     public function test_admin_can_edit_roadmap_step(): void

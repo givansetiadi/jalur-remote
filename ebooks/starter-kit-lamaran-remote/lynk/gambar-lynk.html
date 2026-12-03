@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Gambar lynk.id · Starter Kit Lamaran Remote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Gambar produk lynk.id untuk Starter Kit Lamaran Remote (Step 05, biru). Setiap .slide = 1080 x 1080 px. */
+:root { --c: #3a4bc0; --c2: #8f9cff; --cd: #2a3aa3; --ink: #161616; --paper: #fbf9f4; --mut: #b9b5ac;
+    --o: #e0562c; --y: #e9a21a; --g: #2e9e5b; --tl: #138a8a; --b: #5468e0; --p: #7a4bb5; --m: #d23b6e;
+    --sans: "Schibsted Grotesk", system-ui, sans-serif; --mono: "IBM Plex Mono", monospace; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #555; font-family: var(--sans); }
+.slide { width: 1080px; height: 1080px; position: relative; overflow: hidden; background: var(--ink); color: #fff; margin: 0 auto 40px; }
+.dots { position: absolute; inset: 0; background: radial-gradient(circle at 1.5px 1.5px, rgba(255,255,255,.10) 1.5px, transparent 0) 0 0 / 34px 34px; }
+.glow { position: absolute; border-radius: 50%; filter: blur(80px); }
+.metro { position: absolute; left: 80px; right: 80px; height: 40px; }
+.metro i { position: absolute; top: 14px; height: 12px; }
+.metro b { position: absolute; top: 0; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); border: 9px solid; transform: translateX(-50%); }
+.brand { position: absolute; left: 80px; bottom: 64px; display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 30px; }
+.brand::before { content: ""; width: 22px; height: 22px; border-radius: 50%; background: #3a4bc0; box-shadow: 0 0 0 6px #fff; }
+.brand small { font-weight: 500; font-size: 22px; color: var(--mut); margin-left: 6px; }
+.handle { position: absolute; right: 80px; bottom: 68px; font-family: var(--mono); font-size: 22px; color: var(--mut); }
+.over { font-family: var(--mono); font-size: 24px; letter-spacing: .12em; text-transform: uppercase; color: var(--c2); }
+h1, h2 { letter-spacing: -.045em; line-height: .95; font-weight: 800; }
+.badge { display: inline-block; background: #fff; color: #1c1c1c; font-weight: 800; border-radius: 999px; font-size: 30px; padding: 12px 28px; }
+.badge::before { content: "★ "; color: var(--b); }
+/* Kertas dokumen: menampilkan bagian atas halaman saja */
+.doc { position: absolute; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 40px 80px -20px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.06); }
+.doc img { width: 100%; display: block; }
+.tag { position: absolute; font-family: var(--mono); font-size: 18px; font-weight: 600; padding: 6px 14px; border-radius: 999px; background: var(--b); color: #fff; z-index: 5; white-space: nowrap; }
+.cap { position: absolute; font-family: var(--mono); font-size: 21px; color: #fff; background: rgba(20,20,28,.85); border: 1px solid rgba(255,255,255,.22); padding: 8px 16px; border-radius: 999px; white-space: nowrap; z-index: 5; }
+
+/* 1 · Thumbnail */
+.s1 h1 { font-size: 96px; }
+.s1 h1 span { color: var(--c2); }
+.s1 .sub { font-size: 27px; line-height: 1.35; color: #e4e0d8; max-width: 470px; }
+.grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; max-width: 500px; }
+.grid4 div { border-top: 2px solid rgba(255,255,255,.14); padding-top: 8px; font-size: 20px; color: #e9e6df; line-height: 1.25; }
+.grid4 b { display: block; font-family: var(--mono); font-size: 36px; color: var(--c2); font-weight: 600; letter-spacing: -.02em; }
+.fmt { display: flex; gap: 10px; flex-wrap: wrap; }
+.fmt span { font-family: var(--mono); font-size: 18px; padding: 6px 14px; border-radius: 8px; color: #fff; font-weight: 600; }
+
+/* 2 · Template CV */
+.s2 { background: var(--paper); color: var(--ink); }
+.s2 h2 { font-size: 80px; }
+.s2 h2 span { color: var(--c); }
+.cv4 { position: absolute; left: 80px; right: 80px; top: 330px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.cv4 .card { background: #fff; border-radius: 10px; overflow: hidden; height: 380px; box-shadow: 0 24px 50px -22px rgba(0,0,0,.4), 0 0 0 1px rgba(0,0,0,.07); }
+.cv4 .card img { width: 100%; display: block; }
+.cv4 .lbl { margin-top: 12px; font-size: 21px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+.cv4 .lbl small { display: block; font-family: var(--mono); font-size: 16px; color: #6b6a63; font-weight: 500; margin-top: 2px; }
+.profs { position: absolute; left: 80px; right: 80px; top: 880px; display: flex; flex-wrap: wrap; gap: 10px; }
+.profs span { font-size: 20px; padding: 8px 16px; border-radius: 999px; background: #e7e9f8; color: var(--cd); font-weight: 600; }
+
+/* 3 · Cover letter & email */
+.s3 h2 { font-size: 70px; }
+.s3 h2 span { color: var(--c2); }
+.hl { background: #fff36b; color: #1c1c1c; padding: 0 6px; border-radius: 4px; }
+
+/* 4 · Tracker */
+.s4 { background: var(--paper); color: var(--ink); }
+.s4 h2 { font-size: 80px; }
+.s4 h2 span { color: var(--c); }
+.crop { position: absolute; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 60px -26px rgba(0,0,0,.45), 0 0 0 1px rgba(0,0,0,.07); }
+.crop img { position: absolute; display: block; }
+.feat { position: absolute; left: 80px; right: 80px; top: 880px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.feat div { font-size: 20px; line-height: 1.3; color: #47463f; border-top: 3px solid var(--c); padding-top: 10px; }
+.feat b { display: block; font-size: 22px; color: var(--ink); }
+
+/* 5 · Isi paket */
+.s5 h2 { font-size: 80px; }
+.s5 h2 span { color: var(--c2); }
+.files { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.files li { display: grid; grid-template-columns: 58px 1fr auto; gap: 20px; align-items: center; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 20px; padding: 12px 22px; }
+.files i { font-style: normal; width: 58px; height: 58px; border-radius: 16px; display: grid; place-items: center; font-family: var(--mono); font-weight: 600; font-size: 22px; color: #fff; }
+.files b { display: block; font-size: 27px; letter-spacing: -.02em; }
+.files span { display: block; font-size: 19px; color: var(--mut); margin-top: 2px; }
+.files em { font-style: normal; font-family: var(--mono); font-size: 17px; padding: 5px 12px; border-radius: 8px; background: rgba(255,255,255,.1); color: #e9e6df; }
+</style>
+</head>
+<body>
+
+<!-- 1 · THUMBNAIL -->
+<section class="slide s1" id="s1">
+    <div class="dots"></div>
+    <div class="glow" style="width:560px;height:560px;right:-80px;top:250px;background:rgba(84,104,224,.32)"></div>
+    <div class="metro" style="top:84px">
+        <i style="left:0;width:16.6%;background:var(--o)"></i><i style="left:16.6%;width:16.7%;background:var(--y)"></i><i style="left:33.3%;width:16.7%;background:var(--g)"></i><i style="left:50%;width:16.6%;background:var(--tl)"></i><i style="left:66.6%;width:16.7%;background:var(--b)"></i><i style="left:83.3%;width:16.7%;background:var(--p)"></i>
+        <b style="left:0;border-color:var(--o);background:var(--o)"></b><b style="left:16.6%;border-color:var(--y);background:var(--y)"></b><b style="left:33.3%;border-color:var(--g);background:var(--g)"></b><b style="left:50%;border-color:var(--tl);background:var(--tl)"></b><b style="left:66.6%;border-color:var(--b);background:var(--b)"></b><b style="left:83.3%;border-color:var(--p)"></b><b style="left:100%;border-color:var(--m)"></b>
+    </div>
+    <div class="doc" style="width:300px;height:420px;right:40px;top:330px;transform:rotate(9deg)"><img src="_pages/02-Cover-Letter-Bahasa-Inggris.png"></div>
+    <div class="doc" style="width:310px;height:430px;right:110px;top:290px;transform:rotate(3deg)"><img src="_pages/CV-Content-Writer-English.png"></div>
+    <div class="doc" style="width:330px;height:450px;right:180px;top:250px;transform:rotate(-4deg)"><img src="_pages/CV-Customer-Support-English.png"></div>
+    <span class="tag" style="right:150px;top:720px;transform:rotate(-4deg)">.docx · siap edit</span>
+    <div style="position:absolute;left:80px;top:170px">
+        <span class="badge" style="transform:rotate(-3deg)">PAKET LENGKAP</span>
+        <div class="over" style="margin:28px 0 14px">Starter Kit · Step 05</div>
+        <h1>Starter Kit<br>Lamaran<br><span>Remote.</span></h1>
+        <p class="sub" style="margin-top:20px">Semua bahan melamar kerja remote dalam satu paket. Tinggal isi, langsung kirim.</p>
+        <div class="grid4" style="margin-top:24px">
+            <div><b>10</b>template CV ATS</div>
+            <div><b>6</b>cover letter Inggris</div>
+            <div><b>8</b>template email</div>
+            <div><b>+</b>LinkedIn &amp; tracker</div>
+        </div>
+    </div>
+    <div class="brand">Remote Kerja <small>oleh Queenova Tech</small></div>
+    <div class="handle">@queenovatech</div>
+</section>
+
+<!-- 2 · 10 TEMPLATE CV -->
+<section class="slide s2" id="s2">
+    <div style="position:absolute;left:0;top:0;bottom:0;width:18px;background:var(--c)"></div>
+    <div style="position:absolute;left:80px;top:80px;right:80px">
+        <div class="over" style="color:var(--c)">Isi paket · 01</div>
+        <h2 style="margin-top:18px">10 template CV<br><span>ramah ATS</span></h2>
+    </div>
+    <div class="cv4" style="grid-template-columns:1fr 1fr;gap:28px">
+        <div><div class="card" style="height:440px"><img src="_pages/CV-Customer-Support-English.png"></div><div class="lbl">Customer Support<small>versi English · untuk perusahaan luar</small></div></div>
+        <div><div class="card" style="height:440px"><img src="_pages/CV-Virtual-Assistant-Indonesia.png"></div><div class="lbl">Virtual Assistant<small>versi Indonesia · untuk perusahaan lokal</small></div></div>
+    </div>
+    <div class="profs">
+        <span>Customer Support</span><span>Virtual Assistant</span><span>Content Writer</span><span>Social Media</span><span>Graphic Designer</span><span>× Inggris + Indonesia</span>
+    </div>
+    <div class="handle" style="left:80px;right:auto;bottom:40px;color:#8b897f">Tampilan asli file .docx · Remote Kerja · @queenovatech</div>
+</section>
+
+<!-- 3 · COVER LETTER & EMAIL -->
+<section class="slide s3" id="s3">
+    <div class="dots"></div>
+    <div class="glow" style="width:700px;height:420px;left:200px;top:520px;background:rgba(84,104,224,.26)"></div>
+    <div style="position:absolute;left:80px;top:80px;right:80px">
+        <div class="over">Isi paket · 02 &amp; 03</div>
+        <h2 style="margin-top:18px">Cover letter &amp; email,<br><span>tinggal ganti yang <span class="hl">kuning</span>.</span></h2>
+    </div>
+    <div class="doc" style="width:440px;height:560px;left:80px;top:370px;transform:rotate(-3deg)"><img src="_pages/02-Cover-Letter-Bahasa-Inggris.png"></div>
+    <div class="doc" style="width:440px;height:560px;right:80px;top:390px;transform:rotate(3deg)"><img src="_pages/03-Email-Lamaran-dan-Follow-up.png"></div>
+    <span class="cap" style="left:110px;top:945px;transform:rotate(-3deg)">6 cover letter per profesi</span>
+    <span class="cap" style="right:110px;top:965px;transform:rotate(3deg)">8 email: lamaran → follow-up</span>
+</section>
+
+<!-- 4 · TRACKER -->
+<section class="slide s4" id="s4">
+    <div style="position:absolute;left:0;top:0;bottom:0;width:18px;background:var(--c)"></div>
+    <div style="position:absolute;left:80px;top:80px;right:80px">
+        <div class="over" style="color:var(--c)">Isi paket · 05</div>
+        <h2 style="margin-top:18px">Pantau semua<br><span>lamaranmu</span></h2>
+    </div>
+    <!-- Dashboard: gambar 2400x1855, tampilkan area kartu angka & tabel -->
+    <div class="crop" style="left:80px;right:80px;top:310px;height:300px"><img src="_pages/Tracker-Dashboard.png" style="width:1085px;left:-90px;top:-96px"></div>
+    <!-- Tracker: gambar 3000x2318, area tabel ada di x 190-2800, y 215-785 -->
+    <div class="crop" style="left:80px;right:80px;top:640px;height:210px"><img src="_pages/Tracker-Tracker.png" style="width:1060px;left:-68px;top:-72px"></div>
+    <div class="feat">
+        <div><b>Follow-up otomatis</b>Baris kuning saat waktunya follow-up</div>
+        <div><b>Dashboard mingguan</b>Tingkat respons &amp; sumber loker terbaik</div>
+        <div><b>Excel &amp; Google Sheets</b>Pilihan dropdown, rumus siap pakai</div>
+    </div>
+    <div class="handle" style="left:80px;right:auto;bottom:34px;color:#8b897f">Tampilan asli file .xlsx · Remote Kerja · @queenovatech</div>
+</section>
+
+<!-- 5 · ISI PAKET -->
+<section class="slide s5" id="s5">
+    <div class="dots"></div>
+    <div class="glow" style="width:520px;height:520px;right:-140px;top:120px;background:rgba(84,104,224,.28)"></div>
+    <div style="position:absolute;left:80px;top:80px;right:80px">
+        <div class="over">Satu file ZIP berisi</div>
+        <h2 style="margin:18px 0 30px">Semua bahan<br><span>untuk melamar</span></h2>
+        <ul class="files">
+            <li><i style="background:var(--b)">01</i><div><b>10 template CV ATS</b><span>5 profesi, Inggris + Indonesia</span></div><em>.docx</em></li>
+            <li><i style="background:var(--g)">02</i><div><b>6 cover letter bahasa Inggris</b><span>termasuk Junior Web Developer</span></div><em>.docx</em></li>
+            <li><i style="background:var(--o)">03</i><div><b>8 template email</b><span>lamaran, follow-up, interview, terima kasih</span></div><em>.docx</em></li>
+            <li><i style="background:var(--p)">04</i><div><b>Template profil LinkedIn</b><span>headline, About, checklist profil</span></div><em>.docx</em></li>
+            <li><i style="background:var(--tl)">05</i><div><b>Tracker lamaran + dashboard</b><span>Excel &amp; Google Sheets</span></div><em>.xlsx</em></li>
+            <li><i style="background:#47463f">00</i><div><b>Panduan pemakaian</b><span>cara pakai &amp; alur 7 langkah per lamaran</span></div><em>.pdf</em></li>
+        </ul>
+    </div>
+    <div class="brand">Remote Kerja <small>oleh Queenova Tech</small></div>
+    <div class="handle">@queenovatech</div>
+</section>
+
+</body>
+</html>
