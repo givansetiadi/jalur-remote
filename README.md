@@ -1,86 +1,72 @@
 # Remote Kerja
 
-Situs teman belajar & cari kerja remote: loker remote yang dicek, jalur belajar per profesi, artikel,
-alat cek loker palsu, dan lapak produk digital yang pembayarannya lewat **lynk.id**.
+Landing page statis: roadmap 7 langkah jadi remote worker, profesi remote, panduan,
+tempat cari kerja, cek loker palsu, review CV, dan lapak produk digital (pembayaran lewat **lynk.id**).
 
-Laravel 13 + Blade. **Tanpa build npm**: CSS ada di `public/css/`, jadi deploy cukup `git pull`.
+Hanya HTML + CSS + sedikit JavaScript. **Tidak perlu PHP, database, atau build.**
 
-## Halaman
+## Isi folder
 
-| URL | Isi |
+| Folder | Isi | Diupload ke hosting? |
+|---|---|---|
+| `site/` | Situs siap tayang | **Ya**, isinya saja |
+| `ebooks/` | Sumber & PDF ebook, Starter Kit, bahan lynk.id | **Jangan**, berisi file berbayar |
+| `DEPLOY.md` | Cara pasang di subdomain | Tidak |
+
+## Struktur `site/`
+
+```
+site/
+├── index.html                 Beranda (roadmap 7 step)
+├── jalur/                     Profesi remote (+ 1 folder per profesi)
+├── belajar/                   Panduan (+ 1 folder per artikel)
+├── lapak/                     Produk (+ 1 folder per produk)
+├── loker/                     Tempat cari kerja
+├── cek-loker-palsu/           Alat cek penipuan (jalan di browser)
+├── review-cv/                 Layanan review CV (WhatsApp)
+├── 404.html                   Halaman tidak ditemukan
+├── sitemap.xml, robots.txt
+├── css/site.css               Semua gaya
+└── images/                    Logo & foto hero
+```
+
+Setiap halaman ada di `nama-folder/index.html`, jadi alamatnya rapi: `/belajar/`, `/lapak/starter-kit-cv-remote/`.
+
+## Mengubah isi
+
+Edit langsung file HTML-nya dengan editor teks (VS Code), lalu upload ulang file yang berubah.
+
+| Mau mengubah | Buka file |
 |---|---|
-| `/` | Beranda: hero, loker terbaru, jalur belajar, produk unggulan, artikel, FAQ, form gabung email |
-| `/loker` | Daftar loker remote + filter (bidang, level, lokal/luar, tipe, tanpa wajib Inggris) |
-| `/loker/{slug}` | Detail loker. Tombol lamar lewat `/loker/{slug}/lamar` (klik dihitung) |
-| `/jalur`, `/jalur/{slug}` | Jalur belajar per profesi, digambar sebagai peta rute |
-| `/belajar`, `/belajar/{slug}` | Artikel per kategori |
-| `/lapak`, `/lapak/{slug}` | Produk. Tombol beli lewat `/lapak/{slug}/beli` → diteruskan ke lynk.id (klik dihitung) |
-| `/cek-loker-palsu` | Alat cek penipuan 10 pertanyaan (jalan di browser, tidak menyimpan data) |
-| `/sitemap.xml` | Untuk Google Search Console |
-| `/admin` | Panel admin |
+| Link lynk.id produk | `site/lapak/<produk>/index.html`, juga kartu produk di `site/index.html` dan `site/lapak/index.html`. Cari `lynk.id/ivansetiadi` |
+| Teks hero beranda | `site/index.html`, bagian `<section class="hero">` |
+| Daftar tempat cari kerja | `site/loker/index.html` |
+| Warna & tampilan | `site/css/site.css` |
+| Kontak (Threads, Instagram, WA) | Bagian `<footer>` di setiap halaman |
 
-## Panel admin
+Tips: di VS Code, **Ctrl+Shift+H** (cari & ganti di semua file) untuk mengubah teks yang sama di banyak halaman sekaligus,
+misalnya link Threads atau email kontak.
 
-- **Loker**: tambah, edit, duplikat (biar cepat posting loker mirip), jadwal tayang, deadline (lewat deadline = otomatis hilang), centang "sudah dicek".
-- **Artikel**: tulis pakai Markdown, gambar sampul, jadwal terbit.
-- **Jalur Belajar**: setiap baris `## Judul` = satu langkah di peta rute. Bisa ditautkan ke satu produk.
-- **Produk Lapak**: harga, harga coret, label, isi paket (satu per baris), link produk lynk.id, satu produk unggulan.
-- **Pelanggan**: email dari form "Gabung gratis", bisa diunduh CSV untuk Mailchimp/Brevo.
-- **Pengaturan**: nama situs, tagline, teks hero, link toko lynk.id, Threads, Instagram, saluran WhatsApp, email.
+## Menambah artikel atau produk
 
-Dashboard menampilkan produk paling banyak diklik, loker paling banyak dilamar, dan artikel paling dibaca.
+Salin folder yang mirip (misalnya `site/belajar/<artikel-lama>/`), ganti nama folder dan isinya,
+lalu tambahkan kartunya di halaman daftar (`site/belajar/index.html` atau `site/lapak/index.html`)
+dan satu baris `<url>` di `site/sitemap.xml`.
 
-## Jalankan di komputer
+Kartu artikel di `site/belajar/index.html` punya `data-cat` (kategori) dan `data-q` (kata untuk pencarian, huruf kecil).
+Filter kategori dan pencarian di halaman Panduan membaca dua atribut ini.
 
-```bash
-composer install
-cp .env.example .env
-php artisan key:generate
-php artisan migrate --seed      # isi awal: 4 produk, 5 jalur belajar, 4 artikel (+ 8 loker CONTOH di mode local)
-php artisan storage:link
-php artisan admin:buat emailkamu@contoh.com
-php artisan serve
+## Coba di komputer
+
+Buka folder `site/` di VS Code, lalu jalankan ekstensi **Live Server**. Atau lewat terminal:
 ```
-
-Buka http://localhost:8000 dan http://localhost:8000/admin.
-
-## Deploy ke server
-
-1. Siapkan database MySQL, lalu isi `.env`:
-   ```
-   APP_ENV=production
-   APP_DEBUG=false
-   APP_URL=https://domainkamu.com
-   DB_CONNECTION=mysql
-   DB_DATABASE=...
-   DB_USERNAME=...
-   DB_PASSWORD=...
-   ```
-2. Jalankan:
-   ```bash
-   composer install --no-dev --optimize-autoloader
-   php artisan key:generate
-   php artisan migrate --force
-   php artisan db:seed --class=StarterContentSeeder --force
-   php artisan storage:link
-   php artisan admin:buat emailkamu@contoh.com
-   php artisan config:cache && php artisan route:cache && php artisan view:cache
-   ```
-3. Arahkan document root web server ke folder `public/`.
-
-Update berikutnya: `git pull && php artisan migrate --force && php artisan optimize`.
-
-> `admin:buat` tanpa `--password` membuat password acak dan menampilkannya sekali. Jalankan lagi untuk reset password.
-
-## Catatan konten
-
-- Loker contoh (`DemoVacancySeeder`) memakai perusahaan fiktif dan hanya dibuat saat `APP_ENV=local`.
-  Hapus: `php artisan tinker --execute="App\Models\Vacancy::where('source','Data contoh')->delete()"`
-- Deskripsi produk awal adalah draf. Sesuaikan dengan isi file yang benar-benar kamu jual sebelum tayang.
-- Jangan menjual atau menampilkan kontak pribadi HRD (UU PDP). Cukup link lamaran resmi.
-
-## Tes
-
-```bash
-php artisan test
+cd site
+python -m http.server 8080
 ```
+Buka http://localhost:8080. Jangan membuka `index.html` dengan dua klik: tautannya memakai alamat `/...`
+yang hanya jalan lewat server.
+
+## Riwayat
+
+Sebelumnya situs ini dibuat dengan Laravel (admin, database). Versi itu masih ada di riwayat git,
+commit `25dac6c`, kalau suatu saat dibutuhkan lagi.
