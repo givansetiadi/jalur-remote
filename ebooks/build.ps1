@@ -1,5 +1,5 @@
 ﻿# Cetak ebook HTML menjadi PDF lewat Microsoft Edge (headless), setelah mengecek halaman yang luber.
-# Pemakaian:  powershell -File ebooks\build.ps1 ebooks\peta-profesi-remote\peta-profesi-remote.html "Peta-Profesi-Remote-Jalur-Remote.pdf"
+# Pemakaian:  powershell -File ebooks\build.ps1 ebooks\peta-profesi-remote\peta-profesi-remote.html "Peta-Profesi-Remote-Kerja.pdf"
 param(
     [Parameter(Mandatory = $true)][string]$Html,
     [Parameter(Mandatory = $true)][string]$PdfName

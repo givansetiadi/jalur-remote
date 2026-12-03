@@ -7,7 +7,7 @@
     @php
         $fields = [
             'Identitas' => [
-                ['site_name', 'Nama situs', 'text', 'Jalur Remote'],
+                ['site_name', 'Nama situs', 'text', 'Remote Kerja'],
                 ['tagline', 'Tagline', 'text', 'Teman belajar & cari kerja remote'],
             ],
             'Beranda' => [
@@ -23,7 +23,7 @@
             ],
             'Surat dari pendiri (tampil di beranda bila diisi)' => [
                 ['founder_name', 'Nama kamu', 'text', 'Ivan'],
-                ['founder_role', 'Peran / latar belakang', 'text', 'Pendiri Jalur Remote · kerja remote sejak 2021'],
+                ['founder_role', 'Peran / latar belakang', 'text', 'Pendiri Remote Kerja · kerja remote sejak 2021'],
                 ['founder_note', 'Isi surat (pisahkan paragraf dengan baris kosong)', 'textarea', ''],
             ],
         ];

@@ -1,4 +1,4 @@
-# Jalur Remote
+# Remote Kerja
 
 Situs teman belajar & cari kerja remote: loker remote yang dicek, jalur belajar per profesi, artikel,
 alat cek loker palsu, dan lapak produk digital yang pembayarannya lewat **lynk.id**.

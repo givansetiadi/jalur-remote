@@ -129,7 +129,7 @@ class SiteTest extends TestCase
 
         $this->actingAs(User::factory()->create());
         $this->post(route('admin.testimonials.store'), ['name' => 'Rina Ayu', 'outcome' => 'CS di startup', 'quote' => 'Akhirnya diterima remote.', 'is_published' => 1])->assertRedirect();
-        $this->put(route('admin.settings.update'), ['site_name' => 'Jalur Remote', 'founder_name' => 'Ivan', 'founder_note' => "Paragraf satu.\n\nParagraf dua."])->assertRedirect();
+        $this->put(route('admin.settings.update'), ['site_name' => 'Remote Kerja', 'founder_name' => 'Ivan', 'founder_note' => "Paragraf satu.\n\nParagraf dua."])->assertRedirect();
 
         $this->get('/')
             ->assertSee('Dari yang sudah sampai')->assertSee('Akhirnya diterima remote.')->assertSee('RA')
