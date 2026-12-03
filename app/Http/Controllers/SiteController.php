@@ -45,7 +45,7 @@ class SiteController extends Controller
 
     public function sitemap()
     {
-        $urls = collect([route('home'), route('vacancies.index'), route('posts.index'), route('paths.index'), route('products.index'), route('scam-check')])
+        $urls = collect([route('home'), route('vacancies.index'), route('posts.index'), route('paths.index'), route('products.index'), route('scam-check'), route('review-cv')])
             ->merge(Vacancy::open()->pluck('slug')->map(fn ($s) => route('vacancies.show', $s)))
             ->merge(Post::published()->pluck('slug')->map(fn ($s) => route('posts.show', $s)))
             ->merge(LearningPath::published()->pluck('slug')->map(fn ($s) => route('paths.show', $s)))

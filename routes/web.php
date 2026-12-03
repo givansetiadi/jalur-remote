@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Route;
 // ---------- Situs publik ----------
 Route::get('/', [SiteController::class, 'home'])->name('home');
 Route::get('/cek-loker-palsu', [SiteController::class, 'scamCheck'])->name('scam-check');
+Route::view('/review-cv', 'site.review-cv')->name('review-cv');
 Route::post('/gabung', [SiteController::class, 'subscribe'])->middleware('throttle:5,1')->name('subscribe');
 Route::get('/sitemap.xml', [SiteController::class, 'sitemap'])->name('sitemap');
 

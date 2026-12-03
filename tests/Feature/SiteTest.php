@@ -31,7 +31,7 @@ class SiteTest extends TestCase
         $urls = [
             route('home'), route('vacancies.index'), route('vacancies.index', ['kategori' => 'developer', 'tanpa_inggris' => 1]),
             route('posts.index'), route('posts.index', ['kategori' => 'cv']), route('paths.index'), route('products.index'),
-            route('scam-check'), route('sitemap'),
+            route('scam-check'), route('review-cv'), route('sitemap'),
             route('vacancies.show', Vacancy::first()), route('posts.show', Post::first()),
             route('paths.show', LearningPath::first()), route('products.show', Product::first()),
         ];

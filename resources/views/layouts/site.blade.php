@@ -11,6 +11,7 @@
             ['vacancies.*', 'vacancies.index', 'Loker'],
             ['posts.*', 'posts.index', 'Panduan'],
             ['scam-check', 'scam-check', 'Cek loker palsu'],
+            ['review-cv', 'review-cv', 'Review CV'],
         ];
     @endphp
     <title>{{ $pageTitle ? $pageTitle.' · '.$site['site_name'] : $site['site_name'].' · '.$site['tagline'] }}</title>
@@ -74,6 +75,7 @@
                     <a href="{{ route('paths.index') }}">Profesi remote</a>
                     <a href="{{ route('posts.index') }}">Panduan</a>
                     <a href="{{ route('scam-check') }}">Cek loker palsu</a>
+                    <a href="{{ route('review-cv') }}">Review CV</a>
                 </div>
                 <div>
                     <h4>Starter kit</h4>
