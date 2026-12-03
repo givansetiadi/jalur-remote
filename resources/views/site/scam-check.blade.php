@@ -26,7 +26,8 @@
         ['Hentikan komunikasi', 'Jangan transfer uang lagi, sekecil apa pun.'],
         ['Simpan bukti', 'Tangkapan layar chat, nomor rekening, dan bukti transfer.'],
         ['Hubungi bank', 'Minta pemblokiran rekening tujuan secepatnya.'],
-        ['Laporkan pelaku', 'Nomor rekening atau telepon pelaku ke situs resmi di bawah.'],
+        ['Lapor ke IASC OJK', 'Kalau sudah transfer, lapor di iasc.ojk.go.id. Makin cepat, makin besar peluang dana bisa diblokir.'],
+        ['Laporkan pelaku', 'Nomor rekening pelaku ke cekrekening.id, kasusnya ke patrolisiber.id.'],
         ['Amankan akun', 'Ganti password dan aktifkan verifikasi dua langkah.'],
     ];
 @endphp
@@ -65,7 +66,7 @@
         </div>
 
         <aside class="verdict" id="verdict" data-level="ok" aria-live="polite">
-            <div class="meter" id="meter" style="--p:0"><span id="score">0%</span></div>
+            <div class="meter" id="meter" style="--p:0"><span id="score">–</span></div>
             <div class="verdict-text">
                 <p class="verdict-label">Tingkat risiko</p>
                 <b id="v-title">Belum ada tanda bahaya yang dicentang.</b>
@@ -86,6 +87,7 @@
             </ol>
             <div class="report-links">
                 <span>Tempat melapor:</span>
+                <a href="https://iasc.ojk.go.id" target="_blank" rel="noopener">iasc.ojk.go.id ↗</a>
                 <a href="https://cekrekening.id" target="_blank" rel="noopener">cekrekening.id ↗</a>
                 <a href="https://patrolisiber.id" target="_blank" rel="noopener">patrolisiber.id ↗</a>
             </div>
@@ -131,7 +133,7 @@
         var pct = Math.min(100, Math.round(score / max * 100 * (critical ? 2.2 : 1.6)));
         verdict.dataset.level = level;
         meter.style.setProperty('--p', pct);
-        document.getElementById('score').textContent = pct + '%';
+        document.getElementById('score').textContent = {ok: '–', low: 'Rendah', warn: 'Sedang', bad: 'Tinggi'}[level];
         document.getElementById('v-title').textContent = levels[level][0];
         document.getElementById('v-text').textContent = levels[level][1];
         reset.hidden = !any;

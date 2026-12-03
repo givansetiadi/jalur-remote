@@ -1,5 +1,5 @@
-<table class="table">
-    <thead><tr><th>Profesi</th><th>Level</th><th>Lama belajar</th><th>Perkiraan penghasilan</th></tr></thead>
+﻿<table class="table">
+    <thead><tr><th>Profesi</th><th>Level</th><th>Lama belajar</th><th>Gaji pasar (umum)</th></tr></thead>
     <tbody>
         @foreach ($paths as $path)
             <tr>

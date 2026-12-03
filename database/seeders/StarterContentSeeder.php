@@ -55,7 +55,7 @@ class StarterContentSeeder extends Seeder
             'checklist-cv-remote' => [
                 'name' => 'Checklist CV Remote (Gratis)',
                 'tagline' => 'Cek CV kamu dalam 10 menit sebelum kirim lamaran ke perusahaan remote.',
-                'features' => ['20 poin cek CV ramah ATS', 'Contoh kalimat pencapaian', 'Daftar kata kerja bahasa Inggris untuk CV', 'Format PDF siap cetak'],
+                'features' => ['20 poin cek CV ramah ATS', 'Rumus & contoh kalimat pencapaian per profesi', '60 kata kerja bahasa Inggris untuk CV', 'PDF 10 halaman, siap cetak'],
                 'price' => 0, 'compare_price' => null, 'badge' => 'Gratis', 'is_featured' => false, 'sort_order' => 1,
                 'description' => "Mulai dari sini kalau kamu belum yakin CV-mu sudah layak dikirim.\n\n## Untuk siapa?\n- Fresh graduate yang baru menyusun CV pertama\n- Karyawan kantor yang mau pindah ke kerja remote\n\n> Ambil gratis di lynk.id, file langsung dikirim ke email kamu.",
             ],
@@ -69,33 +69,34 @@ class StarterContentSeeder extends Seeder
                     'Template profil LinkedIn',
                     'Tracker lamaran (Google Sheets)',
                 ],
-                'price' => 49000, 'compare_price' => 99000, 'badge' => 'Terlaris', 'is_featured' => true, 'sort_order' => 2,
-                'description' => "## Kenapa paket ini?\nPerusahaan remote menerima ratusan lamaran untuk satu posisi. CV yang tidak terbaca sistem ATS biasanya langsung tersingkir sebelum dilihat manusia.\n\nPaket ini berisi template yang sudah diuji terbaca ATS, dengan contoh isi untuk posisi remote yang paling sering dibuka: customer support, virtual assistant, penulis konten, social media, dan desainer.\n\n## Cara pakai\n1. Pilih template sesuai profesi\n2. Ganti contoh isi dengan pengalamanmu\n3. Pakai tracker untuk mencatat setiap lamaran\n\n> Bayar sekali, file bisa dipakai selamanya.",
+                'price' => 49000, 'compare_price' => null, 'badge' => null, 'is_featured' => true, 'sort_order' => 2,
+                'description' => "## Kenapa paket ini?\nLoker remote bisa dilamar orang dari banyak kota, bahkan banyak negara, jadi pelamarnya banyak. Banyak perusahaan menyaring lamaran dengan sistem ATS. CV yang formatnya sulit dibaca sistem berisiko salah terbaca atau terlewat.\n\nPaket ini berisi template satu kolom yang aman dibaca ATS, dengan contoh isi untuk posisi remote yang paling sering dibuka: customer support, virtual assistant, penulis konten, social media, dan desainer.\n\n## Cara pakai\n1. Pilih template sesuai profesi\n2. Ganti contoh isi dengan pengalamanmu\n3. Pakai tracker untuk mencatat setiap lamaran\n\n> Bayar sekali, file bisa dipakai selamanya.",
             ],
             'database-loker-remote' => [
                 'name' => 'Database Loker Remote (Excel)',
                 'data_date' => '2026-12-02',
                 'tagline' => 'Daftar perusahaan yang rutin membuka posisi remote, lengkap dengan link karier resminya.',
                 'features' => [
-                    'Ratusan perusahaan remote-friendly, lokal & luar negeri',
+                    'Perusahaan remote-friendly, lokal & luar negeri',
                     'Kolom bidang, level, wajib Inggris atau tidak',
                     'Link halaman karier resmi (bukan kontak pribadi)',
                     'Daftar situs loker remote tepercaya',
                     'Format Excel & Google Sheets, bisa difilter',
                 ],
-                'price' => 39000, 'compare_price' => 79000, 'badge' => 'Baru', 'is_featured' => false, 'sort_order' => 3,
+                'price' => 39000, 'compare_price' => null, 'badge' => 'Baru', 'is_featured' => false, 'sort_order' => 3,
                 'description' => "Berhenti scroll tanpa arah. Simpan daftar ini dan cek halaman karier perusahaan incaranmu setiap minggu.\n\n## Yang tidak ada di file ini\nKami **tidak** menjual email atau nomor pribadi HRD. Semua link mengarah ke halaman karier resmi perusahaan.",
             ],
             'bank-jawaban-interview' => [
                 'name' => 'Bank Jawaban Interview Remote',
                 'tagline' => '100 pertanyaan interview kerja remote beserta contoh jawaban dalam bahasa Inggris & Indonesia.',
                 'features' => [
-                    '100 pertanyaan yang paling sering ditanyakan',
+                    '100 pertanyaan interview dalam 10 kategori',
                     'Contoh jawaban bahasa Inggris + terjemahan',
                     'Pertanyaan khusus kerja remote (zona waktu, disiplin, tools)',
-                    'Daftar pertanyaan balik untuk pewawancara',
+                    '15 pertanyaan balik untuk pewawancara',
+                    'PDF 51 halaman',
                 ],
-                'price' => 35000, 'compare_price' => 59000, 'badge' => null, 'is_featured' => false, 'sort_order' => 4,
+                'price' => 35000, 'compare_price' => null, 'badge' => null, 'is_featured' => false, 'sort_order' => 4,
                 'description' => "Interview dengan perusahaan luar negeri lewat video call bisa bikin grogi. Latih jawabanmu dulu supaya tetap tenang.\n\n## Contoh pertanyaan\n- *Why do you want to work remotely?*\n- *How do you manage your time without supervision?*\n- *Tell me about a time you handled an angry customer.*",
             ],
         ];
@@ -133,7 +134,7 @@ class StarterContentSeeder extends Seeder
             'customer-support-remote' => [
                 'title' => 'Customer Support Remote', 'icon' => 'headset', 'difficulty' => 'pemula', 'sort_order' => 1,
                 'summary' => 'Membantu pelanggan lewat chat dan email. Pintu masuk paling ramah pemula ke dunia kerja remote.',
-                'duration_text' => '3–6 minggu', 'salary_text' => 'Perkiraan Rp4–7 jt (lokal) · $500–1.200 (luar)', 'product_id' => $interview,
+                'duration_text' => '3–6 minggu', 'salary_text' => 'Rp3,75–5,48 jt/bln · Sumber: JobStreet', 'product_id' => $interview,
                 'steps' => <<<'MD'
 ## Pahami pekerjaannya
 Customer support menjawab pertanyaan dan keluhan pelanggan lewat chat, email, atau tiket. Yang dicari: sabar, rapi menulis, dan cepat belajar produk.
@@ -159,7 +160,7 @@ MD,
             'virtual-assistant' => [
                 'title' => 'Virtual Assistant', 'icon' => 'folder', 'difficulty' => 'pemula', 'sort_order' => 2,
                 'summary' => 'Membantu urusan administrasi bisnis dari jarak jauh: jadwal, email, data, dan riset.',
-                'duration_text' => '4–6 minggu', 'salary_text' => 'Perkiraan $4–10 per jam (freelance)', 'product_id' => $kit,
+                'duration_text' => '4–6 minggu', 'salary_text' => '$10–20/jam · Sumber: Upwork (rata-rata global)', 'product_id' => $kit,
                 'steps' => <<<'MD'
 ## Pilih layanan yang kamu tawarkan
 Jangan menawarkan "bisa semua". Pilih 2–3 layanan: kelola email & jadwal, input data, riset, atau admin media sosial.
@@ -184,7 +185,7 @@ MD,
             'content-writer' => [
                 'title' => 'Content Writer', 'icon' => 'pen', 'difficulty' => 'pemula', 'sort_order' => 3,
                 'summary' => 'Menulis artikel, caption, dan konten web untuk bisnis. Cocok untuk yang suka menulis dan riset.',
-                'duration_text' => '4–8 minggu', 'salary_text' => 'Perkiraan Rp50–300 rb per artikel', 'product_id' => $kit,
+                'duration_text' => '4–8 minggu', 'salary_text' => 'Rata-rata Rp5,5–6,1 jt/bln · Sumber: JobStreet', 'product_id' => $kit,
                 'steps' => <<<'MD'
 ## Pelajari dasar SEO writing
 Pahami kata kunci, judul yang menarik, dan struktur artikel. Cari "SEO writing basics" di [HubSpot Academy](https://academy.hubspot.com).
@@ -202,7 +203,7 @@ MD,
             'social-media-specialist' => [
                 'title' => 'Social Media Specialist', 'icon' => 'phone', 'difficulty' => 'pemula', 'sort_order' => 4,
                 'summary' => 'Mengelola akun media sosial bisnis: konten, jadwal posting, dan laporan performa.',
-                'duration_text' => '4–8 minggu', 'salary_text' => 'Perkiraan Rp3–8 jt per bulan', 'product_id' => $kit,
+                'duration_text' => '4–8 minggu', 'salary_text' => 'Belum ada data tepercaya · Cek gaji di lowongan', 'product_id' => $kit,
                 'steps' => <<<'MD'
 ## Pelajari dasar pemasaran digital
 - [HubSpot Academy](https://academy.hubspot.com) punya kursus social media marketing gratis
@@ -222,8 +223,8 @@ MD,
             ],
             'web-developer' => [
                 'title' => 'Web Developer', 'icon' => 'code', 'difficulty' => 'menengah', 'sort_order' => 5,
-                'summary' => 'Membangun situs dan aplikasi web. Belajarnya lebih lama, tapi peluang dan gaji remote-nya paling besar.',
-                'duration_text' => '6–12 bulan', 'salary_text' => 'Perkiraan Rp8–20 jt (lokal) · $1.500+ (luar)', 'product_id' => $interview,
+                'summary' => 'Membangun situs dan aplikasi web. Belajarnya lebih lama, tapi lowongan remote-nya banyak, termasuk dari luar negeri.',
+                'duration_text' => '6–12 bulan', 'salary_text' => 'Rata-rata Rp4,7 jt/bln · Sumber: Indeed Indonesia', 'product_id' => $interview,
                 'steps' => <<<'MD'
 ## HTML, CSS, dan JavaScript
 Fondasi semua web. Ikuti kurikulum gratis:
@@ -246,7 +247,7 @@ MD,
             'graphic-designer' => [
                 'title' => 'Graphic Designer', 'icon' => 'palette', 'difficulty' => 'pemula', 'sort_order' => 6,
                 'summary' => 'Membuat materi visual untuk brand: konten media sosial, presentasi, kemasan, sampai identitas visual.',
-                'duration_text' => '2–4 bulan', 'salary_text' => 'Perkiraan Rp4–9 jt (lokal) · $10–25/jam (freelance)', 'product_id' => $kit,
+                'duration_text' => '2–4 bulan', 'salary_text' => 'Rp3,75–6,25 jt/bln · Sumber: JobStreet', 'product_id' => $kit,
                 'steps' => <<<'MD'
 ## Dasar desain
 Pelajari tipografi, warna, komposisi, dan hierarki visual. Mulai dari [Canva Design School](https://www.canva.com/designschool/).
@@ -264,7 +265,7 @@ MD,
             'digital-marketer' => [
                 'title' => 'Digital Marketer', 'icon' => 'megaphone', 'difficulty' => 'pemula', 'sort_order' => 7,
                 'summary' => 'Mendatangkan pelanggan lewat iklan online, SEO, email, dan konten. Hasil kerjanya terukur dengan angka.',
-                'duration_text' => '2–4 bulan', 'salary_text' => 'Perkiraan Rp5–10 jt (lokal) · $800–1.500 (luar)', 'product_id' => $kit,
+                'duration_text' => '2–4 bulan', 'salary_text' => 'Rata-rata Rp5,8 jt/bln · Sumber: Indeed Indonesia', 'product_id' => $kit,
                 'steps' => <<<'MD'
 ## Dasar pemasaran digital
 Pahami funnel, target pasar, dan metrik dasar. Kursus gratis di [HubSpot Academy](https://academy.hubspot.com).
@@ -282,13 +283,13 @@ MD,
             'data-analyst' => [
                 'title' => 'Data Analyst', 'icon' => 'chart', 'difficulty' => 'menengah', 'sort_order' => 8,
                 'summary' => 'Mengolah data menjadi jawaban untuk keputusan bisnis. Cocok untuk yang suka angka dan teliti.',
-                'duration_text' => '4–8 bulan', 'salary_text' => 'Perkiraan Rp7–15 jt (lokal) · $1.200+ (luar)', 'product_id' => $interview,
+                'duration_text' => '4–8 bulan', 'salary_text' => 'Rp4,5–7,5 jt/bln · Sumber: JobStreet', 'product_id' => $interview,
                 'steps' => <<<'MD'
 ## Spreadsheet tingkat lanjut
 Kuasai rumus, pivot table, dan grafik di Excel atau Google Sheets.
 
 ## SQL
-Bahasa wajib untuk mengambil data. Latihan gratis di [SQLBolt](https://sqlbolt.com) dan [Mode SQL Tutorial](https://mode.com/sql-tutorial).
+Bahasa wajib untuk mengambil data. Latihan gratis di [SQLBolt](https://sqlbolt.com) dan [SQL Tutorial ThoughtSpot](https://www.thoughtspot.com/sql-tutorial).
 
 ## Visualisasi data
 Pelajari [Looker Studio](https://lookerstudio.google.com) atau Tableau Public untuk membuat dashboard.
@@ -367,9 +368,9 @@ MD,
                 'category' => 'cv',
                 'excerpt' => 'Kenapa CV kreatif sering gagal di sistem ATS, dan format yang aman dipakai.',
                 'body' => <<<'MD'
-ATS (*Applicant Tracking System*) adalah software yang menyaring CV sebelum dibaca manusia. Perusahaan remote hampir selalu memakainya karena pelamarnya sangat banyak.
+ATS (*Applicant Tracking System*) adalah software untuk mengelola dan menyaring lamaran. Banyak perusahaan memakainya, terutama yang pelamarnya banyak seperti loker remote. Rekruter lalu mencari dan membaca CV lewat sistem ini.
 
-## Yang membuat CV gagal terbaca
+## Yang berisiko membuat CV salah terbaca
 - Tabel dan kolom ganda
 - Teks di dalam gambar atau ikon
 - Font hias
@@ -383,7 +384,7 @@ ATS (*Applicant Tracking System*) adalah software yang menyaring CV sebelum diba
 ## Tulis pencapaian, bukan tugas
 Daripada *"Bertanggung jawab membalas chat pelanggan"*, tulis *"Membalas 80+ chat pelanggan per hari dengan rating kepuasan 4,8/5"*.
 
-> Mau langsung pakai template yang sudah diuji ATS? Cek **Starter Kit Lamaran Remote** di lapak.
+> Mau langsung pakai template satu kolom yang aman dibaca ATS? Cek **Starter Kit Lamaran Remote** di lapak.
 MD,
             ],
             'situs-loker-remote-tepercaya' => [
@@ -397,6 +398,7 @@ Selain daftar loker di situs ini, berikut tempat lain yang layak kamu pantau.
 - [We Work Remotely](https://weworkremotely.com): salah satu papan loker remote tertua
 - [Remote OK](https://remoteok.com): banyak posisi startup
 - [Wellfound](https://wellfound.com): khusus startup, bisa filter remote
+- [Remotive](https://remotive.com): loker remote yang dikurasi, bisa filter lokasi
 - [LinkedIn](https://www.linkedin.com/jobs): pakai filter **Remote**
 
 ## Freelance
@@ -717,7 +719,8 @@ Biasanya **setelah kamu menerima tawaran kerja resmi**: ada surat penawaran atau
 ## Kalau terlanjur mengirim
 1. Ganti password akun terkait dan aktifkan verifikasi dua langkah
 2. Hubungi bank atau penyedia e-wallet
-3. Laporkan nomor pelaku ke [cekrekening.id](https://cekrekening.id) atau [patrolisiber.id](https://patrolisiber.id)
+3. Kalau sudah transfer uang, laporkan ke [Indonesia Anti-Scam Centre OJK](https://iasc.ojk.go.id) secepatnya
+4. Laporkan nomor rekening pelaku ke [cekrekening.id](https://cekrekening.id), dan kasus penipuannya ke [patrolisiber.id](https://patrolisiber.id)
 
 > Ragu dengan sebuah loker? Pakai alat **Cek Loker Palsu** di situs ini.
 MD,

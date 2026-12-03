@@ -470,6 +470,7 @@ h1 em, h2 em { font-style: normal; }
 .pd-stats div { padding: 14px 16px; border-radius: 14px; background: var(--white); border: 1px solid var(--line); }
 .pd-stats dt { font-size: .76rem; color: var(--ink-2); margin-bottom: 4px; }
 .pd-stats dd { margin: 0; font-weight: 700; font-size: 1rem; display: grid; gap: 2px; }
+.pd-stats dd span + span { font-weight: 400; font-size: .8rem; color: var(--ink-2); }
 .pd-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .pd-cta .btn { background: var(--c); border-color: var(--c); color: #fff; }
 .pd-cta .btn:hover { filter: brightness(.92); color: #fff; }
@@ -650,7 +651,7 @@ h1 em, h2 em { font-style: normal; }
 .verdict[data-level="bad"] { --vc: #c0392b; border-color: #c0392b; }
 .meter { --p: 0; width: 132px; height: 132px; border-radius: 50%; display: grid; place-items: center;
     background: radial-gradient(closest-side, var(--white) 76%, transparent 77% 100%), conic-gradient(var(--vc) calc(var(--p) * 1%), var(--line) 0); }
-.meter span { font-size: 1.9rem; font-weight: 800; color: var(--vc); font-variant-numeric: tabular-nums; }
+.meter span { font-size: 1.3rem; font-weight: 800; color: var(--vc); font-variant-numeric: tabular-nums; }
 .verdict-label { margin: 0; font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .verdict-text b { display: block; font-size: 1.06rem; margin: 4px 0 6px; color: var(--ink); }
 .verdict[data-level="bad"] .verdict-text b { color: #c0392b; }
@@ -661,7 +662,7 @@ h1 em, h2 em { font-style: normal; }
 .scam-help { padding: clamp(40px, 6vw, 64px) 0; background: #1f1a17; color: #fff; }
 .scam-help h2 { color: #fff; margin: 0 0 6px; font-size: clamp(1.5rem, 3vw, 2rem); }
 .scam-help .lead { color: rgba(255, 255, 255, .72); margin: 0 0 24px; }
-.help-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.help-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .help-steps li { padding: 18px 16px; border-radius: 14px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); display: grid; gap: 4px; align-content: start; }
 .help-num { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 8px; background: #f2b33d; color: #1f1a17; font-weight: 800; font-size: .9rem; }
 .help-steps b { font-size: .98rem; }
@@ -682,7 +683,7 @@ h1 em, h2 em { font-style: normal; }
     /* Di HP, hasil menempel di bawah layar sebagai bilah ringkas. */
     .verdict { top: auto; bottom: 10px; z-index: 5; grid-template-columns: 64px 1fr; justify-items: start; text-align: left; gap: 14px; padding: 12px 14px; }
     .meter { width: 64px; height: 64px; }
-    .meter span { font-size: 1rem; }
+    .meter span { font-size: .72rem; }
     .verdict-label { display: none; }
     .verdict-text b { margin: 0 0 2px; font-size: .95rem; }
     .verdict-text p:last-of-type { font-size: .8rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -739,3 +740,4 @@ h1 em, h2 em { font-style: normal; }
     .cvr-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 520px) { .cvr-steps { grid-template-columns: 1fr; } .cvr-wa { width: 100%; } }
+.prof-meta dd span + span, .pd-stats dd span + span { font-weight: 400; font-size: .8rem; color: var(--ink-2); }

@@ -34,13 +34,13 @@
                         <p class="prof-sum">{{ $path->summary }}</p>
                         <dl class="prof-meta">
                             <div><dt>Lama belajar</dt><dd>{{ $path->duration_text ?: '–' }}</dd></div>
-                            <div><dt>Perkiraan penghasilan</dt><dd>@foreach ($path->salary_lines as $s)<span>{{ $s }}</span>@endforeach</dd></div>
+                            <div><dt>Gaji pasar (umum)</dt><dd>@foreach ($path->salary_lines as $s)<span>{{ $s }}</span>@endforeach</dd></div>
                         </dl>
                         <span class="prof-go">Lihat langkah belajar <span aria-hidden="true">→</span></span>
                     </a>
                 @endforeach
             </div>
         @endif
-        <p class="muted prof-note">Angka penghasilan adalah perkiraan kasar dan sangat bergantung pada pengalaman, perusahaan, dan negara klien.</p>
+        <p class="muted prof-note">Angka penghasilan diambil dari JobStreet, Indeed Indonesia, dan Upwork, sesuai sumber yang tertulis. Ini gaji pasar secara umum, bukan khusus kerja remote. Gaji nyata bergantung pada pengalaman, kota, perusahaan, dan negara klien.</p>
     </section>
 @endsection

@@ -23,7 +23,7 @@
 
                 <dl class="pd-stats">
                     <div><dt>Lama belajar</dt><dd>{{ $path->duration_text ?: '–' }}</dd></div>
-                    <div><dt>Perkiraan penghasilan</dt><dd>@foreach ($path->salary_lines as $s)<span>{{ $s }}</span>@endforeach</dd></div>
+                    <div><dt>Gaji pasar (umum)</dt><dd>@foreach ($path->salary_lines as $s)<span>{{ $s }}</span>@endforeach</dd></div>
                     <div><dt>Langkah belajar</dt><dd>{{ count($steps) }} langkah</dd></div>
                 </dl>
 
